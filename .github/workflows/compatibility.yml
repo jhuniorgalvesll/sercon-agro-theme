@@ -53,11 +53,12 @@ jobs:
       - name: Instalar WordPress
         run: |
           mkdir /tmp/wp && cd /tmp/wp
-          wp core download --version=${{ matrix.wp }} --locale=es_ES
+          wp core download --version=${{ matrix.wp }}
           wp config create --dbname=wp --dbuser=wp --dbpass=wp --dbhost=127.0.0.1
           wp config set WP_DEBUG true --raw && wp config set WP_DEBUG_LOG true --raw && wp config set WP_DEBUG_DISPLAY false --raw
           wp core install --url=http://localhost:8080 --title="SERCON Agro" --admin_user=ci --admin_password="$(openssl rand -hex 12)" --admin_email=ci@example.invalid --skip-email
           wp rewrite structure '/%postname%/'
+          wp language core install es_PE --activate || echo "Traducción es_PE no disponible; se continúa en inglés"
       - name: Plugins
         if: matrix.plugins != 'none'
         run: cd /tmp/wp && wp plugin install ${{ matrix.plugins }} --activate
