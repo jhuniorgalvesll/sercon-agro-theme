@@ -11,6 +11,23 @@ manifiesto de la release y SERCON Update Manager la muestra al administrador.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-12
+
+### Cambiado
+- Paso 3 «Transporte»: una tarjeta por empresa. Al tocarla se abre una
+  ventana (pop-up) con los datos del envío de esa empresa. Si tiene dos
+  modalidades (Olva Courier), la ventana pregunta primero «¿Dónde quieres
+  recibir tu pedido?»: «A domicilio» o «A provincia: recojo en agencia», y
+  muestra solo los campos de esa opción (agencia o dirección, y destinatario
+  con «Yo recibiré el pedido»). «Guardar datos» valida antes de cerrar; la
+  tarjeta muestra el resumen y el botón «Editar datos».
+- Una empresa cuenta como elegida solo cuando el cliente guarda sus datos
+  (WooCommerce ya no deja preseleccionada la primera sin que el cliente la
+  elija). Si faltan datos al continuar o el servidor rechaza alguno, se abre
+  la ventana con el campo marcado.
+- Las tarjetas y la ventana no muestran el costo del envío salvo que la
+  tienda haya cargado una tarifa cobrada en la tienda.
+
 ## [1.4.1] - 2026-12-12
 
 ### Corregido
