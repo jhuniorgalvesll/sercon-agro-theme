@@ -12,11 +12,10 @@ edites los archivos del tema, porque se sobrescriben al actualizar.
 | `sercon_agro_before_header` | Antes de la cabecera | — |
 | `sercon_agro_topbar` | Barra superior | `sercon_agro_topbar` (10) |
 | `sercon_agro_topbar_links` | Dentro de la barra superior | — |
-| `sercon_agro_header` | Cabecera | `sercon_agro_header_branding` (10), `sercon_agro_header_search` (20), `sercon_agro_header_actions` (30) |
-| `sercon_agro_navigation` | Barra de navegación | `sercon_agro_navigation_departments` (10), `sercon_agro_navigation_primary` (20), `sercon_agro_navigation_secondary` (30, desde 1.2.0) |
+| `sercon_agro_header` | Cabecera | `sercon_agro_header_branding` (10), `sercon_agro_navigation_departments` (15, desde 1.3.0), `sercon_agro_header_search` (20), `sercon_agro_header_actions` (30) |
+| `sercon_agro_navigation` | Barra de navegación | `sercon_agro_navigation_message` (10, desde 1.3.0), `sercon_agro_navigation_primary` (20), `sercon_agro_navigation_secondary` (30, desde 1.2.0) |
 | `sercon_agro_search_form` | Dentro del contenedor del buscador | `sercon_agro_native_search_form` (10) |
-| `sercon_agro_navigation` | Barra de navegación | `sercon_agro_navigation_departments` (10), `sercon_agro_navigation_primary` (20) |
-| `sercon_agro_mega_menu` | Panel de departamentos | `sercon_agro_mega_menu_default` (10) |
+| `sercon_agro_mega_menu` | Panel del megamenú «Categorías» | `sercon_agro_mega_menu_default` (10) |
 | `sercon_agro_mobile_navigation` | Navegación móvil | `sercon_agro_mobile_drawer` (10), `sercon_agro_mobile_bottom_bar` (20) |
 | `sercon_agro_mobile_drawer_content` | Final del panel lateral móvil | — |
 | `sercon_agro_after_header` | Tras la cabecera | — |
@@ -62,7 +61,9 @@ add_action( 'sercon_agro_footer_bottom', function () {
 |---|---|---|
 | `sercon_agro_header_actions` | `array $actions` | Accesos de la cabecera (`account`, `orders`, `cart`; cada uno con `url`, `icon`, `label`). La clave `cart` se muestra con cantidad y total. |
 | `sercon_agro_bottom_bar_items` | `array $items` | Elementos de la barra inferior móvil. |
-| `sercon_agro_submenu_toggle_locations` | `array ['primary','departments']` | Menús que reciben botón de submenú accesible. |
+| `sercon_agro_mega_menu_tree` | `array` de nodos `{title,url,badge,children}` | Árbol (3 niveles) del megamenú «Categorías» y del panel móvil. Origen: menú «Menú de categorías (megamenú)» o categorías de productos. |
+| `sercon_agro_show_departments` | `bool` | Mostrar el botón «Categorías». Por defecto, si el árbol tiene elementos. |
+| `sercon_agro_submenu_toggle_locations` | `array ['primary','departments','header_secondary']` | Menús que reciben botón de submenú accesible. |
 | `sercon_agro_social_links` | `array $links` | Redes sociales mostradas. |
 | `sercon_agro_footer_components` | `array $components` | Columnas del pie cuando no hay widgets. |
 | `sercon_agro_payment_methods` | `string[] $names` | Métodos de pago mostrados en el pie (por defecto, pasarelas activas). |

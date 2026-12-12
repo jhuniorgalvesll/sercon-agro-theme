@@ -69,13 +69,28 @@ add_action( 'sercon_agro_search_form', 'sercon_agro_native_search_form', 10 );
  * -------------------------------------------------------------------------
  */
 
-/** Botón y panel del megamenú de categorías. @since 1.0.0 */
+/**
+ * Botón y panel del megamenú de categorías.
+ * Desde 1.3.0 se muestra en la franja principal, junto al logotipo
+ * (acción sercon_agro_header, prioridad 15).
+ *
+ * @since 1.0.0
+ */
 function sercon_agro_navigation_departments() {
 	if ( sercon_agro_option( 'header_departments' ) ) {
 		sercon_agro_part( 'navigation/departments' );
 	}
 }
-add_action( 'sercon_agro_navigation', 'sercon_agro_navigation_departments', 10 );
+add_action( 'sercon_agro_header', 'sercon_agro_navigation_departments', 15 );
+
+/** Mensaje con icono de ubicación a la izquierda de la franja de navegación. @since 1.3.0 */
+function sercon_agro_navigation_message() {
+	$text = (string) sercon_agro_option( 'topbar_text' );
+	if ( '' !== $text ) {
+		echo '<p class="sa-nav__message">' . sercon_agro_icon( 'pin', 18 ) . '<span>' . esc_html( $text ) . '</span></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icono saneado en sercon_agro_icon().
+	}
+}
+add_action( 'sercon_agro_navigation', 'sercon_agro_navigation_message', 10 );
 
 /** Menú principal. @since 1.0.0 */
 function sercon_agro_navigation_primary() {
@@ -267,3 +282,38 @@ function sercon_agro_whatsapp_button() {
 	}
 }
 add_action( 'sercon_agro_after_footer', 'sercon_agro_whatsapp_button', 10 );
+
+/**
+ * Menú principal: un elemento cuyo submenú tiene a su vez submenús se
+ * muestra como megamenú en columnas (clase sa-menu-item--mega). Con un
+ * solo nivel de submenú se muestra como desplegable normal.
+ *
+ * @since 1.3.0
+ * @param WP_Post[] $items Elementos ordenados.
+ * @param stdClass  $args  Argumentos de wp_nav_menu().
+ * @return WP_Post[]
+ */
+function sercon_agro_mark_mega_items( $items, $args ) {
+	if ( empty( $args->theme_location ) || ! in_array( $args->theme_location, array( 'primary', 'header_secondary' ), true ) ) {
+		return $items;
+	}
+	$parent_of = array();
+	foreach ( $items as $item ) {
+		$parent_of[ (int) $item->ID ] = (int) $item->menu_item_parent;
+	}
+	$mega = array();
+	foreach ( $items as $item ) {
+		$parent = (int) $item->menu_item_parent;
+		if ( $parent && isset( $parent_of[ $parent ] ) && $parent_of[ $parent ] ) {
+			// $item es nieto: su abuelo es megamenú.
+			$mega[ $parent_of[ $parent ] ] = true;
+		}
+	}
+	foreach ( $items as $item ) {
+		if ( isset( $mega[ (int) $item->ID ] ) && 0 === (int) $item->menu_item_parent ) {
+			$item->classes[] = 'sa-menu-item--mega';
+		}
+	}
+	return $items;
+}
+add_filter( 'wp_nav_menu_objects', 'sercon_agro_mark_mega_items', 10, 2 );

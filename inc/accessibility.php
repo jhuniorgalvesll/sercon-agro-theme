@@ -29,7 +29,7 @@ add_action( 'wp_body_open', 'sercon_agro_skip_link', 5 );
  * @return string
  */
 function sercon_agro_submenu_toggle( $item_output, $item, $depth, $args ) {
-	$locations = apply_filters( 'sercon_agro_submenu_toggle_locations', array( 'primary', 'departments' ) );
+	$locations = apply_filters( 'sercon_agro_submenu_toggle_locations', array( 'primary', 'departments', 'header_secondary' ) );
 	if ( empty( $args->theme_location ) || ! in_array( $args->theme_location, $locations, true ) ) {
 		return $item_output;
 	}

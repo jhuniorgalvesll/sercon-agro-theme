@@ -429,3 +429,104 @@ add_action( 'edited_product_cat', 'sercon_agro_flush_category_cache' );
 add_action( 'delete_product_cat', 'sercon_agro_flush_category_cache' );
 add_action( 'woocommerce_product_set_visibility', 'sercon_agro_flush_category_cache' );
 add_action( 'switch_theme', 'sercon_agro_flush_category_cache' );
+
+/**
+ * Árbol normalizado del megamenú de categorías (hasta 3 niveles).
+ *
+ * Origen: el menú «Menú de categorías (megamenú)» si está asignado; si no,
+ * las categorías de productos de WooCommerce (con productos). Cada nodo:
+ * title, url, badge (texto de la descripción del elemento de menú) y children.
+ *
+ * Nivel 1: lista vertical. Nivel 2: títulos de columna. Nivel 3: enlaces.
+ *
+ * @since 1.3.0
+ * @return array<int,array{title:string,url:string,badge:string,children:array}>
+ */
+function sercon_agro_mega_menu_tree() {
+	static $tree = null;
+	if ( null !== $tree ) {
+		return $tree;
+	}
+	$tree = array();
+
+	$locations = get_nav_menu_locations();
+	if ( ! empty( $locations['departments'] ) ) {
+		$items = wp_get_nav_menu_items( $locations['departments'], array( 'update_post_term_cache' => false ) );
+		if ( is_array( $items ) && $items ) {
+			$nodes = array();
+			foreach ( $items as $item ) {
+				$nodes[ (int) $item->ID ] = array(
+					'title'    => wp_strip_all_tags( (string) $item->title ),
+					'url'      => (string) $item->url,
+					'badge'    => trim( wp_strip_all_tags( (string) $item->description ) ),
+					'parent'   => (int) $item->menu_item_parent,
+					'children' => array(),
+				);
+			}
+			// Construye de abajo hacia arriba respetando el orden del menú.
+			$build = static function ( $parent_id, $depth ) use ( &$build, $nodes ) {
+				$out = array();
+				if ( $depth > 3 ) {
+					return $out;
+				}
+				foreach ( $nodes as $id => $node ) {
+					if ( $node['parent'] === $parent_id ) {
+						$node['children'] = $build( $id, $depth + 1 );
+						unset( $node['parent'] );
+						$out[] = $node;
+					}
+				}
+				return $out;
+			};
+			$tree = $build( 0, 1 );
+		}
+	} elseif ( taxonomy_exists( 'product_cat' ) ) {
+		$cache_key = 'sercon_agro_mega_tree_' . absint( get_option( 'sercon_agro_cache_version', 1 ) );
+		$cached    = get_transient( $cache_key );
+		if ( is_array( $cached ) ) {
+			$tree = $cached;
+		} else {
+			$terms = get_terms(
+				array(
+					'taxonomy'   => 'product_cat',
+					'hide_empty' => true,
+					'orderby'    => 'name',
+					'exclude'    => array( absint( get_option( 'default_product_cat' ) ) ),
+				)
+			);
+			if ( ! is_wp_error( $terms ) ) {
+				$by_parent = array();
+				foreach ( $terms as $term ) {
+					$by_parent[ (int) $term->parent ][] = $term;
+				}
+				$build = static function ( $parent_id, $depth ) use ( &$build, $by_parent ) {
+					$out = array();
+					if ( $depth > 3 || empty( $by_parent[ $parent_id ] ) ) {
+						return $out;
+					}
+					foreach ( $by_parent[ $parent_id ] as $term ) {
+						$link  = get_term_link( $term );
+						$out[] = array(
+							'title'    => $term->name,
+							'url'      => is_wp_error( $link ) ? '' : $link,
+							'badge'    => '',
+							'children' => $build( (int) $term->term_id, $depth + 1 ),
+						);
+					}
+					return $out;
+				};
+				$tree = array_slice( $build( 0, 1 ), 0, 20 );
+			}
+			set_transient( $cache_key, $tree, DAY_IN_SECONDS );
+		}
+	}
+
+	/**
+	 * Filtra el árbol del megamenú de categorías.
+	 *
+	 * @since 1.3.0
+	 * @param array $tree Nodos con title, url, badge y children.
+	 */
+	$tree = (array) apply_filters( 'sercon_agro_mega_menu_tree', $tree );
+	return $tree;
+}

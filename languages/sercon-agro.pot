@@ -8,9 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T22:00:59+00:00\n"
-"Project-Id-Version: SERCON Agro Theme 1.2.0\n"
-"Report-Msgid-Bugs-To: https://github.com/jhuniorgalvesll/sercon-agro-theme/issues\n"
+"POT-Creation-Date: 2026-12-12T22:39:36+00:00\n"
+"Project-Id-Version: SERCON Agro Theme 1.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sercon-agro-theme\n"
 "X-Domain: sercon-agro\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -857,7 +857,7 @@ msgid "Migas de pan"
 msgstr ""
 
 #: inc/setup.php:45
-#: template-parts/navigation/mobile-drawer.php:29
+#: template-parts/navigation/mobile-drawer.php:105
 msgid "Menú principal"
 msgstr ""
 
@@ -1299,6 +1299,7 @@ msgstr ""
 #: template-parts/footer/bottom.php:36
 #: template-parts/footer/contact.php:28
 #: template-parts/header/topbar.php:37
+#: template-parts/navigation/mobile-drawer.php:120
 #: template-parts/navigation/secondary.php:50
 msgid "(se abre en una pestaña nueva)"
 msgstr ""
@@ -1339,6 +1340,7 @@ msgid "WhatsApp"
 msgstr ""
 
 #: template-parts/footer/menus.php:14
+#: template-parts/navigation/mobile-drawer.php:117
 msgid "Atención al cliente"
 msgstr ""
 
@@ -1360,12 +1362,26 @@ msgstr ""
 msgid "Mi cuenta"
 msgstr ""
 
-#: template-parts/header/actions.php:19
+#: template-parts/header/actions.php:26
+#: template-parts/header/actions.php:67
+msgid "Mis pedidos"
+msgstr ""
+
+#: template-parts/header/actions.php:63
 msgid "Ingresar"
 msgstr ""
 
-#: template-parts/header/actions.php:26
-msgid "Mis pedidos"
+#: template-parts/header/actions.php:65
+msgid "Crear cuenta"
+msgstr ""
+
+#: template-parts/header/actions.php:72
+#: template-parts/navigation/mobile-drawer.php:32
+msgid "Hola,"
+msgstr ""
+
+#: template-parts/header/actions.php:74
+msgid "Ingresa"
 msgstr ""
 
 #: template-parts/header/search.php:21
@@ -1406,21 +1422,50 @@ msgstr ""
 msgid "Accesos rápidos"
 msgstr ""
 
-#: template-parts/navigation/departments.php:17
-msgid "Todas las categorías"
+#: template-parts/navigation/departments.php:27
+#: template-parts/navigation/mobile-drawer.php:48
+msgid "Categorías"
 msgstr ""
 
-#: template-parts/navigation/mobile-drawer.php:16
-msgid "Menú"
+#. translators: %s: category name.
+#: template-parts/navigation/mega-menu.php:44
+#: template-parts/navigation/mobile-drawer.php:65
+#, php-format
+msgid "Ver todo en %s"
 msgstr ""
 
-#: template-parts/navigation/mobile-drawer.php:19
+#. translators: %s: customer first name.
+#: template-parts/navigation/mobile-drawer.php:30
+#, php-format
+msgid "Hola, %s"
+msgstr ""
+
+#: template-parts/navigation/mobile-drawer.php:37
+msgid "Ir a Mi cuenta"
+msgstr ""
+
+#: template-parts/navigation/mobile-drawer.php:37
+msgid "Ingresa a tu cuenta"
+msgstr ""
+
+#: template-parts/navigation/mobile-drawer.php:43
 msgid "Cerrar menú"
 msgstr ""
 
-#: template-parts/navigation/mobile-drawer.php:39
-#: template-parts/navigation/mobile-drawer.php:51
-msgid "Categorías"
+#: template-parts/navigation/mobile-drawer.php:80
+msgid "Ver todo"
+msgstr ""
+
+#: template-parts/navigation/mobile-drawer.php:99
+msgid "Menú"
+msgstr ""
+
+#: template-parts/navigation/mobile-drawer.php:105
+msgid "Enlaces"
+msgstr ""
+
+#: template-parts/navigation/mobile-drawer.php:120
+msgid "Escríbenos por WhatsApp"
 msgstr ""
 
 #: template-parts/navigation/secondary.php:22
