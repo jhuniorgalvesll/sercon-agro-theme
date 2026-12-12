@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T23:22:14+00:00\n"
-"Project-Id-Version: SERCON Agro Theme 1.4.0\n"
+"POT-Creation-Date: 2026-12-12T23:41:07+00:00\n"
+"Project-Id-Version: SERCON Agro Theme 1.4.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sercon-agro-theme\n"
 "X-Domain: sercon-agro\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -118,7 +118,7 @@ msgid "Aumentar cantidad"
 msgstr ""
 
 #. translators: %s: estimated delivery time.
-#: inc/checkout/checkout.php:164
+#: inc/checkout/checkout.php:166
 #: inc/checkout/class-multistep.php:532
 #, php-format
 msgid "Tiempo estimado: %s"
@@ -131,7 +131,7 @@ msgid "Checkout y transportistas"
 msgstr ""
 
 #: inc/checkout/class-carriers-admin.php:88
-msgid "Los transportistas solo se muestran en el checkout cuando el método de envío «Transportistas SERCON» está agregado a una zona de envío (por ejemplo, «Perú»)."
+msgid "Los transportistas no se muestran en el checkout: agrega el método de envío «Transportistas SERCON» a una zona de envío (por ejemplo, «Perú») o marca «Transportistas en todo el Perú»."
 msgstr ""
 
 #: inc/checkout/class-carriers-admin.php:90
@@ -329,7 +329,7 @@ msgid "Configura las empresas de transporte que se ofrecen en el checkout. Solo 
 msgstr ""
 
 #: inc/checkout/class-carriers-admin.php:281
-msgid "Los transportistas sugeridos (Shalom, Olva Courier, Mavisur y Transportes Flores) vienen desactivados y sin cobertura, tarifas ni agencias: confirma los datos con cada empresa antes de activarlos. Puedes agregar otras empresas al final. Para «Recojo en tienda» usa el método nativo «Recogida local» de WooCommerce."
+msgid "Shalom, Olva Courier, Mavisur y Transportes Flores vienen activos en todo el Perú con el flete «A coordinar»: el cliente elige la empresa y la agencia o domicilio, y el costo del envío se le confirma después de la compra. Cuando confirmes con cada empresa sus tarifas, agencias y cobertura, cárgalas aquí. Puedes agregar otras empresas al final. Para «Recojo en tienda» usa el método nativo «Recogida local» de WooCommerce."
 msgstr ""
 
 #: inc/checkout/class-carriers-admin.php:285
@@ -349,15 +349,31 @@ msgid "Si la página de pago usa el bloque «Finalizar compra», el tema muestra
 msgstr ""
 
 #: inc/checkout/class-carriers-admin.php:296
-msgid "Transportistas"
+msgid "Transportistas en todo el Perú"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:299
+msgid "Mostrar los transportistas aunque «Transportistas SERCON» no esté agregado a una zona de envío"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:300
+msgid "WooCommerce solo calcula envíos cuando hay métodos en sus zonas de envío. Con esta opción el checkout muestra los transportistas activos sin configurar zonas. Si agregas el método a una zona, se usa la zona y esta opción deja de aplicarse."
 msgstr ""
 
 #: inc/checkout/class-carriers-admin.php:304
+msgid "Transportistas"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:312
 msgid "Guardar transportistas"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:326
+#: inc/checkout/class-carriers-admin.php:334
 msgid "No tienes permisos para realizar esta acción."
+msgstr ""
+
+#: inc/checkout/class-carriers.php:135
+msgid "Cobertura y agencia sujetas a confirmación de la empresa de transporte."
 msgstr ""
 
 #: inc/checkout/class-fields.php:77
@@ -1061,6 +1077,14 @@ msgstr ""
 
 #: inc/checkout/class-receipts.php:334
 msgid "El comprobante no existe."
+msgstr ""
+
+#: inc/checkout/class-shipping-method-auto.php:27
+msgid "Transportistas SERCON (todo el Perú)"
+msgstr ""
+
+#: inc/checkout/class-shipping-method-auto.php:28
+msgid "Se activa solo cuando «Transportistas SERCON» no está agregado a ninguna zona de envío, para que el checkout siempre muestre las empresas de transporte. Se configura en WooCommerce → Checkout y transportistas."
 msgstr ""
 
 #: inc/checkout/class-shipping-method.php:31

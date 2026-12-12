@@ -191,6 +191,26 @@ No probado: Elementor Pro (widget de checkout), pasarelas reales, correo
 real, traducción es_PE de WooCommerce (algunos textos de WooCommerce se ven
 en inglés en local porque falta su paquete de idioma).
 
+## Corrección del transporte — versión 1.4.1 (12-12-2026)
+
+Diagnóstico en la tienda real (solo lectura, más un carrito de prueba que se
+vació al terminar): `needs_shipping: false`, 0 tarifas; la configuración
+pública del carrito indica `shippingEnabled: true` y
+`shippingMethodsExist: false` (ningún método en las zonas de envío).
+
+Pruebas en local, reproduciendo esa situación (sin métodos en las zonas):
+
+| # | Prueba | Resultado |
+|---|---|---|
+| T1 | Sin métodos en zonas y sin configurar transportistas: paso 3 muestra 5 opciones (Shalom, Olva agencia y domicilio, Mavisur, Flores) con «Costo a coordinar»; pedido «En espera» con método `sercon_carriers_auto` y UBIGEO 080108 | Superada (pedidos 145, 148) |
+| T2 | Shalom con recojo en agencia (agencia escrita a mano) hasta el pedido | Superada (pedido 146) |
+| T3 | Conteo de métodos de WooCommerce guardado en caché en 0 (como en una tienda que se actualiza): el tema lo recalcula y el paso 3 muestra las opciones | Superada |
+| T4 | Con «Transportistas SERCON» en la zona «Perú»: 5 opciones, sin duplicados, pedido con `sercon_carriers` | Superada (pedido 147) |
+| T5 | Opción «Transportistas en todo el Perú» desactivada y sin métodos en zonas: WooCommerce cuenta 0 métodos (comportamiento anterior) | Superada |
+| T6 | Sugerencias de 1.4.0 sin editar se activan; editadas (agencia o nota) se conservan | Superada (PHPUnit) |
+| T7 | PHPCS, ESLint, Stylelint, PHPUnit (23 pruebas, 198 aserciones) | Superada |
+| T8 | T1–T3 repetidas con el ZIP 1.4.1 instalado, partiendo de sugerencias 1.4.0 sin editar y del conteo en caché en 0 | Superada (pedidos 149, 150) |
+
 ## No ejecutadas (pendientes en staging)
 
 - Elementor Pro Theme Builder (header/footer/single/archive): solo hay prueba de humo con Elementor Free.

@@ -54,6 +54,8 @@ function sercon_agro_checkout_boot() {
 	if ( apply_filters( 'sercon_agro_carriers_enabled', true ) ) {
 		add_action( 'woocommerce_shipping_init', 'sercon_agro_checkout_load_shipping_method' );
 		add_filter( 'woocommerce_shipping_methods', 'sercon_agro_checkout_register_shipping_method' );
+		require_once __DIR__ . '/class-shipping-auto.php';
+		\SerconAgro\Checkout\Shipping_Auto::register();
 		add_action( 'woocommerce_after_shipping_rate', 'sercon_agro_checkout_rate_details', 10, 1 );
 		add_filter( 'woocommerce_hidden_order_itemmeta', 'sercon_agro_checkout_hidden_item_meta' );
 
@@ -150,7 +152,7 @@ function sercon_agro_checkout_hidden_item_meta( $keys ) {
  * @param WC_Shipping_Rate $rate Tarifa.
  */
 function sercon_agro_checkout_rate_details( $rate ) {
-	if ( ! $rate instanceof WC_Shipping_Rate || 'sercon_carriers' !== $rate->get_method_id() ) {
+	if ( ! $rate instanceof WC_Shipping_Rate || ! in_array( $rate->get_method_id(), array( 'sercon_carriers', 'sercon_carriers_auto' ), true ) ) {
 		return;
 	}
 	$eta  = (string) $rate->get_delivery_time();

@@ -80,12 +80,12 @@ final class Carriers_Admin {
 		if ( ! $screen || false === strpos( (string) $screen->id, self::SLUG ) || ! current_user_can( 'manage_woocommerce' ) ) {
 			return;
 		}
-		if ( self::method_in_zones() ) {
+		if ( self::method_in_zones() || Shipping_Auto::active() ) {
 			return;
 		}
 		printf(
 			'<div class="notice notice-warning"><p>%1$s <a href="%2$s">%3$s</a></p></div>',
-			esc_html__( 'Los transportistas solo se muestran en el checkout cuando el método de envío «Transportistas SERCON» está agregado a una zona de envío (por ejemplo, «Perú»).', 'sercon-agro' ),
+			esc_html__( 'Los transportistas no se muestran en el checkout: agrega el método de envío «Transportistas SERCON» a una zona de envío (por ejemplo, «Perú») o marca «Transportistas en todo el Perú».', 'sercon-agro' ),
 			esc_url( admin_url( 'admin.php?page=wc-settings&tab=shipping' ) ),
 			esc_html__( 'Ir a Zonas de envío', 'sercon-agro' )
 		);
@@ -278,7 +278,7 @@ final class Carriers_Admin {
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Transportistas guardados.', 'sercon-agro' ); ?></p></div>
 			<?php endif; ?>
 			<p><?php esc_html_e( 'Configura las empresas de transporte que se ofrecen en el checkout. Solo se muestran al cliente los transportistas activos que cubren el departamento de destino. Una modalidad con flete «Pagado en la tienda» solo se muestra si tiene tarifa.', 'sercon-agro' ); ?></p>
-			<p><?php esc_html_e( 'Los transportistas sugeridos (Shalom, Olva Courier, Mavisur y Transportes Flores) vienen desactivados y sin cobertura, tarifas ni agencias: confirma los datos con cada empresa antes de activarlos. Puedes agregar otras empresas al final. Para «Recojo en tienda» usa el método nativo «Recogida local» de WooCommerce.', 'sercon-agro' ); ?></p>
+			<p><?php esc_html_e( 'Shalom, Olva Courier, Mavisur y Transportes Flores vienen activos en todo el Perú con el flete «A coordinar»: el cliente elige la empresa y la agencia o domicilio, y el costo del envío se le confirma después de la compra. Cuando confirmes con cada empresa sus tarifas, agencias y cobertura, cárgalas aquí. Puedes agregar otras empresas al final. Para «Recojo en tienda» usa el método nativo «Recogida local» de WooCommerce.', 'sercon-agro' ); ?></p>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="<?php echo esc_attr( self::ACTION ); ?>" />
 				<?php wp_nonce_field( self::NONCE ); ?>
@@ -290,6 +290,14 @@ final class Carriers_Admin {
 							<input type="hidden" name="sercon_checkout[multistep]" value="0" />
 							<label><input type="checkbox" name="sercon_checkout[multistep]" value="1" <?php checked( Settings::multistep() ); ?> /> <?php esc_html_e( 'Usar el checkout de 5 pasos (comprador, ubicación, transporte, revisión y pago)', 'sercon-agro' ); ?></label>
 							<p class="description"><?php esc_html_e( 'Si la página de pago usa el bloque «Finalizar compra», el tema muestra en su lugar el checkout de 5 pasos sin modificar la página. Desmárcalo para volver al checkout original.', 'sercon-agro' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Transportistas en todo el Perú', 'sercon-agro' ); ?></th>
+						<td>
+							<input type="hidden" name="sercon_checkout[auto_shipping]" value="0" />
+							<label><input type="checkbox" name="sercon_checkout[auto_shipping]" value="1" <?php checked( Settings::auto_shipping() ); ?> /> <?php esc_html_e( 'Mostrar los transportistas aunque «Transportistas SERCON» no esté agregado a una zona de envío', 'sercon-agro' ); ?></label>
+							<p class="description"><?php esc_html_e( 'WooCommerce solo calcula envíos cuando hay métodos en sus zonas de envío. Con esta opción el checkout muestra los transportistas activos sin configurar zonas. Si agregas el método a una zona, se usa la zona y esta opción deja de aplicarse.', 'sercon-agro' ); ?></p>
 						</td>
 					</tr>
 				</table>
@@ -363,7 +371,12 @@ final class Carriers_Admin {
 
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- se lee como booleano.
 		$settings = isset( $_POST['sercon_checkout'] ) && is_array( $_POST['sercon_checkout'] ) ? wp_unslash( $_POST['sercon_checkout'] ) : array();
-		Settings::save( array( 'multistep' => ! empty( $settings['multistep'] ) ) );
+		Settings::save(
+			array(
+				'multistep'     => ! empty( $settings['multistep'] ),
+				'auto_shipping' => ! empty( $settings['auto_shipping'] ),
+			)
+		);
 
 		wp_safe_redirect( add_query_arg( 'updated', '1', admin_url( 'admin.php?page=' . self::SLUG ) ) );
 		exit;

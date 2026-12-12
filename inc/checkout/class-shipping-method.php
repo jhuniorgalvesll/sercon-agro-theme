@@ -26,7 +26,7 @@ class Shipping_Method extends \WC_Shipping_Method {
 	 * @param int $instance_id Instancia.
 	 */
 	public function __construct( $instance_id = 0 ) {
-		$this->id                 = self::METHOD_ID;
+		$this->id                 = static::METHOD_ID;
 		$this->instance_id        = absint( $instance_id );
 		$this->method_title       = __( 'Transportistas SERCON', 'sercon-agro' );
 		$this->method_description = __( 'Muestra las empresas de transporte configuradas en WooCommerce → Transportistas que cubren el departamento de destino.', 'sercon-agro' );

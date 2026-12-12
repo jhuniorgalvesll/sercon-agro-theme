@@ -115,6 +115,7 @@ Detalles en [checkout.md](checkout.md).
 | `sercon_agro_receipt_max_size` | `int $bytes` | Tamaño máximo del comprobante (5 MB por defecto). |
 | `sercon_agro_manual_payment_status` | `string 'on-hold', WC_Order $order` | Estado inicial de los pedidos con Yape o transferencia; solo acepta `on-hold` o `pending` (nunca «pagado»). |
 | `sercon_agro_manual_payments_enabled` | `bool true` | `false` no registra los métodos Yape y Transferencia del tema. |
+| `sercon_agro_carriers_auto` | `bool $enabled` | (1.4.1) Método global de transportistas cuando «Transportistas SERCON» no está en ninguna zona de envío. |
 
 Detalles en [checkout-multipaso.md](checkout-multipaso.md).
 

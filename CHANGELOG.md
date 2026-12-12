@@ -11,6 +11,25 @@ manifiesto de la release y SERCON Update Manager la muestra al administrador.
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-12
+
+### Corregido
+- Paso 3 «Transporte»: mostraba «Tu pedido no necesita envío» cuando la
+  tienda no tenía métodos en sus zonas de envío, porque WooCommerce no
+  calcula envíos sin ellos. Ahora el tema registra el método global
+  «Transportistas SERCON (todo el Perú)», que se usa solo mientras el método
+  no esté en ninguna zona (opción «Transportistas en todo el Perú» en
+  *WooCommerce → Checkout y transportistas*, activada por defecto; filtro
+  `sercon_agro_carriers_auto`). Se recalcula el conteo de métodos de envío
+  que WooCommerce guarda en caché.
+
+### Cambiado
+- Shalom, Olva Courier (domicilio y agencia), Mavisur y Transportes Flores
+  vienen activos en todo el Perú con el flete «A coordinar» y la nota de que
+  la cobertura y la agencia se confirman con la empresa (sin tarifas,
+  agencias ni tiempos inventados). Las sugerencias de 1.4.0 que nunca se
+  editaron se activan al actualizar.
+
 ## [1.4.0] - 2026-12-12
 
 ### Añadido
