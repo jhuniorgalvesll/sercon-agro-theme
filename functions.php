@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SERCON_AGRO_VERSION', '1.4.0' );
+define( 'SERCON_AGRO_VERSION', '1.4.1' );
 define( 'SERCON_AGRO_MIN_PHP', '7.4' );
 define( 'SERCON_AGRO_MIN_WP', '6.6' );
 define( 'SERCON_AGRO_DIR', get_template_directory() );

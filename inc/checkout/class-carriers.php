@@ -107,13 +107,41 @@ final class Carriers {
 	}
 
 	/**
-	 * Transportistas sugeridos con sus modalidades habituales. Se crean
-	 * DESACTIVADOS y sin cobertura, tarifas, agencias ni tiempos: el
-	 * administrador debe confirmarlos con cada empresa antes de activarlos.
+	 * Transportistas incluidos con sus modalidades habituales (desde 1.4.1
+	 * vienen ACTIVOS). No traen tarifas, agencias ni tiempos inventados: el
+	 * flete queda «A coordinar» y la nota avisa que la cobertura, la agencia
+	 * y el costo se confirman con la empresa. El administrador puede cargar
+	 * los datos reales cuando los confirme.
 	 *
 	 * @return array
 	 */
 	public static function seeds() {
+		$list = self::seeds_140();
+		foreach ( $list as $id => $carrier ) {
+			$list[ $id ]['enabled']  = true;
+			$list[ $id ]['coverage'] = 'all';
+			$list[ $id ]['note']     = self::seed_note();
+		}
+		return $list;
+	}
+
+	/**
+	 * Nota de los transportistas incluidos.
+	 *
+	 * @return string
+	 */
+	public static function seed_note() {
+		$note = 'Cobertura y agencia sujetas a confirmación de la empresa de transporte.';
+		return function_exists( '__' ) ? __( 'Cobertura y agencia sujetas a confirmación de la empresa de transporte.', 'sercon-agro' ) : $note;
+	}
+
+	/**
+	 * Sugerencias tal como las creaba la versión 1.4.0 (desactivadas y sin
+	 * datos). Se usa para reconocer las que nunca se editaron.
+	 *
+	 * @return array
+	 */
+	public static function seeds_140() {
 		$names = array(
 			'shalom'  => array( 'Shalom', array( self::MODE_AGENCY ) ),
 			'olva'    => array( 'Olva Courier', array( self::MODE_HOME, self::MODE_AGENCY ) ),
@@ -157,8 +185,18 @@ final class Carriers {
 				unset( $stored[ $old ] );
 			}
 		}
+		$old_seeds = self::seeds_140();
 		foreach ( self::seeds() as $id => $seed ) {
 			if ( ! isset( $stored[ $id ] ) ) {
+				$stored[ $id ] = $seed;
+				continue;
+			}
+			// 1.4.1: una sugerencia de 1.4.0 que nunca se editó se activa.
+			$current = self::sanitize( (array) $stored[ $id ] );
+			$before  = self::sanitize( $old_seeds[ $id ] );
+			unset( $current['order'], $before['order'] );
+			if ( $current === $before ) {
+				$seed['order'] = isset( $stored[ $id ]['order'] ) ? (int) $stored[ $id ]['order'] : $seed['order'];
 				$stored[ $id ] = $seed;
 			}
 		}

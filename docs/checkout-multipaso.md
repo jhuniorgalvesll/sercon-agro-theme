@@ -84,12 +84,29 @@ El tema detecta el tipo de checkout:
   provincia) y siempre puede escribir otra.
 - Agregar **otras empresas** con la fila «Agregar transportista».
 
-Shalom, Olva Courier (domicilio y agencia), Mavisur y Transportes Flores
-vienen como sugerencias **desactivadas**, solo con sus modalidades: el tema
-no inventa tarifas, agencias ni coberturas. Confirma los datos con cada
-empresa y actívalas. Una modalidad «pagada en la tienda» sin tarifa no se
-muestra. Recuerda agregar el método «Transportistas SERCON» a la zona de
-envío de Perú (*WooCommerce → Ajustes → Envío*).
+Desde 1.4.1, **Shalom** (agencia), **Olva Courier** (domicilio y agencia),
+**Mavisur** (agencia) y **Transportes Flores** (agencia) vienen **activos en
+todo el Perú** con el flete **«A coordinar»** y la nota «Cobertura y agencia
+sujetas a confirmación de la empresa de transporte». El tema no inventa
+tarifas, agencias ni tiempos: el cliente elige la empresa y escribe la
+agencia o su dirección, y la tienda le confirma el costo después de la
+compra. Cuando confirmes con cada empresa sus tarifas, agencias y cobertura,
+cárgalas aquí (con flete «Pagado en la tienda» y tarifa, el costo se suma al
+pedido). Una modalidad «pagada en la tienda» sin tarifa no se muestra.
+
+### Zonas de envío (opcional)
+
+WooCommerce solo calcula envíos si hay algún método en sus zonas de envío.
+Para que el checkout funcione sin configurarlas, la opción **«Transportistas
+en todo el Perú»** (activada por defecto) registra el método global
+«Transportistas SERCON (todo el Perú)», que ofrece los transportistas activos
+a cualquier dirección del Perú. Si agregas «Transportistas SERCON» a una zona
+(*WooCommerce → Ajustes → Envío*), se usa la zona y el método global se apaga
+solo, sin duplicar opciones. El tema no cambia los ajustes de WooCommerce: si
+en *Ajustes → Generales* eliges «Deshabilitar envíos», se respeta.
+
+Al actualizar desde 1.4.0, las sugerencias que nunca se editaron se activan;
+las que ya editaste quedan como están.
 
 Al actualizar desde 1.1.0 se agregan las sugerencias que falten y se quitan
 los marcadores genéricos de 1.1.0 («cobertura al norte/sur», «otra empresa»)

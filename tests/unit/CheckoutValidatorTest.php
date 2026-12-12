@@ -79,7 +79,7 @@ final class CheckoutValidatorTest extends TestCase {
 		}
 	}
 
-	public function test_seeds_are_disabled_and_without_data() {
+	public function test_seeds_are_enabled_without_invented_data() {
 		$seeds = Carriers::seeds();
 		$this->assertSame( array( 'shalom', 'olva', 'mavisur', 'flores' ), array_keys( $seeds ) );
 		$this->assertSame( 'Transportes Flores', $seeds['flores']['name'] );
@@ -87,17 +87,42 @@ final class CheckoutValidatorTest extends TestCase {
 		$this->assertTrue( $seeds['olva']['modes']['agency']['enabled'] );
 		$this->assertFalse( $seeds['shalom']['modes']['home']['enabled'] );
 		foreach ( $seeds as $carrier ) {
-			$this->assertFalse( $carrier['enabled'] );
-			$this->assertSame( array(), $carrier['states'] );
+			$this->assertTrue( $carrier['enabled'] );
+			$this->assertSame( 'all', $carrier['coverage'] );
 			$this->assertSame( array(), $carrier['agencies'] );
-			$this->assertSame( 'list', $carrier['coverage'] );
+			$this->assertNotSame( '', $carrier['note'] );
 			foreach ( $carrier['modes'] as $mode ) {
 				$this->assertSame( '', $mode['cost'] );
 				$this->assertSame( array(), $mode['costs'] );
 				$this->assertSame( '', $mode['eta'] );
+				$this->assertSame( Carriers::FREIGHT_COORDINATE, $mode['freight'] );
 			}
 		}
-		$this->assertSame( array(), Carriers::options_for( $seeds, 'PE', 'LMA' ) );
+		// 5 opciones (Olva tiene dos modalidades), todas sin costo cobrado.
+		$options = Carriers::options_for( $seeds, 'PE', 'LMA' );
+		$this->assertCount( 5, $options );
+		foreach ( $options as $option ) {
+			$this->assertSame( 0.0, $option['cost'] );
+		}
+		$this->assertSame( array(), Carriers::options_for( $seeds, 'US', 'CA' ) );
+	}
+
+	public function test_migrate_enables_untouched_140_seeds_only() {
+		$stored                       = Carriers::seeds_140();
+		$stored['shalom']['agencies'] = array(
+			array(
+				'id'      => 'a1',
+				'name'    => 'Agencia',
+				'address' => 'Calle 1',
+				'state'   => 'ARE',
+			),
+		);
+		$stored['mavisur']['note']    = 'Editado';
+		$new                          = Carriers::migrate( $stored );
+		$this->assertTrue( $new['olva']['enabled'] );
+		$this->assertTrue( $new['flores']['enabled'] );
+		$this->assertFalse( Carriers::sanitize( $new['shalom'] )['enabled'] );
+		$this->assertFalse( Carriers::sanitize( $new['mavisur'] )['enabled'] );
 	}
 
 	public function test_migrate_keeps_edited_and_adds_missing() {
