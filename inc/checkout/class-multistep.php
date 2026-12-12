@@ -509,6 +509,7 @@ final class Multistep {
 				$carrier = isset( $meta['_sercon_carrier'] ) ? (string) $meta['_sercon_carrier'] : '';
 				$freight = isset( $meta['_sercon_freight'] ) ? (string) $meta['_sercon_freight'] : '';
 				$cost    = (float) $rate->get_cost();
+				$paid    = $cost > 0 && ! in_array( $freight, array( Carriers::FREIGHT_DESTINATION, Carriers::FREIGHT_COORDINATE ), true );
 
 				if ( Carriers::FREIGHT_DESTINATION === $freight ) {
 					$price = __( 'Pago en destino', 'sercon-agro' );
@@ -521,7 +522,7 @@ final class Multistep {
 				$sub  = self::MODE_AGENCY === $mode ? Shipping_Method::mode_label( Carriers::MODE_AGENCY ) : ( self::MODE_PICKUP === $mode ? __( 'Recojo en tienda', 'sercon-agro' ) : Shipping_Method::mode_label( Carriers::MODE_HOME ) );
 				?>
 				<label class="sa-rate" for="<?php echo esc_attr( $id ); ?>">
-					<input type="radio" class="shipping_method sa-rate__input" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( 'shipping_method[' . $index . ']' ); ?>" data-index="<?php echo esc_attr( (string) $index ); ?>" value="<?php echo esc_attr( $rate->get_id() ); ?>" data-sa-mode="<?php echo esc_attr( $mode ); ?>" data-sa-carrier="<?php echo esc_attr( $carrier ); ?>" <?php checked( $rate->get_id(), $current ); ?> />
+					<input type="radio" class="shipping_method sa-rate__input" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( 'shipping_method[' . $index . ']' ); ?>" data-index="<?php echo esc_attr( (string) $index ); ?>" value="<?php echo esc_attr( $rate->get_id() ); ?>" data-sa-mode="<?php echo esc_attr( $mode ); ?>" data-sa-carrier="<?php echo esc_attr( $carrier ); ?>" data-sa-paid="<?php echo esc_attr( $paid ? '1' : '0' ); ?>" <?php checked( $rate->get_id(), $current ); ?> />
 					<span class="sa-rate__body">
 						<span class="sa-rate__name"><?php echo esc_html( $name ); ?></span>
 						<span class="sa-rate__mode"><?php echo esc_html( $sub ); ?></span>
@@ -654,6 +655,26 @@ final class Multistep {
 						'uploaded'     => __( 'Comprobante adjuntado: %s', 'sercon-agro' ),
 						'uploadError'  => __( 'No se pudo adjuntar el archivo.', 'sercon-agro' ),
 						'remove'       => __( 'Quitar', 'sercon-agro' ),
+						/* translators: %s: carrier name. */
+						'dialogIntro'  => __( 'Completa los datos para enviar tu pedido con %s.', 'sercon-agro' ),
+						'howTitle'     => __( '¿Dónde quieres recibir tu pedido?', 'sercon-agro' ),
+						'modeHome'     => __( 'A domicilio', 'sercon-agro' ),
+						'modeHomeHint' => __( 'La empresa lleva el pedido a tu dirección.', 'sercon-agro' ),
+						'modeAgency'   => __( 'A provincia: recojo en agencia', 'sercon-agro' ),
+						'modeAgHint'   => __( 'Recoges el pedido en una agencia de la empresa.', 'sercon-agro' ),
+						'modePickup'   => __( 'Recojo en tienda', 'sercon-agro' ),
+						'modeHomeShort' => __( 'Domicilio', 'sercon-agro' ),
+						'modeAgShort'  => __( 'Provincia (recojo en agencia)', 'sercon-agro' ),
+						'chooseMode'   => __( 'Elige dónde quieres recibir tu pedido.', 'sercon-agro' ),
+						'save'         => __( 'Guardar datos', 'sercon-agro' ),
+						'cancel'       => __( 'Cancelar', 'sercon-agro' ),
+						'close'        => __( 'Cerrar', 'sercon-agro' ),
+						'choose'       => __( 'Elegir', 'sercon-agro' ),
+						'fillData'     => __( 'Completar datos', 'sercon-agro' ),
+						'editData'     => __( 'Editar datos', 'sercon-agro' ),
+						'dataSaved'    => __( 'Datos del envío guardados.', 'sercon-agro' ),
+						'receiver'     => __( 'Recibe', 'sercon-agro' ),
+						'carriersList' => __( 'Empresas de transporte', 'sercon-agro' ),
 						'titles'       => array(
 							1 => __( 'Datos del comprador', 'sercon-agro' ),
 							2 => __( 'Ubicación del comprador', 'sercon-agro' ),

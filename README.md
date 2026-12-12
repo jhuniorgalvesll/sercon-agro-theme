@@ -8,7 +8,7 @@ compatible con Elementor Free/Pro y con el editor de bloques.
 | Dato | Valor |
 |---|---|
 | Slug / Text Domain | `sercon-agro` |
-| Versión | 1.4.1 |
+| Versión | 1.5.0 |
 | Requiere | WordPress 6.6+, PHP 7.4+ |
 | Probado con | WordPress 7.2, PHP 8.3.6, WooCommerce 11.3.2 (ver [docs/testing.md](docs/testing.md)) |
 | Licencia | GPL-2.0-or-later |

@@ -211,6 +211,26 @@ Pruebas en local, reproduciendo esa situación (sin métodos en las zonas):
 | T7 | PHPCS, ESLint, Stylelint, PHPUnit (23 pruebas, 198 aserciones) | Superada |
 | T8 | T1–T3 repetidas con el ZIP 1.4.1 instalado, partiendo de sugerencias 1.4.0 sin editar y del conteo en caché en 0 | Superada (pedidos 149, 150) |
 
+## Ventana de datos del envío — versión 1.5.0 (12-12-2026)
+
+Entorno local, sin métodos en zonas de envío (como la tienda real), destino
+Lima / Cañete / San Vicente de Cañete. Escritorio (1280 px) e iPhone 13.
+
+| # | Prueba | Resultado |
+|---|---|---|
+| V1 | Paso 3 muestra 4 tarjetas (Shalom, Olva Courier, Mavisur, Transportes Flores); las tarifas y los campos no se ven fuera de la ventana | Superada |
+| V2 | «Continuar» sin elegir empresa: no avanza y enfoca la primera tarjeta (aunque WooCommerce haya preseleccionado una tarifa) | Superada |
+| V3 | Olva: la ventana pregunta «A provincia: recojo en agencia» / «A domicilio»; «Guardar datos» sin elegir muestra «Elige dónde quieres recibir tu pedido.» | Superada |
+| V4 | Olva → provincia: campos de agencia y destinatario; guardar vacío no cierra y enfoca el primer campo; con datos cierra, devuelve el foco a la tarjeta y muestra el resumen | Superada |
+| V5 | Olva → domicilio: dirección y referencia prellenadas del paso 2; Esc cierra | Superada |
+| V6 | Shalom (una modalidad): abre directo en los campos; cancelar deja la empresa sin confirmar y «Continuar» pide elegir | Superada |
+| V7 | Enter dentro de la ventana guarda (no envía el pedido) | Superada |
+| V8 | Datos guardados y luego DNI inválido: «Continuar» reabre la ventana y enfoca el campo con error | Superada |
+| V9 | Pedido completo con transferencia hasta «Pedido recibido» (escritorio y móvil) | Superada (pedidos 151–153) |
+| V10 | axe-core 4.14.1 sobre la ventana abierta (escritorio y móvil); errores de consola | Sin violaciones; 0 errores |
+| V11 | PHPCS, ESLint, Stylelint, PHPUnit (23 pruebas) | Superada |
+| V12 | V1–V10 repetidas con el ZIP 1.5.0 instalado (JS y CSS minificados), escritorio y móvil | Superada (pedidos 154, 155) |
+
 ## No ejecutadas (pendientes en staging)
 
 - Elementor Pro Theme Builder (header/footer/single/archive): solo hay prueba de humo con Elementor Free.
