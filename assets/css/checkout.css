@@ -277,3 +277,553 @@ form.woocommerce-checkout .sa-field-receipt label.radio .required {
 		width: 100%;
 	}
 }
+
+/* ---------------------------------------------------------------------------
+ * Checkout de 5 pasos (1.4.0)
+ * Sin JavaScript el formulario se ve completo; con JavaScript (.is-enhanced)
+ * se muestra un paso a la vez. Verde y amarillo de la marca, sin degradados.
+ * ------------------------------------------------------------------------ */
+.sa-msc {
+	--sa-msc-line: 3px;
+
+	max-width: 960px;
+	margin-inline: auto;
+}
+
+.sa-msc__nav {
+	margin: 0 0 1.5rem;
+}
+
+.sa-msc__progress {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: none;
+}
+
+.sa-msc__progress-item {
+	position: relative;
+	display: flex;
+	justify-content: center;
+}
+
+/* Línea que une los pasos */
+.sa-msc__progress-item + .sa-msc__progress-item::before {
+	position: absolute;
+	top: calc(22px - var(--sa-msc-line) / 2);
+	right: 50%;
+	left: -50%;
+	z-index: 0;
+	height: var(--sa-msc-line);
+	background: var(--sa-color-border);
+	content: "";
+}
+
+.sa-msc__progress-item.is-done + .sa-msc__progress-item::before,
+.sa-msc__progress-item.is-done + .sa-msc__progress-item.is-current::before {
+	background: var(--sa-color-primary);
+}
+
+.sa-msc__progress-button {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.35rem;
+	min-width: 44px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--sa-color-text);
+	font: inherit;
+	cursor: pointer;
+}
+
+.sa-msc__progress-button:disabled {
+	cursor: default;
+}
+
+.sa-msc__progress-number {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border: 2px solid var(--sa-color-border);
+	border-radius: 50%;
+	background: var(--sa-color-surface);
+	font-weight: 800;
+}
+
+.sa-msc__progress-label {
+	font-size: 0.8125rem;
+	font-weight: 700;
+	text-align: center;
+}
+
+.is-done > .sa-msc__progress-button .sa-msc__progress-number {
+	border-color: var(--sa-color-primary);
+	background: var(--sa-color-primary);
+}
+
+.is-current > .sa-msc__progress-button .sa-msc__progress-number {
+	border-color: var(--sa-color-text);
+	background: var(--sa-color-accent);
+	box-shadow: 0 0 0 4px var(--sa-color-surface), 0 0 0 6px var(--sa-color-accent);
+}
+
+.is-current > .sa-msc__progress-button .sa-msc__progress-label {
+	text-decoration: underline;
+	text-decoration-color: var(--sa-color-primary);
+	text-decoration-thickness: 3px;
+	text-underline-offset: 4px;
+}
+
+.sa-msc__progress-button:not(:disabled):hover .sa-msc__progress-number {
+	border-color: var(--sa-color-text);
+}
+
+.sa-msc__progress-button:focus-visible {
+	outline: 3px solid var(--sa-color-text);
+	outline-offset: 4px;
+	border-radius: var(--sa-radius-sm);
+}
+
+@media (max-width: 599px) {
+	.sa-msc__progress-label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.is-current > .sa-msc__progress-button .sa-msc__progress-label {
+		position: static;
+		width: auto;
+		height: auto;
+		clip-path: none;
+		white-space: normal;
+	}
+
+	.sa-msc__progress-number {
+		width: 40px;
+		height: 40px;
+	}
+
+	.sa-msc__progress-item + .sa-msc__progress-item::before {
+		top: calc(20px - var(--sa-msc-line) / 2);
+	}
+}
+
+.sa-msc__title {
+	margin: 0 0 1rem;
+	font-size: clamp(1.25rem, 3vw, 1.5rem);
+	scroll-margin-top: 120px;
+}
+
+.sa-msc__title:focus {
+	outline: none;
+}
+
+.sa-msc__title:focus-visible {
+	outline: 3px solid var(--sa-color-text);
+	outline-offset: 4px;
+}
+
+.sa-msc-subtitle {
+	margin: 1.5rem 0 0.75rem;
+	font-size: 1.0625rem;
+	font-weight: 800;
+}
+
+/* Un paso a la vez */
+.sa-msc.is-enhanced:not([data-sa-step="1"]) .sa-step-1,
+.sa-msc.is-enhanced:not([data-sa-step="2"]) .sa-step-2,
+.sa-msc.is-enhanced:not([data-sa-step="3"]) .sa-step-3,
+.sa-msc.is-enhanced:not([data-sa-step="4"]) .sa-step-4,
+.sa-msc.is-enhanced:not([data-sa-step="5"]) .sa-step-5,
+.sa-msc.is-enhanced:not([data-sa-step="1"]) .woocommerce-account-fields,
+.sa-msc.is-enhanced:not([data-sa-step="1"], [data-sa-step="2"]) .sa-msc__billing,
+.sa-msc.is-enhanced:not([data-sa-step="3"]) .sa-msc__shipping,
+.sa-msc.is-enhanced .woocommerce-billing-fields > h3,
+.sa-msc.is-enhanced .woocommerce-additional-fields > h3:not(.sa-msc-subtitle),
+.sa-msc.is-enhanced .woocommerce-shipping-fields:not(:has(*)) {
+	display: none;
+}
+
+/* WooCommerce muestra los campos de dirección con estilo en línea: se fuerza
+   el ocultamiento de los que no son del paso actual. */
+.sa-msc.is-enhanced:not([data-sa-step="1"]) .form-row.sa-step-1,
+.sa-msc.is-enhanced:not([data-sa-step="2"]) .form-row.sa-step-2,
+.sa-msc.is-enhanced:not([data-sa-step="3"]) .form-row.sa-step-3,
+.sa-msc.is-enhanced .form-row[hidden],
+.sa-msc__actions .button[hidden] {
+	display: none !important;
+}
+
+/* Tarjeta del paso */
+.sa-msc .sa-msc__customer,
+.sa-msc .sa-msc__review {
+	display: block;
+	width: 100%;
+	margin: 0;
+	float: none;
+}
+
+.sa-msc.is-enhanced .sa-msc__customer:has(.sa-msc__billing),
+.sa-msc.is-enhanced .sa-msc__review {
+	padding: clamp(1rem, 3vw, 1.75rem);
+	border: 1px solid var(--sa-color-border);
+	border-radius: var(--sa-radius);
+	background: var(--sa-color-surface);
+}
+
+.sa-msc.is-enhanced[data-sa-step="4"] .sa-msc__customer,
+.sa-msc.is-enhanced[data-sa-step="5"] .sa-msc__customer,
+.sa-msc.is-enhanced:not([data-sa-step="4"], [data-sa-step="5"]) .sa-msc__review {
+	display: none;
+}
+
+.sa-msc .col2-set .col-1,
+.sa-msc .col2-set .col-2 {
+	width: 100%;
+	float: none;
+}
+
+/* Botones Anterior / Continuar */
+.sa-msc__actions {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-top: 1.25rem;
+}
+
+.sa-msc__actions .button {
+	min-height: 48px;
+	padding-inline: 1.5rem;
+	font-weight: 800;
+}
+
+.sa-msc__next {
+	margin-left: auto;
+}
+
+.sa-msc .sa-msc__next,
+.sa-msc #place_order {
+	border: 2px solid var(--sa-color-primary);
+	background: var(--sa-color-primary);
+	color: var(--sa-color-text);
+}
+
+.sa-msc .sa-msc__next:hover,
+.sa-msc #place_order:hover {
+	border-color: var(--sa-color-text);
+	background: var(--sa-color-accent);
+}
+
+.sa-msc .sa-msc__prev {
+	border: 2px solid var(--sa-color-text);
+	background: var(--sa-color-surface);
+	color: var(--sa-color-text);
+}
+
+.sa-msc #place_order {
+	width: 100%;
+	min-height: 52px;
+	font-size: 1.0625rem;
+	font-weight: 800;
+}
+
+/* Paso 3: empresas de transporte */
+.sa-msc-rates {
+	margin-bottom: 1.25rem;
+}
+
+.sa-msc-rates.is-invalid {
+	padding: 0.5rem;
+	border: 2px dashed var(--sa-color-text);
+	box-shadow: inset 4px 0 0 var(--sa-color-accent);
+	border-radius: var(--sa-radius);
+}
+
+.sa-msc-rates__list {
+	display: grid;
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.sa-msc-rates__legend {
+	margin-bottom: 0.75rem;
+	font-weight: 700;
+}
+
+.sa-rate {
+	position: relative;
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: start;
+	gap: 0.75rem;
+	padding: 1rem;
+	border: 2px solid var(--sa-color-border);
+	border-radius: var(--sa-radius);
+	background: var(--sa-color-surface);
+	cursor: pointer;
+}
+
+.sa-rate:hover {
+	border-color: var(--sa-color-text);
+}
+
+.sa-rate:has(.sa-rate__input:checked) {
+	border-color: var(--sa-color-primary);
+	background: var(--sa-color-background);
+	box-shadow: inset 6px 0 0 var(--sa-color-primary);
+}
+
+.sa-rate__input {
+	width: 20px;
+	height: 20px;
+	margin: 0.15rem 0 0;
+	accent-color: var(--sa-color-primary);
+}
+
+.sa-rate__input:focus-visible {
+	outline: 3px solid var(--sa-color-text);
+	outline-offset: 2px;
+}
+
+.sa-rate__body {
+	display: grid;
+	gap: 0.15rem;
+}
+
+.sa-rate__name {
+	font-weight: 800;
+}
+
+.sa-rate__mode {
+	justify-self: start;
+	padding: 0.05rem 0.5rem;
+	border-radius: 999px;
+	background: var(--sa-color-accent);
+	font-size: 0.8125rem;
+	font-weight: 700;
+}
+
+.sa-rate__eta,
+.sa-rate__desc {
+	font-size: 0.875rem;
+}
+
+.sa-rate__price {
+	font-weight: 800;
+	white-space: nowrap;
+}
+
+@media (max-width: 479px) {
+	.sa-rate {
+		grid-template-columns: auto 1fr;
+	}
+
+	.sa-rate__price {
+		grid-column: 2;
+	}
+}
+
+.sa-msc-carrier-note {
+	margin: 0 0 1rem;
+	padding: 0.75rem 1rem;
+	border-left: 4px solid var(--sa-color-accent);
+	background: var(--sa-color-background);
+}
+
+.sa-msc .sa-recipient-self {
+	margin-top: 1rem;
+	padding: 0.75rem 1rem;
+	border-radius: var(--sa-radius-sm);
+	background: var(--sa-color-background);
+	font-weight: 700;
+}
+
+.sa-msc .sa-recipient-self input {
+	width: 20px;
+	height: 20px;
+	margin-right: 0.5rem;
+	accent-color: var(--sa-color-primary);
+	vertical-align: -4px;
+}
+
+.sa-msc input[readonly],
+.sa-msc select.is-locked {
+	background: var(--sa-color-background);
+}
+
+.sa-msc select.is-locked {
+	pointer-events: none;
+}
+
+/* Paso 4: resumen */
+.sa-msc-summary {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 1rem;
+}
+
+.sa-sum {
+	padding: 1rem;
+	border: 1px solid var(--sa-color-border);
+	border-radius: var(--sa-radius);
+	background: var(--sa-color-background);
+}
+
+.sa-sum__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	margin-bottom: 0.5rem;
+}
+
+.sa-sum__head h4 {
+	margin: 0;
+	font-size: 1rem;
+}
+
+.sa-sum__edit {
+	min-height: 36px;
+	padding: 0 0.9rem;
+	border: 2px solid var(--sa-color-text);
+	border-radius: 999px;
+	background: var(--sa-color-surface);
+	color: var(--sa-color-text);
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.sa-sum__edit:hover {
+	background: var(--sa-color-accent);
+}
+
+.sa-sum__edit:focus-visible {
+	outline: 3px solid var(--sa-color-text);
+	outline-offset: 2px;
+}
+
+.sa-sum dl {
+	display: grid;
+	grid-template-columns: minmax(0, 40%) 1fr;
+	gap: 0.25rem 0.75rem;
+	margin: 0;
+	font-size: 0.9375rem;
+}
+
+.sa-sum dt {
+	font-weight: 700;
+}
+
+.sa-sum dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+/* Paso 5: pago */
+.sa-msc__total {
+	margin: 0 0 1rem;
+	padding: 0.75rem 1rem;
+	border-radius: var(--sa-radius-sm);
+	background: var(--sa-color-accent);
+	font-size: 1.125rem;
+	font-weight: 800;
+}
+
+.sa-msc__total:empty {
+	display: none;
+}
+
+.sa-pay__data {
+	display: grid;
+	grid-template-columns: minmax(0, 45%) 1fr;
+	gap: 0.25rem 0.75rem;
+	margin: 0 0 1rem;
+}
+
+.sa-pay__row {
+	display: contents;
+}
+
+.sa-pay__data dt {
+	font-weight: 700;
+}
+
+.sa-pay__data dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.sa-pay__amount {
+	font-size: 1.125rem;
+}
+
+.sa-pay__qr {
+	margin: 0 0 1rem;
+	text-align: center;
+}
+
+.sa-pay__qr img {
+	width: 200px;
+	height: auto;
+	border: 1px solid var(--sa-color-border);
+	border-radius: var(--sa-radius-sm);
+	background: var(--sa-color-surface);
+}
+
+.sa-pay .description {
+	display: block;
+	margin-top: 0.25rem;
+	font-size: 0.875rem;
+}
+
+.sa-pay__status {
+	display: block;
+	margin-top: 0.5rem;
+	font-weight: 700;
+}
+
+.sa-pay__remove {
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--sa-color-text);
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.sa-order-data {
+	display: grid;
+	grid-template-columns: minmax(0, 40%) 1fr;
+	gap: 0.25rem 0.75rem;
+}
+
+.sa-order-data dt {
+	font-weight: 700;
+}
+
+.sa-order-data dd {
+	margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.sa-rate,
+	.sa-msc__progress-number {
+		transition: border-color 0.15s ease, background-color 0.15s ease;
+	}
+}

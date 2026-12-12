@@ -161,6 +161,36 @@ categorías de prueba de 3 niveles solo en la base de datos local.
 | M9 | PHPCS, ESLint, Stylelint, PHPUnit (19 pruebas) | Superada (0 errores; 9 avisos previos de `!important`) |
 | M10 | M2–M8 repetidas con el ZIP 1.3.0 instalado (CSS y JS minificados) | Superada (mismos resultados) |
 
+## Checkout de 5 pasos — versión 1.4.0 (12-12-2026)
+
+Entorno local (WordPress 7.2, WooCommerce 11.3.2 con HPOS, PHP 8.3.6,
+Chromium con Playwright). Datos de prueba solo en la base de datos local:
+un producto de S/67, una página de términos, Shalom y Olva activados con
+agencias y tarifas marcadas «PRUEBA», Yape y Transferencia con datos
+«PRUEBA». Nada de eso está en el repositorio.
+
+| # | Prueba | Resultado |
+|---|---|---|
+| P1 | Escritorio, página con el bloque «Finalizar compra»: DNI y boleta → Arequipa/Arequipa/Cayma → Shalom recojo en agencia (lista) → revisión → Yape con número de operación y comprobante PNG → pedido «En espera», UBIGEO 040103, comprobante en la carpeta privada, stock reducido (HPOS) | Superada |
+| P2 | «Continuar» con el paso vacío: no avanza y enfoca el primer campo con error; «Editar» en la revisión vuelve al paso con los datos conservados | Superada |
+| P3 | Móvil (iPhone 13): comprador con RUC (factura prellenada); factura sin dirección fiscal bloquea el paso 1; Enter avanza de paso sin enviar el pedido | Superada |
+| P4 | Lima Metropolitana: solo provincia Lima y 43 distritos; Olva a domicilio con tarifa por departamento (S/10), dirección prellenada del paso 2; total S/77 | Superada |
+| P5 | Destinatario distinto con DNI inválido: bloqueado; sin número de operación: error del servidor que vuelve al paso 5 y enfoca el campo | Superada |
+| P6 | JavaScript desactivado en el envío (POST directo): el servidor rechaza distrito inexistente, agencia, destinatario y número de operación, cada error ligado a su campo | Superada |
+| P7 | Departamento sin agencias configuradas (Cusco con Shalom): se piden nombre y dirección de la agencia | Superada |
+| P8 | Administrador: guardar agencia y tarifa por departamento; pedido con bloque de transporte, destinatario y pago; «Ver comprobante adjunto» | Superada |
+| P9 | Comprobante: administrador 200 (`image/png`, `nosniff`); nonce inválido 403; sin sesión 400; cliente 403 | Superada |
+| P10 | Correos (plantillas renderizadas): cliente «En espera» con envío, destinatario, datos bancarios y operación; tienda «Nuevo pedido» con envío y operación | Superada |
+| P11 | Opción desactivada: la página con bloque muestra el bloque original y la clásica muestra las tarifas en radios | Superada |
+| P12 | axe-core 4.14.1 en los 5 pasos (escritorio; pasos 4 y 5 también en móvil) | Sin violaciones |
+| P13 | Errores de consola | 0 |
+| P14 | PHPCS, ESLint, Stylelint, PHPUnit (22 pruebas, 180 aserciones) | Superada |
+| P15 | P1–P5 y P12–P13 repetidas con el ZIP 1.4.0 instalado (`checkout-steps.min.js`) | Superada (pedidos «En espera», sin violaciones axe, 0 errores) |
+
+No probado: Elementor Pro (widget de checkout), pasarelas reales, correo
+real, traducción es_PE de WooCommerce (algunos textos de WooCommerce se ven
+en inglés en local porque falta su paquete de idioma).
+
 ## No ejecutadas (pendientes en staging)
 
 - Elementor Pro Theme Builder (header/footer/single/archive): solo hay prueba de humo con Elementor Free.

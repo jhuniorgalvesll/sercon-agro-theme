@@ -2,11 +2,12 @@
 /**
  * Transportistas: almacenamiento de la configuración y cálculo de coberturas.
  *
- * La configuración (nombre, cobertura por departamento, modalidades, tarifas,
- * pago del flete y tiempos estimados) la define el administrador en
- * WooCommerce → Transportistas. El tema NO trae tarifas ni coberturas reales:
- * los transportistas sugeridos se crean desactivados y sin cobertura ni costo
- * hasta que el administrador los confirme.
+ * La configuración (nombre, cobertura por departamento, modalidades, tarifas
+ * generales y por departamento, pago del flete, tiempos estimados, agencias y
+ * condiciones) la define el administrador en WooCommerce → Transportistas.
+ * El tema NO trae tarifas, agencias ni coberturas: los transportistas
+ * sugeridos se crean desactivados, solo con sus modalidades, hasta que el
+ * administrador confirme los datos con cada empresa.
  *
  * @package SerconAgro
  */
@@ -67,6 +68,7 @@ final class Carriers {
 		$mode = array(
 			'enabled' => false,
 			'cost'    => '',
+			'costs'   => array(),
 			'freight' => self::FREIGHT_COORDINATE,
 			'eta'     => '',
 		);
@@ -81,34 +83,86 @@ final class Carriers {
 				self::MODE_HOME   => $mode,
 			),
 			'note'     => '',
+			'agencies' => array(),
 			'order'    => 0,
 		);
 	}
 
 	/**
-	 * Transportistas sugeridos. Se crean DESACTIVADOS y sin cobertura,
-	 * tarifas ni tiempos: el administrador debe confirmarlos.
+	 * Agencia vacía.
+	 *
+	 * @return array
+	 */
+	public static function blank_agency() {
+		return array(
+			'id'       => '',
+			'name'     => '',
+			'address'  => '',
+			'state'    => '',
+			'province' => '',
+			'district' => '',
+			'hours'    => '',
+			'enabled'  => true,
+		);
+	}
+
+	/**
+	 * Transportistas sugeridos con sus modalidades habituales. Se crean
+	 * DESACTIVADOS y sin cobertura, tarifas, agencias ni tiempos: el
+	 * administrador debe confirmarlos con cada empresa antes de activarlos.
 	 *
 	 * @return array
 	 */
 	public static function seeds() {
 		$names = array(
-			'shalom'      => 'Shalom',
-			'olva'        => 'Olva Courier',
-			'mavisur'     => 'Mavisur',
-			'norte'       => 'Transporte con cobertura al norte',
-			'sur'         => 'Transporte con cobertura al sur',
-			'coordinacion' => 'Otra empresa (previa coordinación)',
+			'shalom'  => array( 'Shalom', array( self::MODE_AGENCY ) ),
+			'olva'    => array( 'Olva Courier', array( self::MODE_HOME, self::MODE_AGENCY ) ),
+			'mavisur' => array( 'Mavisur', array( self::MODE_AGENCY ) ),
+			'flores'  => array( 'Transportes Flores', array( self::MODE_AGENCY ) ),
 		);
 		$list  = array();
 		$order = 0;
-		foreach ( $names as $id => $name ) {
+		foreach ( $names as $id => $def ) {
 			$order           += 10;
-			$carrier          = self::blank( $id, $name );
+			$carrier          = self::blank( $id, $def[0] );
 			$carrier['order'] = $order;
-			$list[ $id ]      = $carrier;
+			foreach ( $def[1] as $mode ) {
+				$carrier['modes'][ $mode ]['enabled'] = true;
+			}
+			$list[ $id ] = $carrier;
 		}
 		return $list;
+	}
+
+	/**
+	 * Actualiza una lista guardada por la versión 1.1.0: agrega los
+	 * transportistas sugeridos que falten y quita los marcadores genéricos de
+	 * 1.1.0 («cobertura al norte/sur», «otra empresa») solo si nunca se
+	 * configuraron. No toca nada que el administrador haya editado.
+	 *
+	 * @param array $stored Lista guardada.
+	 * @return array
+	 */
+	public static function migrate( array $stored ) {
+		foreach ( array( 'norte', 'sur', 'coordinacion' ) as $old ) {
+			if ( ! isset( $stored[ $old ] ) ) {
+				continue;
+			}
+			$c       = self::sanitize( (array) $stored[ $old ] );
+			$touched = $c['enabled'] || $c['states'] || 'all' === $c['coverage'] || '' !== $c['note'];
+			foreach ( $c['modes'] as $m ) {
+				$touched = $touched || $m['enabled'] || '' !== $m['cost'] || '' !== $m['eta'];
+			}
+			if ( ! $touched ) {
+				unset( $stored[ $old ] );
+			}
+		}
+		foreach ( self::seeds() as $id => $seed ) {
+			if ( ! isset( $stored[ $id ] ) ) {
+				$stored[ $id ] = $seed;
+			}
+		}
+		return $stored;
 	}
 
 	/**
@@ -118,7 +172,7 @@ final class Carriers {
 	 */
 	public static function all() {
 		$stored = function_exists( 'get_option' ) ? get_option( self::OPTION, null ) : null;
-		$list   = is_array( $stored ) ? $stored : self::seeds();
+		$list   = is_array( $stored ) ? self::migrate( $stored ) : self::seeds();
 		$clean  = array();
 		foreach ( $list as $carrier ) {
 			$carrier = self::sanitize( (array) $carrier );
@@ -166,6 +220,9 @@ final class Carriers {
 	 * @return string
 	 */
 	public static function sanitize_cost( $value ) {
+		if ( is_array( $value ) ) {
+			return '';
+		}
 		$value = str_replace( ',', '.', trim( (string) $value ) );
 		if ( '' === $value || ! preg_match( '/^\d+(\.\d{1,2})?$/', $value ) ) {
 			return '';
@@ -204,8 +261,23 @@ final class Carriers {
 		$carrier['states']   = isset( $raw['states'] ) && is_array( $raw['states'] )
 			? array_values( array_intersect( self::state_codes(), array_map( 'strval', $raw['states'] ) ) )
 			: array();
-		$carrier['note']     = isset( $raw['note'] ) ? self::text( $raw['note'], 200 ) : '';
+		$carrier['note']     = isset( $raw['note'] ) ? self::text( $raw['note'], 500 ) : '';
 		$carrier['order']    = isset( $raw['order'] ) ? (int) $raw['order'] : 0;
+
+		$carrier['agencies'] = array();
+		if ( isset( $raw['agencies'] ) && is_array( $raw['agencies'] ) ) {
+			foreach ( $raw['agencies'] as $agency ) {
+				$agency = self::sanitize_agency( (array) $agency );
+				if ( '' === $agency['name'] || ! empty( $agency['delete'] ) ) {
+					continue;
+				}
+				unset( $agency['delete'] );
+				if ( '' === $agency['id'] || isset( $carrier['agencies'][ $agency['id'] ] ) ) {
+					$agency['id'] = substr( md5( $agency['name'] . '|' . $agency['address'] . '|' . count( $carrier['agencies'] ) ), 0, 10 );
+				}
+				$carrier['agencies'][ $agency['id'] ] = $agency;
+			}
+		}
 
 		foreach ( self::modes() as $mode ) {
 			$src = isset( $raw['modes'][ $mode ] ) && is_array( $raw['modes'][ $mode ] ) ? $raw['modes'][ $mode ] : array();
@@ -213,11 +285,89 @@ final class Carriers {
 			$carrier['modes'][ $mode ] = array(
 				'enabled' => ! empty( $src['enabled'] ),
 				'cost'    => isset( $src['cost'] ) ? self::sanitize_cost( $src['cost'] ) : '',
+				'costs'   => self::sanitize_costs( isset( $src['costs'] ) ? $src['costs'] : array() ),
 				'freight' => isset( $src['freight'] ) && in_array( $src['freight'], self::freight_modes(), true ) ? $src['freight'] : self::FREIGHT_COORDINATE,
 				'eta'     => isset( $src['eta'] ) ? self::text( $src['eta'], 60 ) : '',
 			);
 		}
 		return $carrier;
+	}
+
+	/**
+	 * Tarifas por departamento: solo códigos válidos con importe.
+	 *
+	 * @param mixed $raw Código => importe.
+	 * @return array<string,string>
+	 */
+	public static function sanitize_costs( $raw ) {
+		$out = array();
+		if ( ! is_array( $raw ) ) {
+			return $out;
+		}
+		foreach ( self::state_codes() as $code ) {
+			$cost = isset( $raw[ $code ] ) ? self::sanitize_cost( $raw[ $code ] ) : '';
+			if ( '' !== $cost ) {
+				$out[ $code ] = $cost;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Sanea una agencia.
+	 *
+	 * @param array $raw Datos.
+	 * @return array
+	 */
+	public static function sanitize_agency( array $raw ) {
+		$agency             = self::blank_agency();
+		$agency['id']       = isset( $raw['id'] ) ? substr( (string) preg_replace( '/[^a-z0-9]/', '', strtolower( (string) $raw['id'] ) ), 0, 20 ) : '';
+		$agency['name']     = isset( $raw['name'] ) ? self::text( $raw['name'], 120 ) : '';
+		$agency['address']  = isset( $raw['address'] ) ? self::text( $raw['address'], 200 ) : '';
+		$agency['state']    = isset( $raw['state'] ) && in_array( (string) $raw['state'], self::state_codes(), true ) ? (string) $raw['state'] : '';
+		$agency['province'] = isset( $raw['province'] ) ? self::text( $raw['province'], 80 ) : '';
+		$agency['district'] = isset( $raw['district'] ) ? self::text( $raw['district'], 80 ) : '';
+		$agency['hours']    = isset( $raw['hours'] ) ? self::text( $raw['hours'], 120 ) : '';
+		$agency['enabled']  = ! isset( $raw['enabled'] ) || ! empty( $raw['enabled'] );
+		$agency['delete']   = ! empty( $raw['delete'] );
+		return $agency;
+	}
+
+	/**
+	 * Agencias activas de un transportista para un destino. Si se indica la
+	 * provincia, primero las de esa provincia; luego las del departamento.
+	 *
+	 * @param array  $carrier  Transportista saneado.
+	 * @param string $state    Departamento.
+	 * @param string $province Provincia (opcional).
+	 * @return array[]
+	 */
+	public static function agencies_for( array $carrier, $state, $province = '' ) {
+		$same  = array();
+		$other = array();
+		$lower = function_exists( 'mb_strtolower' ) ? 'mb_strtolower' : 'strtolower';
+		foreach ( (array) $carrier['agencies'] as $agency ) {
+			if ( empty( $agency['enabled'] ) || ( '' !== $agency['state'] && $agency['state'] !== $state ) ) {
+				continue;
+			}
+			if ( '' !== $province && $lower( $agency['province'] ) === $lower( trim( (string) $province ) ) ) {
+				$same[] = $agency;
+			} else {
+				$other[] = $agency;
+			}
+		}
+		return array_merge( $same, $other );
+	}
+
+	/**
+	 * Busca un transportista por id.
+	 *
+	 * @param string $id Id.
+	 * @return array|null
+	 */
+	public static function get( $id ) {
+		$all = self::all();
+		return isset( $all[ $id ] ) ? $all[ $id ] : null;
 	}
 
 	/**
@@ -260,13 +410,14 @@ final class Carriers {
 				if ( empty( $cfg['enabled'] ) ) {
 					continue;
 				}
-				if ( self::FREIGHT_PREPAID === $cfg['freight'] && '' === $cfg['cost'] ) {
+				$cost = isset( $cfg['costs'][ $state ] ) ? $cfg['costs'][ $state ] : $cfg['cost'];
+				if ( self::FREIGHT_PREPAID === $cfg['freight'] && '' === $cost ) {
 					continue;
 				}
 				$options[] = array(
 					'carrier' => $carrier,
 					'mode'    => $mode,
-					'cost'    => self::FREIGHT_PREPAID === $cfg['freight'] ? (float) $cfg['cost'] : 0.0,
+					'cost'    => self::FREIGHT_PREPAID === $cfg['freight'] ? (float) $cost : 0.0,
 					'freight' => $cfg['freight'],
 					'eta'     => $cfg['eta'],
 					'note'    => $carrier['note'],

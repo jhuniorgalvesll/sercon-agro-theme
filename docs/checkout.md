@@ -1,5 +1,11 @@
 # Checkout optimizado y transportistas (desde 1.1.0)
 
+> **Desde 1.4.0** el checkout se muestra en 5 pasos (comprador, ubicación,
+> transporte, revisión y pago), con catálogo UBIGEO, agencias, tarifas por
+> departamento y los métodos de pago Yape y Transferencia bancaria. Ver
+> [checkout-multipaso.md](checkout-multipaso.md). Lo de esta página sigue
+> vigente: los campos, validaciones y claves de 1.1.0 no cambian.
+
 El módulo `inc/checkout/` mejora la página de **Finalizar compra** de
 WooCommerce sin reemplazarla: usa solo hooks, filtros y APIs oficiales, no
 sobrescribe plantillas y no modifica archivos de WooCommerce.

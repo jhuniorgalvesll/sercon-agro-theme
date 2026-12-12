@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T22:39:36+00:00\n"
-"Project-Id-Version: SERCON Agro Theme 1.3.0\n"
+"POT-Creation-Date: 2026-12-12T23:22:14+00:00\n"
+"Project-Id-Version: SERCON Agro Theme 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sercon-agro-theme\n"
 "X-Domain: sercon-agro\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -118,119 +118,245 @@ msgid "Aumentar cantidad"
 msgstr ""
 
 #. translators: %s: estimated delivery time.
-#: inc/checkout/checkout.php:122
+#: inc/checkout/checkout.php:164
+#: inc/checkout/class-multistep.php:532
 #, php-format
 msgid "Tiempo estimado: %s"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:40
-#: inc/checkout/class-carriers-admin.php:41
-#: inc/checkout/class-carriers-admin.php:213
-msgid "Transportistas"
-msgstr ""
-
-#: inc/checkout/class-carriers-admin.php:86
-msgid "Los transportistas solo se muestran en el checkout cuando el método de envío «Transportistas SERCON» está agregado a una zona de envío (por ejemplo, «Perú»)."
+#: inc/checkout/class-carriers-admin.php:42
+#: inc/checkout/class-carriers-admin.php:43
+#: inc/checkout/class-carriers-admin.php:276
+msgid "Checkout y transportistas"
 msgstr ""
 
 #: inc/checkout/class-carriers-admin.php:88
+msgid "Los transportistas solo se muestran en el checkout cuando el método de envío «Transportistas SERCON» está agregado a una zona de envío (por ejemplo, «Perú»)."
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:90
 msgid "Ir a Zonas de envío"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:117
+#: inc/checkout/class-carriers-admin.php:119
 msgid "Agregar transportista"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:123
+#: inc/checkout/class-carriers-admin.php:125
 msgid "Activo"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:123
+#: inc/checkout/class-carriers-admin.php:125
 msgid "Desactivado"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:129
+#: inc/checkout/class-carriers-admin.php:131
+#: inc/checkout/class-carriers-admin.php:215
 msgid "Nombre"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:133
+#: inc/checkout/class-carriers-admin.php:135
 msgid "Estado"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:135
+#: inc/checkout/class-carriers-admin.php:137
 msgid "Mostrar en el checkout"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:137
+#: inc/checkout/class-carriers-admin.php:139
 msgid "Eliminar este transportista"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:142
+#: inc/checkout/class-carriers-admin.php:144
 msgid "Orden"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:146
-#: inc/checkout/class-carriers-admin.php:149
+#: inc/checkout/class-carriers-admin.php:148
+#: inc/checkout/class-carriers-admin.php:151
 msgid "Cobertura"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:150
+#: inc/checkout/class-carriers-admin.php:152
 msgid "Todos los departamentos"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:151
+#: inc/checkout/class-carriers-admin.php:153
 msgid "Solo los departamentos marcados:"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:171
+#: inc/checkout/class-carriers-admin.php:173
 msgid "Disponible"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:172
+#: inc/checkout/class-carriers-admin.php:174
 #: inc/checkout/class-shipping-method.php:152
 msgid "Pago del flete"
 msgstr ""
 
 #. translators: %s: currency symbol.
-#: inc/checkout/class-carriers-admin.php:181
+#: inc/checkout/class-carriers-admin.php:183
 #, php-format
 msgid "Tarifa (%s)"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:185
+#: inc/checkout/class-carriers-admin.php:187
 #: inc/checkout/class-shipping-method.php:153
 msgid "Tiempo estimado"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:186
+#: inc/checkout/class-carriers-admin.php:188
 msgid "Ej.: 2 a 4 días hábiles"
 msgstr ""
 
+#: inc/checkout/class-carriers-admin.php:191
+msgid "Tarifas por departamento (opcional)"
+msgstr ""
+
 #: inc/checkout/class-carriers-admin.php:192
-msgid "Nota para el cliente"
+msgid "Si un departamento tiene tarifa propia, se usa en lugar de la tarifa general. Déjalo vacío para usar la general."
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:205
-msgid "No tienes permisos para ver esta página."
+#: inc/checkout/class-carriers-admin.php:203
+msgid "Condiciones de envío"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:215
-msgid "Transportistas guardados."
+#: inc/checkout/class-carriers-admin.php:206
+msgid "Se muestran al cliente al elegir este transportista (p. ej. horarios, documentos para recoger, embalaje)."
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:210
+msgid "Agencias"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:212
+msgid "Agencias de destino para «Recojo en agencia». El cliente ve las del departamento elegido; si no hay ninguna, escribe el nombre y la dirección de la agencia."
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:216
+#: inc/checkout/class-fields.php:307
+#: inc/customizer.php:185
+#: template-parts/content/home-institutional.php:41
+msgid "Dirección"
 msgstr ""
 
 #: inc/checkout/class-carriers-admin.php:217
-msgid "Configura las empresas de transporte que se ofrecen en el checkout. Solo se muestran al cliente los transportistas activos que cubren el departamento de destino. Una modalidad con flete «Pagado en la tienda» solo se muestra si tiene tarifa."
+#: inc/checkout/class-fields.php:297
+msgid "Departamento"
 msgstr ""
 
 #: inc/checkout/class-carriers-admin.php:218
-msgid "Los transportistas sugeridos vienen desactivados y sin cobertura ni tarifas: confirma los datos con cada empresa antes de activarlos. Para «Recojo en tienda» usa el método nativo «Recogida local» de WooCommerce."
+#: inc/checkout/class-fields.php:222
+#: inc/checkout/class-fields.php:541
+msgid "Provincia"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:229
+#: inc/checkout/class-carriers-admin.php:219
+#: inc/checkout/class-fields.php:302
+msgid "Distrito"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:220
+#: inc/checkout/class-multistep.php:650
+#: template-parts/content/home-institutional.php:44
+msgid "Horario"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:221
+msgid "Activa"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:222
+msgid "Eliminar"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:234
+msgid "Nombre de la agencia"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:234
+msgid "Nueva agencia"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:235
+#: inc/checkout/class-multistep.php:341
+#: inc/checkout/class-order-display.php:57
+msgid "Dirección de la agencia"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:236
+msgid "Departamento de la agencia"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:237
+msgid "Cualquiera"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:242
+msgid "Provincia de la agencia"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:243
+msgid "Distrito de la agencia"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:244
+#: inc/checkout/class-order-display.php:58
+msgid "Horario de la agencia"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:245
+msgid "Agencia activa"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:250
+msgid "Eliminar agencia"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:255
+msgid "Guarda para obtener más filas vacías."
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:268
+msgid "No tienes permisos para ver esta página."
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:278
+msgid "Transportistas guardados."
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:280
+msgid "Configura las empresas de transporte que se ofrecen en el checkout. Solo se muestran al cliente los transportistas activos que cubren el departamento de destino. Una modalidad con flete «Pagado en la tienda» solo se muestra si tiene tarifa."
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:281
+msgid "Los transportistas sugeridos (Shalom, Olva Courier, Mavisur y Transportes Flores) vienen desactivados y sin cobertura, tarifas ni agencias: confirma los datos con cada empresa antes de activarlos. Puedes agregar otras empresas al final. Para «Recojo en tienda» usa el método nativo «Recogida local» de WooCommerce."
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:285
+msgid "Checkout"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:288
+msgid "Checkout en 5 pasos"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:291
+msgid "Usar el checkout de 5 pasos (comprador, ubicación, transporte, revisión y pago)"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:292
+msgid "Si la página de pago usa el bloque «Finalizar compra», el tema muestra en su lugar el checkout de 5 pasos sin modificar la página. Desmárcalo para volver al checkout original."
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:296
+msgid "Transportistas"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:304
 msgid "Guardar transportistas"
 msgstr ""
 
-#: inc/checkout/class-carriers-admin.php:248
+#: inc/checkout/class-carriers-admin.php:326
 msgid "No tienes permisos para realizar esta acción."
 msgstr ""
 
@@ -283,6 +409,7 @@ msgid "Para emitir factura ingresa la dirección fiscal."
 msgstr ""
 
 #: inc/checkout/class-fields.php:100
+#: inc/checkout/class-multistep.php:207
 msgid "DNI"
 msgstr ""
 
@@ -293,6 +420,7 @@ msgid "RUC"
 msgstr ""
 
 #: inc/checkout/class-fields.php:102
+#: inc/checkout/class-multistep.php:208
 msgid "Carné de Extranjería"
 msgstr ""
 
@@ -325,13 +453,10 @@ msgstr ""
 msgid "Razón social"
 msgstr ""
 
-#: inc/checkout/class-fields.php:222
-#: inc/checkout/class-fields.php:541
-msgid "Provincia"
-msgstr ""
-
 #: inc/checkout/class-fields.php:231
 #: inc/checkout/class-fields.php:558
+#: inc/checkout/class-manual-gateway.php:172
+#: inc/checkout/class-order-display.php:178
 msgid "Comprobante de pago"
 msgstr ""
 
@@ -354,25 +479,14 @@ msgstr ""
 msgid "Dirección fiscal"
 msgstr ""
 
-#: inc/checkout/class-fields.php:297
-msgid "Departamento"
-msgstr ""
-
-#: inc/checkout/class-fields.php:302
-msgid "Distrito"
-msgstr ""
-
-#: inc/checkout/class-fields.php:307
-#: inc/customizer.php:185
-#: template-parts/content/home-institutional.php:41
-msgid "Dirección"
-msgstr ""
-
 #: inc/checkout/class-fields.php:311
+#: inc/checkout/class-multistep.php:318
+#: inc/checkout/class-order-display.php:61
 msgid "Referencia"
 msgstr ""
 
 #: inc/checkout/class-fields.php:503
+#: inc/checkout/class-multistep.php:323
 msgid "Selecciona…"
 msgstr ""
 
@@ -382,6 +496,571 @@ msgstr ""
 
 #: inc/checkout/class-fields.php:592
 msgid "Observaciones adicionales"
+msgstr ""
+
+#: inc/checkout/class-gateway-transfer.php:24
+msgid "Transferencia bancaria (SERCON)"
+msgstr ""
+
+#: inc/checkout/class-gateway-transfer.php:25
+msgid "Muestra tus cuentas bancarias con CCI; el cliente registra el número de operación y puede adjuntar la constancia. El pedido queda «En espera» hasta que verifiques el pago."
+msgstr ""
+
+#: inc/checkout/class-gateway-transfer.php:33
+msgid "Transferencia bancaria"
+msgstr ""
+
+#. translators: %d: account number (1-3).
+#: inc/checkout/class-gateway-transfer.php:37
+#, php-format
+msgid "Cuenta %d"
+msgstr ""
+
+#: inc/checkout/class-gateway-transfer.php:41
+#: inc/checkout/class-gateway-transfer.php:98
+msgid "Banco"
+msgstr ""
+
+#: inc/checkout/class-gateway-transfer.php:45
+#: inc/checkout/class-gateway-yape.php:40
+msgid "Titular de la cuenta"
+msgstr ""
+
+#: inc/checkout/class-gateway-transfer.php:49
+#: inc/checkout/class-gateway-transfer.php:100
+msgid "Número de cuenta"
+msgstr ""
+
+#: inc/checkout/class-gateway-transfer.php:53
+msgid "CCI (código de cuenta interbancario)"
+msgstr ""
+
+#: inc/checkout/class-gateway-transfer.php:99
+#: inc/checkout/class-gateway-yape.php:83
+msgid "Titular"
+msgstr ""
+
+#: inc/checkout/class-gateway-transfer.php:101
+msgid "CCI"
+msgstr ""
+
+#: inc/checkout/class-gateway-yape.php:22
+#: inc/checkout/class-gateway-yape.php:32
+msgid "Yape"
+msgstr ""
+
+#: inc/checkout/class-gateway-yape.php:23
+msgid "El cliente paga con Yape (número o QR), registra el número de operación y puede adjuntar la captura. El pedido queda «En espera» hasta que verifiques el pago."
+msgstr ""
+
+#: inc/checkout/class-gateway-yape.php:35
+#: inc/checkout/class-gateway-yape.php:82
+msgid "Número de Yape"
+msgstr ""
+
+#: inc/checkout/class-gateway-yape.php:37
+msgid "Celular asociado a la cuenta de Yape de la tienda."
+msgstr ""
+
+#: inc/checkout/class-gateway-yape.php:44
+msgid "Imagen del QR (URL)"
+msgstr ""
+
+#: inc/checkout/class-gateway-yape.php:46
+msgid "Sube la imagen del QR en Medios → Añadir nuevo y pega aquí su URL. Debe estar en este sitio."
+msgstr ""
+
+#: inc/checkout/class-gateway-yape.php:93
+msgid "Código QR de Yape de la tienda"
+msgstr ""
+
+#: inc/checkout/class-gateway-yape.php:93
+msgid "Escanea el QR desde tu app Yape."
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:34
+#: inc/checkout/class-multistep.php:686
+msgid "Confirmar pedido"
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:56
+msgid "Activar"
+msgstr ""
+
+#. translators: %s: payment method name.
+#: inc/checkout/class-manual-gateway.php:59
+#, php-format
+msgid "Activar %s"
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:63
+msgid "Título"
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:68
+msgid "Descripción"
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:70
+msgid "Paga el importe total y registra el número de operación. Verificaremos el pago antes de despachar tu pedido."
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:73
+#: inc/checkout/class-manual-gateway.php:165
+#: inc/checkout/class-manual-gateway.php:304
+#: inc/checkout/class-manual-gateway.php:341
+#: inc/checkout/class-order-display.php:90
+msgid "Número de operación"
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:77
+#: inc/checkout/class-manual-gateway.php:87
+msgid "Obligatorio"
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:78
+#: inc/checkout/class-manual-gateway.php:86
+msgid "Opcional"
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:82
+msgid "Comprobante de pago (imagen o PDF)"
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:88
+msgid "No pedir"
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:90
+msgid "Los archivos se guardan en una carpeta privada y solo los ven quienes gestionan pedidos."
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:93
+msgid "Instrucciones (página de confirmación y correo)"
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:95
+msgid "Recibimos tu pedido. Lo prepararemos cuando confirmemos la recepción del pago."
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:159
+#: inc/checkout/class-manual-gateway.php:302
+msgid "Importe total"
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:165
+#: inc/checkout/class-manual-gateway.php:172
+#: inc/checkout/class-multistep.php:119
+msgid "obligatorio"
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:165
+#: inc/checkout/class-manual-gateway.php:172
+msgid "(opcional)"
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:167
+msgid "Aparece en la constancia de tu pago (4 a 30 letras o números)."
+msgstr ""
+
+#. translators: %s: maximum size.
+#: inc/checkout/class-manual-gateway.php:179
+#, php-format
+msgid "Captura o PDF de tu pago (JPG, PNG, WebP o PDF; máximo %s)."
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:234
+msgid "Ingresa el número de operación de tu pago."
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:237
+msgid "El número de operación debe tener entre 4 y 30 letras o números."
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:241
+msgid "El comprobante adjunto ya no está disponible. Adjúntalo de nuevo."
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:244
+msgid "Adjunta el comprobante de tu pago."
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:268
+msgid "Pago por verificar: el cliente registró el número de operación y adjuntó un comprobante. Confirma que el dinero llegó antes de cambiar el estado a «Procesando»."
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:269
+msgid "Pago por verificar: confirma que el dinero llegó antes de cambiar el estado a «Procesando»."
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:305
+msgid "Estado del pago"
+msgstr ""
+
+#: inc/checkout/class-manual-gateway.php:305
+msgid "Por verificar"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:85
+#: inc/checkout/class-multistep.php:253
+msgid "Celular"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:250
+msgid "Nombres"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:251
+msgid "Apellidos"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:252
+msgid "Correo electrónico"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:274
+#: inc/checkout/class-multistep.php:640
+msgid "Selecciona la provincia"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:291
+#: inc/checkout/class-multistep.php:641
+msgid "Selecciona el distrito"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:315
+msgid "Av., calle o jirón, número, interior"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:319
+msgid "Ej.: frente al mercado, puerta verde"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:327
+#: inc/checkout/class-order-display.php:56
+msgid "Agencia de destino"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:328
+#: inc/checkout/class-multistep.php:642
+msgid "Selecciona la agencia"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:334
+msgid "Nombre de la agencia de destino"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:348
+#: inc/checkout/class-order-display.php:60
+msgid "Dirección de entrega"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:356
+msgid "Referencia de entrega"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:363
+msgid "Yo recibiré el pedido"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:370
+msgid "Nombres y apellidos del destinatario"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:377
+#: inc/checkout/class-order-display.php:65
+msgid "Documento del destinatario"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:384
+msgid "Número de documento del destinatario"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:394
+#: inc/checkout/class-order-display.php:66
+msgid "Celular del destinatario"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:417
+msgid "Observaciones para el envío"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:479
+msgid "Tu pedido no necesita envío."
+msgstr ""
+
+#: inc/checkout/class-multistep.php:493
+msgid "Elige primero tu departamento, provincia y distrito (paso 2) para ver las empresas de transporte disponibles."
+msgstr ""
+
+#: inc/checkout/class-multistep.php:495
+msgid "No hay empresas de transporte configuradas para tu ubicación. Revisa el paso 2 o escríbenos para coordinar el envío."
+msgstr ""
+
+#: inc/checkout/class-multistep.php:504
+msgid "Elige la empresa de transporte y la modalidad"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:514
+#: inc/checkout/class-shipping-method.php:84
+msgid "Pago en destino"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:516
+msgid "Costo a coordinar"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:518
+msgid "Sin costo"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:520
+#: inc/checkout/class-shipping-method.php:150
+msgid "Transportista"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:521
+#: inc/checkout/class-order-display.php:48
+msgid "Recojo en tienda"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:554
+#: inc/checkout/class-multistep.php:660
+#: inc/checkout/class-multistep.php:668
+#: inc/checkout/class-order-display.php:52
+msgid "Empresa de transporte"
+msgstr ""
+
+#. translators: 1: current step number, 2: total steps, 3: step name.
+#: inc/checkout/class-multistep.php:635
+#, php-format
+msgid "Paso %1$s de %2$s: %3$s"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:636
+msgid "Completa este campo."
+msgstr ""
+
+#: inc/checkout/class-multistep.php:637
+msgid "Ingresa un correo electrónico válido."
+msgstr ""
+
+#: inc/checkout/class-multistep.php:638
+msgid "Revisa los campos marcados para continuar."
+msgstr ""
+
+#: inc/checkout/class-multistep.php:639
+#: inc/checkout/class-multistep.php:765
+msgid "Elige una empresa de transporte."
+msgstr ""
+
+#: inc/checkout/class-multistep.php:643
+msgid "Otra agencia (escribir los datos)"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:644
+msgid "Editar"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:645
+msgid "Sí"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:646
+msgid "paso actual"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:647
+msgid "Costo de envío"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:648
+msgid "Total a pagar"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:649
+msgid "—"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:651
+msgid "No se pudo cargar la lista de distritos. Recarga la página."
+msgstr ""
+
+#: inc/checkout/class-multistep.php:652
+msgid "Subiendo comprobante…"
+msgstr ""
+
+#. translators: %s: file name.
+#: inc/checkout/class-multistep.php:654
+#, php-format
+msgid "Comprobante adjuntado: %s"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:655
+msgid "No se pudo adjuntar el archivo."
+msgstr ""
+
+#: inc/checkout/class-multistep.php:656
+msgid "Quitar"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:658
+#: inc/checkout/class-multistep.php:665
+msgid "Datos del comprador"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:659
+msgid "Ubicación del comprador"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:661
+msgid "Revisión del pedido"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:662
+msgid "Método de pago"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:666
+msgid "Comprobante"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:667
+#: template-parts/checkout/form-checkout.php:29
+msgid "Ubicación"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:669
+msgid "Agencia o dirección de entrega"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:670
+#: inc/checkout/class-order-display.php:64
+msgid "Destinatario"
+msgstr ""
+
+#: inc/checkout/class-multistep.php:763
+msgid "Selecciona una provincia válida del departamento elegido."
+msgstr ""
+
+#: inc/checkout/class-multistep.php:764
+msgid "Selecciona un distrito válido de la provincia elegida."
+msgstr ""
+
+#: inc/checkout/class-multistep.php:766
+msgid "Indica el nombre de la agencia de destino."
+msgstr ""
+
+#: inc/checkout/class-multistep.php:767
+msgid "Indica la dirección de la agencia de destino."
+msgstr ""
+
+#: inc/checkout/class-multistep.php:768
+msgid "Indica la dirección de entrega."
+msgstr ""
+
+#: inc/checkout/class-multistep.php:769
+msgid "Indica los nombres y apellidos de quien recibirá o recogerá el pedido."
+msgstr ""
+
+#: inc/checkout/class-multistep.php:770
+msgid "Indica un documento de identidad válido del destinatario (DNI de 8 dígitos o Carné de Extranjería)."
+msgstr ""
+
+#: inc/checkout/class-multistep.php:771
+msgid "Indica un celular válido del destinatario."
+msgstr ""
+
+#: inc/checkout/class-multistep.php:914
+#: inc/checkout/class-order-display.php:46
+#: inc/checkout/class-shipping-method.php:70
+msgid "Recojo en agencia"
+msgstr ""
+
+#: inc/checkout/class-order-display.php:47
+#: inc/checkout/class-shipping-method.php:70
+msgid "Entrega a domicilio"
+msgstr ""
+
+#: inc/checkout/class-order-display.php:53
+#: inc/checkout/class-shipping-method.php:151
+msgid "Modalidad"
+msgstr ""
+
+#: inc/checkout/class-order-display.php:64
+msgid "(el comprador)"
+msgstr ""
+
+#: inc/checkout/class-order-display.php:68
+msgid "UBIGEO"
+msgstr ""
+
+#: inc/checkout/class-order-display.php:126
+msgid "Transporte y destinatario"
+msgstr ""
+
+#: inc/checkout/class-order-display.php:130
+msgid "Pago por verificar"
+msgstr ""
+
+#: inc/checkout/class-order-display.php:136
+msgid "Ver comprobante adjunto"
+msgstr ""
+
+#: inc/checkout/class-order-display.php:140
+msgid "Cambia el estado a «Procesando» solo después de confirmar en tu banco o en Yape que el dinero llegó."
+msgstr ""
+
+#: inc/checkout/class-order-display.php:158
+#: inc/checkout/class-order-display.php:185
+#: inc/checkout/class-order-display.php:192
+msgid "Envío y destinatario"
+msgstr ""
+
+#: inc/checkout/class-order-display.php:178
+msgid "Adjunto: revísalo en la pantalla del pedido."
+msgstr ""
+
+#: inc/checkout/class-receipts.php:162
+msgid "La sesión expiró. Recarga la página e inténtalo de nuevo."
+msgstr ""
+
+#: inc/checkout/class-receipts.php:165
+msgid "Tu carrito está vacío."
+msgstr ""
+
+#: inc/checkout/class-receipts.php:171
+msgid "No se recibió el archivo."
+msgstr ""
+
+#. translators: %s: maximum size, e.g. 5 MB.
+#: inc/checkout/class-receipts.php:175
+#, php-format
+msgid "El archivo supera el tamaño máximo de %s."
+msgstr ""
+
+#: inc/checkout/class-receipts.php:179
+msgid "Formato no permitido. Adjunta una imagen JPG, PNG o WebP, o un PDF."
+msgstr ""
+
+#: inc/checkout/class-receipts.php:184
+msgid "No se pudo guardar el archivo. Envía el comprobante por WhatsApp o correo."
+msgstr ""
+
+#: inc/checkout/class-receipts.php:190
+msgid "No se pudo guardar el archivo."
+msgstr ""
+
+#: inc/checkout/class-receipts.php:325
+msgid "Enlace no válido."
+msgstr ""
+
+#: inc/checkout/class-receipts.php:328
+msgid "No tienes permisos para ver este comprobante."
+msgstr ""
+
+#: inc/checkout/class-receipts.php:334
+msgid "El comprobante no existe."
 msgstr ""
 
 #: inc/checkout/class-shipping-method.php:31
@@ -410,20 +1089,8 @@ msgctxt "Tax status"
 msgid "Ninguno"
 msgstr ""
 
-#: inc/checkout/class-shipping-method.php:70
-msgid "Entrega a domicilio"
-msgstr ""
-
-#: inc/checkout/class-shipping-method.php:70
-msgid "Recojo en agencia"
-msgstr ""
-
 #: inc/checkout/class-shipping-method.php:82
 msgid "Pagado en la tienda"
-msgstr ""
-
-#: inc/checkout/class-shipping-method.php:84
-msgid "Pago en destino"
 msgstr ""
 
 #: inc/checkout/class-shipping-method.php:86
@@ -454,14 +1121,6 @@ msgstr ""
 
 #: inc/checkout/class-shipping-method.php:122
 msgid "El costo del envío se coordina contigo después de la compra."
-msgstr ""
-
-#: inc/checkout/class-shipping-method.php:150
-msgid "Transportista"
-msgstr ""
-
-#: inc/checkout/class-shipping-method.php:151
-msgid "Modalidad"
 msgstr ""
 
 #: inc/checkout/class-shipping-method.php:153
@@ -955,6 +1614,7 @@ msgstr ""
 
 #: index.php:39
 #: single.php:22
+#: template-parts/checkout/form-checkout.php:103
 #: template-parts/content/home-hero.php:82
 msgid "Anterior"
 msgstr ""
@@ -1177,6 +1837,58 @@ msgstr ""
 msgid "Barra lateral"
 msgstr ""
 
+#: template-parts/checkout/form-checkout.php:23
+msgid "Debes iniciar sesión para finalizar la compra."
+msgstr ""
+
+#: template-parts/checkout/form-checkout.php:28
+msgid "Comprador"
+msgstr ""
+
+#: template-parts/checkout/form-checkout.php:30
+msgid "Transporte"
+msgstr ""
+
+#: template-parts/checkout/form-checkout.php:31
+msgid "Revisión"
+msgstr ""
+
+#: template-parts/checkout/form-checkout.php:32
+msgid "Pago"
+msgstr ""
+
+#: template-parts/checkout/form-checkout.php:35
+msgid "Finalizar compra"
+msgstr ""
+
+#: template-parts/checkout/form-checkout.php:37
+msgid "Pasos de la compra"
+msgstr ""
+
+#: template-parts/checkout/form-checkout.php:77
+msgid "Revisa tu pedido"
+msgstr ""
+
+#: template-parts/checkout/form-checkout.php:79
+msgid "Productos"
+msgstr ""
+
+#: template-parts/checkout/form-checkout.php:84
+msgid "Elige cómo pagar"
+msgstr ""
+
+#: template-parts/checkout/form-checkout.php:104
+msgid "Continuar"
+msgstr ""
+
+#: template-parts/checkout/review-shipping.php:26
+msgid "Sin opciones de envío para la ubicación elegida."
+msgstr ""
+
+#: template-parts/checkout/review-shipping.php:28
+msgid "Elige la empresa de transporte en el paso 3."
+msgstr ""
+
 #. translators: %s: search query.
 #: template-parts/content/archive-header.php:12
 #, php-format
@@ -1219,10 +1931,6 @@ msgstr ""
 #: template-parts/content/home-institutional.php:26
 #, php-format
 msgid "Sobre %s"
-msgstr ""
-
-#: template-parts/content/home-institutional.php:44
-msgid "Horario"
 msgstr ""
 
 #: template-parts/content/home-posts.php:31

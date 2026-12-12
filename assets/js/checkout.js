@@ -111,6 +111,16 @@
 		} );
 	}
 
+	// Utilidades compartidas con el checkout de 5 pasos (checkout-steps.js).
+	window.serconAgroCheckoutUtils = {
+		normalize: normalize,
+		isValidRuc: isValidRuc,
+		documentError: documentError,
+		isValidPhone: isValidPhone,
+		setError: setError,
+		refresh: function () {},
+	};
+
 	function init() {
 		var form = document.querySelector( 'form.woocommerce-checkout' );
 		var docType = document.getElementById( 'billing_sercon_document_type' );
@@ -174,6 +184,7 @@
 			radio.addEventListener( 'change', refresh );
 		} );
 
+		window.serconAgroCheckoutUtils.refresh = refresh;
 		refresh();
 	}
 

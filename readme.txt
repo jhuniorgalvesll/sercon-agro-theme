@@ -3,7 +3,7 @@ Contributors: lliuya
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,5 +43,9 @@ GNU General Public License for more details.
 * Manrope, Copyright 2018 The Manrope Project Authors
   License: SIL Open Font License 1.1, https://openfontlicense.org
   Source: https://github.com/sharanda/manrope
+* assets/data/ubigeo-pe.json: catálogo UBIGEO (INEI) generado con
+  tools/build-ubigeo.py a partir de:
+  - https://github.com/MichaelSuarez0/ubigeos_peru (MIT License)
+  - https://github.com/AlejandroPerezPortocarrero/historic_ubigeo_peru (MIT License)
 * Iconos SVG: creados para este tema, GPL-2.0-or-later.
 * screenshot.png: captura propia del tema, GPL-2.0-or-later.

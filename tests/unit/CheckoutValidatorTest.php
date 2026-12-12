@@ -7,6 +7,7 @@
 
 use PHPUnit\Framework\TestCase;
 use SerconAgro\Checkout\Carriers;
+use SerconAgro\Checkout\Ubigeo;
 use SerconAgro\Checkout\Validator;
 
 /**
@@ -80,18 +81,109 @@ final class CheckoutValidatorTest extends TestCase {
 
 	public function test_seeds_are_disabled_and_without_data() {
 		$seeds = Carriers::seeds();
-		$this->assertCount( 6, $seeds );
+		$this->assertSame( array( 'shalom', 'olva', 'mavisur', 'flores' ), array_keys( $seeds ) );
+		$this->assertSame( 'Transportes Flores', $seeds['flores']['name'] );
+		$this->assertTrue( $seeds['olva']['modes']['home']['enabled'] );
+		$this->assertTrue( $seeds['olva']['modes']['agency']['enabled'] );
+		$this->assertFalse( $seeds['shalom']['modes']['home']['enabled'] );
 		foreach ( $seeds as $carrier ) {
 			$this->assertFalse( $carrier['enabled'] );
 			$this->assertSame( array(), $carrier['states'] );
+			$this->assertSame( array(), $carrier['agencies'] );
 			$this->assertSame( 'list', $carrier['coverage'] );
 			foreach ( $carrier['modes'] as $mode ) {
-				$this->assertFalse( $mode['enabled'] );
 				$this->assertSame( '', $mode['cost'] );
+				$this->assertSame( array(), $mode['costs'] );
 				$this->assertSame( '', $mode['eta'] );
 			}
 		}
 		$this->assertSame( array(), Carriers::options_for( $seeds, 'PE', 'LMA' ) );
+	}
+
+	public function test_migrate_keeps_edited_and_adds_missing() {
+		$old            = array(
+			'norte'  => Carriers::blank( 'norte', 'Transporte con cobertura al norte' ),
+			'sur'    => Carriers::blank( 'sur', 'Transporte con cobertura al sur' ),
+			'shalom' => Carriers::blank( 'shalom', 'Shalom editado' ),
+		);
+		$old['sur']['states'] = array( 'ARE' );
+		$new            = Carriers::migrate( $old );
+		$this->assertArrayNotHasKey( 'norte', $new );
+		$this->assertArrayHasKey( 'sur', $new );
+		$this->assertSame( 'Shalom editado', $new['shalom']['name'] );
+		$this->assertArrayHasKey( 'flores', $new );
+		$this->assertArrayHasKey( 'olva', $new );
+	}
+
+	public function test_state_costs_and_agencies() {
+		$c = Carriers::sanitize(
+			array(
+				'id'       => 'olva',
+				'name'     => 'Olva',
+				'enabled'  => '1',
+				'coverage' => 'all',
+				'modes'    => array(
+					'home' => array(
+						'enabled' => '1',
+						'cost'    => '20',
+						'freight' => 'prepaid',
+						'costs'   => array(
+							'LMA' => '10,50',
+							'XXX' => '5',
+							'ARE' => 'abc',
+						),
+					),
+				),
+				'agencies' => array(
+					array(
+						'name'    => 'Agencia <b>Centro</b>',
+						'address' => 'Calle 1',
+						'state'   => 'ARE',
+						'province' => 'Arequipa',
+					),
+					array(
+						'name'    => 'Agencia Cayma',
+						'state'   => 'ARE',
+						'province' => 'Caylloma',
+						'enabled' => '0',
+					),
+					array(
+						'name'    => 'Borrar',
+						'delete'  => '1',
+					),
+					array( 'name' => '' ),
+				),
+			)
+		);
+		$this->assertSame( array( 'LMA' => '10.50' ), $c['modes']['home']['costs'] );
+		$this->assertCount( 2, $c['agencies'] );
+		$first = reset( $c['agencies'] );
+		$this->assertSame( 'Agencia Centro', $first['name'] );
+		$this->assertArrayNotHasKey( 'delete', $first );
+
+		$options = Carriers::options_for( array( $c ), 'PE', 'LMA' );
+		$this->assertSame( 10.5, $options[0]['cost'] );
+		$options = Carriers::options_for( array( $c ), 'PE', 'CUS' );
+		$this->assertSame( 20.0, $options[0]['cost'] );
+
+		$this->assertCount( 1, Carriers::agencies_for( $c, 'ARE', 'Arequipa' ) );
+		$this->assertCount( 0, Carriers::agencies_for( $c, 'LMA' ) );
+	}
+
+	public function test_ubigeo_catalog() {
+		$data = Ubigeo::data();
+		$this->assertSame( 25, $data['counts']['departments'] );
+		$this->assertSame( 196, $data['counts']['provinces'] );
+		$this->assertSame( 1892, $data['counts']['districts'] );
+		$this->assertCount( 26, $data['states'] ); // 25 departamentos; Lima se divide en LMA y LIM.
+		$this->assertSame( array( '1501' => 'Lima' ), Ubigeo::provinces( 'LMA' ) );
+		$this->assertArrayNotHasKey( '1501', Ubigeo::provinces( 'LIM' ) );
+		$this->assertCount( 43, Ubigeo::districts( 'LMA', 'Lima' ) );
+		$this->assertSame( '150122', Ubigeo::code( 'LMA', 'Lima', 'Miraflores' ) );
+		$this->assertSame( '040103', Ubigeo::code( 'ARE', 'arequipa', 'CAYMA' ) );
+		$this->assertSame( '', Ubigeo::code( 'ARE', 'Arequipa', 'Miraflores de Lima' ) );
+		$this->assertSame( '', Ubigeo::code( 'LMA', 'Arequipa', 'Cayma' ) );
+		$this->assertSame( '160405', Ubigeo::code( 'LOR', 'Mariscal Ramón Castilla', 'Santa Rosa de Loreto' ) );
 	}
 
 	public function test_sanitize() {
