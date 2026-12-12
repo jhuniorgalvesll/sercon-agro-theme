@@ -143,6 +143,24 @@ Mismo entorno. Datos de contacto, redes y menús de prueba solo en la base local
 | H5 | axe-core 4.14.1 sobre el header (escritorio y móvil, con carrito) | Sin violaciones |
 | H6 | PHPCS, ESLint, Stylelint, PHPUnit | Superada (0 errores; 9 avisos previos de `!important` en base.css) |
 
+## Encabezado con megamenús — versión 1.3.0 (12-12-2026)
+
+Entorno local (WordPress 7.2, WooCommerce 11.3.2, PHP 8.3.6). Menú de
+categorías de prueba de 3 niveles solo en la base de datos local.
+
+| # | Prueba | Resultado |
+|---|---|---|
+| M1 | Capturas a 1366, 1100, 800 y 390 px y en la página de pago: franja verde con textos blancos, franja blanca, sin saltos de línea | Superada |
+| M2 | Megamenú «Categorías»: abre con clic; al pasar el cursor por la 3.ª categoría se muestra su panel; Esc cierra y devuelve el foco al botón; con teclado, Enter abre y Tab entra en el panel | Superada |
+| M3 | Menú de cuenta: abre con clic y se cierra al hacer clic fuera | Superada |
+| M4 | Elemento del menú principal con dos niveles: se abre como megamenú en columnas | Superada |
+| M5 | Panel móvil: abre desde la izquierda; acordeón de categorías de 2 niveles abierto (`aria-expanded="true"` en 2 filas) | Superada |
+| M6 | Carrito: añadir por AJAX → contador 1 y texto accesible «1 artículo · S/27.00» | Superada |
+| M7 | Errores de consola en escritorio y móvil | 0 |
+| M8 | axe-core 4.14.1 sobre el header (escritorio) y el panel móvil | Solo `color-contrast` (5 y 2 nodos): texto blanco sobre #2BBE4B, 2,4:1. Pendiente de decisión de la tienda (ver `docs/header.md`) |
+| M9 | PHPCS, ESLint, Stylelint, PHPUnit (19 pruebas) | Superada (0 errores; 9 avisos previos de `!important`) |
+| M10 | M2–M8 repetidas con el ZIP 1.3.0 instalado (CSS y JS minificados) | Superada (mismos resultados) |
+
 ## No ejecutadas (pendientes en staging)
 
 - Elementor Pro Theme Builder (header/footer/single/archive): solo hay prueba de humo con Elementor Free.

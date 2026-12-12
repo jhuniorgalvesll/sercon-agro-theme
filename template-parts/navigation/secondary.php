@@ -36,7 +36,7 @@ if ( ! $sercon_agro_has_menu && '' === $sercon_agro_cta_url ) {
 				'theme_location' => 'header_secondary',
 				'container'      => false,
 				'menu_class'     => 'sa-menu sa-menu--secondary',
-				'depth'          => 1,
+				'depth'          => 3,
 				'fallback_cb'    => false,
 			)
 		);

@@ -16,7 +16,7 @@ if ( sercon_agro_is_woocommerce_active() ) {
 		$sercon_agro_actions['account'] = array(
 			'url'   => wc_get_page_permalink( 'myaccount' ),
 			'icon'  => 'user',
-			'label' => is_user_logged_in() ? __( 'Mi cuenta', 'sercon-agro' ) : __( 'Ingresar', 'sercon-agro' ),
+			'label' => __( 'Mi cuenta', 'sercon-agro' ),
 		);
 	}
 	if ( sercon_agro_option( 'header_orders' ) ) {
@@ -50,7 +50,38 @@ if ( ! $sercon_agro_actions ) {
 ?>
 <div class="sa-header__actions">
 	<?php foreach ( $sercon_agro_actions as $sercon_agro_key => $sercon_agro_action ) : ?>
-		<?php if ( 'cart' === $sercon_agro_key ) : ?>
+		<?php if ( 'account' === $sercon_agro_key ) : ?>
+			<?php
+			$sercon_agro_user  = wp_get_current_user();
+			$sercon_agro_name  = $sercon_agro_user->exists() ? ( '' !== $sercon_agro_user->first_name ? $sercon_agro_user->first_name : $sercon_agro_user->display_name ) : '';
+			$sercon_agro_links = array();
+			if ( $sercon_agro_user->exists() && function_exists( 'wc_get_account_menu_items' ) ) {
+				foreach ( wc_get_account_menu_items() as $sercon_agro_endpoint => $sercon_agro_label ) {
+					$sercon_agro_links[] = array( wc_get_account_endpoint_url( $sercon_agro_endpoint ), $sercon_agro_label );
+				}
+			} else {
+				$sercon_agro_links[] = array( $sercon_agro_action['url'], __( 'Ingresar', 'sercon-agro' ) );
+				if ( 'yes' === get_option( 'woocommerce_enable_myaccount_registration' ) ) {
+					$sercon_agro_links[] = array( $sercon_agro_action['url'], __( 'Crear cuenta', 'sercon-agro' ) );
+				}
+				$sercon_agro_links[] = array( wc_get_account_endpoint_url( 'orders' ), __( 'Mis pedidos', 'sercon-agro' ) );
+			}
+			?>
+			<div class="sa-account" data-sa-dropdown>
+				<button type="button" class="sa-account__toggle" aria-expanded="false" aria-controls="sa-account-menu">
+					<span class="sa-account__hello"><?php esc_html_e( 'Hola,', 'sercon-agro' ); ?></span>
+					<span class="sa-account__name">
+						<?php echo '' !== $sercon_agro_name ? esc_html( $sercon_agro_name ) : esc_html__( 'Ingresa', 'sercon-agro' ); ?>
+						<?php sercon_agro_the_icon( 'chevron', 14 ); ?>
+					</span>
+				</button>
+				<ul id="sa-account-menu" class="sa-account__menu" hidden>
+					<?php foreach ( $sercon_agro_links as $sercon_agro_link ) : ?>
+						<li><a href="<?php echo esc_url( $sercon_agro_link[0] ); ?>"><?php echo esc_html( $sercon_agro_link[1] ); ?></a></li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+		<?php elseif ( 'cart' === $sercon_agro_key ) : ?>
 			<a class="sa-header__cart sa-header__action--cart" href="<?php echo esc_url( $sercon_agro_action['url'] ); ?>">
 				<?php
 				// Resumen del servidor; cart.js y los fragmentos de WooCommerce lo actualizan en páginas cacheadas.

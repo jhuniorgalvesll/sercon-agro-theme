@@ -1,7 +1,8 @@
 /**
  * SERCON Agro Theme — navegación accesible (sin dependencias).
  * - Panel lateral móvil (diálogo modal con gestión de foco y Escape).
- * - Megamenú de categorías (disclosure).
+ * - Megamenú de categorías (disclosure) con paneles por categoría.
+ * - Desplegable de cuenta y acordeones del panel móvil.
  * - Botones de submenú del menú principal.
  * - Sombra del header fijo y variable --sa-header-height.
  */
@@ -134,6 +135,83 @@
 				set( false );
 			}
 		} );
+
+		// Megamenú vertical: el elemento activo muestra su panel de subcategorías.
+		var items = panel.querySelectorAll( '.sa-mega__item' );
+		var timer = null;
+
+		function activate( item ) {
+			items.forEach( function ( other ) {
+				other.classList.toggle( 'is-active', other === item );
+			} );
+		}
+
+		items.forEach( function ( item ) {
+			item.addEventListener( 'mouseenter', function () {
+				window.clearTimeout( timer );
+				// Pequeña espera para no cambiar de panel al cruzar en diagonal.
+				timer = window.setTimeout( function () {
+					activate( item );
+				}, 80 );
+			} );
+			var link = item.querySelector( '.sa-mega__link' );
+			if ( link ) {
+				link.addEventListener( 'focus', function () {
+					activate( item );
+				} );
+			}
+		} );
+	}
+
+	/* Desplegables (cuenta) --------------------------------------------- */
+	function initDropdowns() {
+		document.querySelectorAll( '[data-sa-dropdown]' ).forEach( function ( wrap ) {
+			var button = wrap.querySelector( '[aria-controls]' );
+			var menu = button ? document.getElementById( button.getAttribute( 'aria-controls' ) ) : null;
+			if ( ! menu ) {
+				return;
+			}
+
+			function set( open ) {
+				button.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+				menu.hidden = ! open;
+			}
+
+			button.addEventListener( 'click', function () {
+				set( menu.hidden );
+			} );
+			wrap.addEventListener( 'keydown', function ( event ) {
+				if ( 'Escape' === event.key && ! menu.hidden ) {
+					set( false );
+					button.focus();
+				}
+			} );
+			wrap.addEventListener( 'focusout', function ( event ) {
+				if ( event.relatedTarget && ! wrap.contains( event.relatedTarget ) ) {
+					set( false );
+				}
+			} );
+			document.addEventListener( 'click', function ( event ) {
+				if ( ! menu.hidden && ! wrap.contains( event.target ) ) {
+					set( false );
+				}
+			} );
+		} );
+	}
+
+	/* Acordeones (categorías del panel móvil) --------------------------- */
+	function initAccordions() {
+		document.querySelectorAll( '[data-sa-accordion]' ).forEach( function ( button ) {
+			var target = document.getElementById( button.getAttribute( 'aria-controls' ) );
+			if ( ! target ) {
+				return;
+			}
+			button.addEventListener( 'click', function () {
+				var open = 'true' !== button.getAttribute( 'aria-expanded' );
+				button.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+				target.hidden = ! open;
+			} );
+		} );
 	}
 
 	/* Submenús ----------------------------------------------------------- */
@@ -188,6 +266,8 @@
 	function init() {
 		initDrawer();
 		initDepartments();
+		initDropdowns();
+		initAccordions();
 		initSubmenus();
 		initStickyHeader();
 	}

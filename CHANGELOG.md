@@ -11,6 +11,38 @@ manifiesto de la release y SERCON Update Manager la muestra al administrador.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-12
+
+### Cambiado
+- Encabezado más llamativo: franja principal en el verde de la marca con
+  textos e iconos blancos; franja de navegación blanca debajo. Ver
+  `docs/header.md`.
+  - Botón «Categorías» en forma de cápsula junto al logotipo, que abre un
+    megamenú vertical: categorías a la izquierda y, al pasar el cursor o
+    enfocar, sus subcategorías en columnas a la derecha (hasta 3 niveles),
+    con enlace «Ver todo en …» y etiquetas tipo «NUEVO».
+  - Buscador en cápsula blanca con botón circular.
+  - Cuenta: «Hola, Ingresa ▾» (o el nombre del cliente) con menú
+    desplegable (Ingresar, Crear cuenta, Mis pedidos o las secciones de Mi
+    cuenta).
+  - Carrito: icono blanco con contador amarillo; la cantidad y el total
+    siguen disponibles para lectores de pantalla.
+  - Franja blanca: mensaje con icono a la izquierda; menú principal, enlaces
+    y botón destacado a la derecha. Los elementos con dos niveles de
+    submenú se abren como megamenú en columnas.
+  - Panel móvil (menú hamburguesa) desde la izquierda: saludo y acceso a la
+    cuenta en verde, categorías en acordeón de 3 niveles, menús y atención
+    al cliente.
+- En escritorio el mensaje de la barra superior pasa a la franja blanca.
+
+### Añadido
+- Filtros `sercon_agro_mega_menu_tree` y `sercon_agro_show_departments`.
+
+### Accesibilidad
+- El texto blanco sobre el verde #2BBE4B tiene un contraste de 2,4:1, por
+  debajo del 4,5:1 de WCAG 2.2 AA. Se aplicó a pedido de la tienda. Para
+  cumplir AA, elegir un verde más oscuro en *Personalizar → SERCON Agro → Identidad visual → Verde corporativo*.
+
 ## [1.2.0] - 2026-12-12
 
 ### Cambiado
