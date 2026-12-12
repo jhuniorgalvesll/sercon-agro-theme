@@ -9,17 +9,20 @@ debe probarse en staging antes de producción.
 
 | Componente | Versión | Estado | Notas |
 |---|---|---|---|
-| WordPress | 7.2 | Probado | Mínimo declarado 6.6 (no probado en 6.6). |
-| PHP | 8.3.6 | Probado | Sintaxis compatible con 7.4+ verificada con PHPCompatibilityWP (análisis estático, no ejecución en 7.4). |
+| WordPress | 7.2 · 6.6 | Probado | 7.2 completo en local; 6.6 con PHP 7.4 en prueba de humo de CI (sin WooCommerce). |
+| PHP | 7.4 · 8.0–8.4 | Probado | 8.3.6 completo en local; `php -l` en 7.4–8.4 y pruebas de humo en 7.4, 8.3 y 8.4 (CI). |
 | MariaDB | 10.11.14 | Probado | — |
 | WooCommerce | 11.3.2 | Probado | Simple, variable, agrupado, externo; carrito y checkout de bloques; Mi cuenta. |
 | WooCommerce HPOS | — | Compatible por diseño | El tema no consulta tablas de pedidos; solo usa APIs de WooCommerce. |
 | Carrito/checkout clásicos (shortcode) | — | Compatible por diseño | Estilos y progreso de envío gratuito enganchados a hooks clásicos; pendiente de prueba visual. |
-| Elementor Free / Pro | — | Pendiente | Ubicaciones registradas con `elementor/theme/register_locations`. No se pudo descargar Elementor en el entorno de pruebas. |
-| Yoast SEO / Rank Math / SEOPress / AIOSEO | — | Pendiente | Detección y migas de pan delegadas; el tema no imprime metadatos, canonical, robots ni schema. |
+| Elementor (Free) | 4.4.3 | Prueba de humo (CI) | Activo junto a WooCommerce: páginas 200 y sin errores PHP. Theme Builder (Pro) **pendiente** de prueba funcional. |
+| Yoast SEO | 29.0 | Prueba de humo (CI) | Páginas 200 y sin errores PHP. Migas de pan/metadatos pendientes de revisión visual. |
+| Rank Math | 1.0.284 | Prueba de humo (CI) | Ídem. |
+| SEOPress / AIOSEO | — | Compatible por diseño | Detección y migas de pan delegadas; el tema no imprime metadatos, canonical, robots ni schema. |
 | Site Kit / Google for WooCommerce | — | Compatible por diseño | Se usan `wp_head`, `wp_body_open` y `wp_footer`; no hay rastreo propio. |
 | LiteSpeed Cache / WP Rocket / Redis / Cloudflare | — | Compatible por diseño | HTML sin datos privados; contador del carrito por Store API solo con cookie. Excluir carrito, checkout y Mi cuenta de la caché (lo hacen estos plugins por defecto). |
-| Code Snippets / FluentSnippets | — | Compatible por diseño | Todos los puntos de extensión son hooks; pendiente de prueba. |
+| Code Snippets | 4.2.0 | Prueba de humo (CI, PHP 8.4) | Páginas 200 y sin errores PHP. |
+| FluentSnippets | — | Compatible por diseño | Todos los puntos de extensión son hooks. |
 | Tema hijo | — | Probado | Hooks, filtro de opciones y sobrescritura de `template-parts/` desde el hijo. |
 | Navegadores | Chromium 158 | Probado | Escritorio 1440 px y móvil 390 px. Safari/Firefox pendientes. |
 

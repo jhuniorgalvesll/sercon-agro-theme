@@ -66,6 +66,26 @@ el plugin exige HTTPS y verificación SSL.
 | U12 | GitHub no disponible: error registrado, retroceso (segunda consulta 3 ms sin red), tienda responde 200 | ✅ |
 | U13 | Actualizaciones automáticas | Desactivadas por defecto mediante `auto_update_theme` (revisado en código; no se ejecutó un ciclo de auto-actualización) |
 
+### GitHub Actions (12-12-2026, commit de la versión 1.0.0)
+
+| Flujo | Resultado |
+|---|---|
+| CI: `php -l` PHP 7.4/8.0/8.1/8.2/8.3/8.4, PHPCS, PHPUnit 7.4 y 8.3, ESLint/Stylelint, JSON, sin CDN, construcción y SHA-256 | ✅ |
+| Security: funciones peligrosas, secretos, archivos prohibidos, gitleaks, PHPCS de seguridad, `composer audit` | ✅ |
+| Compatibility (pruebas de humo: instalar el ZIP construido, activar, pedir inicio, búsqueda, 404, tienda, producto y carrito, revisar debug.log): | ✅ 7/7 |
+| · WordPress 6.6 + PHP 7.4 (sin plugins) | ✅ |
+| · WordPress 7.2 + PHP 8.3 (sin plugins) | ✅ |
+| · WordPress 7.2 + PHP 8.3 + WooCommerce 11.3.2 | ✅ |
+| · … + Elementor 4.4.3 | ✅ |
+| · … + Yoast SEO 29.0 | ✅ |
+| · … + Rank Math 1.0.284 | ✅ |
+| · WordPress 7.2 + PHP 8.4 + WooCommerce 11.3.2 + Code Snippets 4.2.0 | ✅ |
+
+Hallazgo durante la CI (no es del tema): justo después de activar
+WooCommerce o Rank Math, sus asistentes redirigen en la primera carga de
+administración y WP-CLI termina sin mensajes. El flujo activa el tema antes
+de los plugins y descarta esa redirección.
+
 ### Rendimiento (Lighthouse 12.8.2, entorno local)
 
 | URL | Perfil | Rendimiento | Accesibilidad | Buenas prácticas | SEO* | LCP | CLS | TBT |
@@ -87,15 +107,15 @@ Search Console (datos de campo).
 
 ## No ejecutadas (pendientes en staging)
 
-- Elementor Free/Pro (Theme Builder header/footer/single/archive).
-- Yoast SEO, Rank Math, SEOPress, AIOSEO, Site Kit, Google for WooCommerce.
+- Elementor Pro Theme Builder (header/footer/single/archive): solo hay prueba de humo con Elementor Free.
+- Revisión visual de migas de pan y metadatos con Yoast/Rank Math; SEOPress, AIOSEO, Site Kit, Google for WooCommerce.
 - LiteSpeed Cache, WP Rocket, Redis, Cloudflare.
-- Code Snippets / FluentSnippets.
+- FluentSnippets.
 - Carrito y checkout clásicos (shortcode) con pasarelas reales de Perú.
-- PHP 7.4 y 8.0–8.2 en ejecución (solo análisis estático); WordPress 6.6.
+- WooCommerce sobre PHP 7.4 / WordPress 6.6 (la prueba de humo en 6.6 fue sin WooCommerce).
 - Safari, Firefox y dispositivos físicos; lector de pantalla.
 - Repositorio privado con `SERCON_UM_GITHUB_TOKEN` contra GitHub real.
-- Flujos de GitHub Actions (se ejecutarán en el primer push).
+- Flujo `release.yml` (se ejecutará con la primera etiqueta `v1.0.0`).
 
 ## Cómo repetir las pruebas
 
