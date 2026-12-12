@@ -220,6 +220,45 @@ function sercon_agro_loop_stock_badge() {
 add_action( 'woocommerce_before_shop_loop_item_title', 'sercon_agro_loop_stock_badge', 11 );
 
 /**
+ * Si el producto no tiene "Imagen del producto" pero sí imágenes en la galería,
+ * las tarjetas del catálogo, el carrito y el minicarrito muestran la primera
+ * imagen de la galería en lugar del marcador de posición (WooCommerce ya lo
+ * hace en la ficha del producto). Solo afecta a la presentación: no cambia la
+ * imagen principal guardada en el producto (la que leen Google Merchant
+ * Center y los plugins SEO). Desactivable con el filtro
+ * `sercon_agro_gallery_image_fallback`.
+ *
+ * @since 1.0.1
+ * @param string     $image       HTML de la imagen.
+ * @param WC_Product $product     Producto.
+ * @param string     $size        Tamaño.
+ * @param array      $attr        Atributos.
+ * @return string
+ */
+function sercon_agro_gallery_image_fallback( $image, $product, $size = 'woocommerce_thumbnail', $attr = array() ) {
+	if ( ! $product instanceof WC_Product || $product->get_image_id() || ! apply_filters( 'sercon_agro_gallery_image_fallback', true, $product ) ) {
+		return $image;
+	}
+	$source = $product;
+	if ( ! $source->get_gallery_image_ids() && $product->get_parent_id() ) {
+		$parent = wc_get_product( $product->get_parent_id() );
+		if ( $parent && ! $parent->get_image_id() ) {
+			$source = $parent;
+		}
+	}
+	$gallery = $source->get_gallery_image_ids();
+	if ( empty( $gallery ) ) {
+		return $image;
+	}
+	$image_id = absint( reset( $gallery ) );
+	$alt      = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
+	$attr     = wp_parse_args( (array) $attr, array( 'alt' => $alt ? $alt : $product->get_name() ) );
+	$html     = wp_get_attachment_image( $image_id, $size, false, $attr );
+	return $html ? $html : $image;
+}
+add_filter( 'woocommerce_product_get_image', 'sercon_agro_gallery_image_fallback', 10, 4 );
+
+/**
  * Categoría principal sobre el título de la tarjeta.
  *
  * @since 1.0.0

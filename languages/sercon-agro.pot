@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T15:49:48+00:00\n"
-"Project-Id-Version: SERCON Agro Theme 1.0.0\n"
+"POT-Creation-Date: 2026-12-12T17:50:30+00:00\n"
+"Project-Id-Version: SERCON Agro Theme 1.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/jhuniorgalvesll/sercon-agro-theme/issues\n"
 "X-Domain: sercon-agro\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -544,20 +544,20 @@ msgstr ""
 msgid "Agotado"
 msgstr ""
 
-#: inc/woocommerce.php:281
+#: inc/woocommerce.php:320
 msgid "Ficha técnica"
 msgstr ""
 
-#: inc/woocommerce.php:287
+#: inc/woocommerce.php:326
 msgid "Hoja de datos de seguridad"
 msgstr ""
 
-#: inc/woocommerce.php:319
-#: inc/woocommerce.php:351
+#: inc/woocommerce.php:358
+#: inc/woocommerce.php:390
 msgid "Información técnica"
 msgstr ""
 
-#: inc/woocommerce.php:325
+#: inc/woocommerce.php:364
 #: template-parts/ecommerce/product-documents.php:14
 msgid "Documentos técnicos"
 msgstr ""

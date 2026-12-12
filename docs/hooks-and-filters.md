@@ -86,6 +86,7 @@ add_action( 'sercon_agro_footer_bottom', function () {
 | `sercon_agro_show_shop_sidebar` | `bool $show` | Mostrar la barra lateral de filtros. |
 | `sercon_agro_product_meta_keys` | `array` | Claves meta de registro, ficha técnica y hoja de seguridad. |
 | `sercon_agro_product_technical_data` | `array $data, WC_Product $product` | Datos técnicos mostrados en la pestaña "Documentos técnicos". |
+| `sercon_agro_gallery_image_fallback` | `bool true, WC_Product $product` | Mostrar la primera imagen de la galería cuando falta la imagen principal (solo presentación). |
 | `sercon_agro_breadcrumb_html` | `string $html` | HTML final de las migas de pan. |
 
 ### Seguridad y rendimiento

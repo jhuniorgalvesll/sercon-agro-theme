@@ -419,10 +419,28 @@
 		align-items: start;
 	}
 
+	/*
+	 * Sin "position: sticky" en el resumen: con descripciones cortas largas
+	 * (p. ej. HTML con estilos propios) el bloque se desplazaba y tapaba las
+	 * pestañas de descripción.
+	 */
 	.woocommerce div.product div.summary {
-		position: sticky;
-		top: calc(var(--sa-header-height) + 2rem);
+		min-width: 0;
 	}
+}
+
+/* HTML propio en la descripción corta: nunca más ancho que su columna. */
+.woocommerce div.product .woocommerce-product-details__short-description {
+	max-width: 100%;
+	color: var(--sa-color-text);
+	overflow-wrap: anywhere;
+}
+
+.woocommerce div.product .woocommerce-product-details__short-description img,
+.woocommerce div.product .woocommerce-product-details__short-description iframe,
+.woocommerce div.product .woocommerce-product-details__short-description table {
+	max-width: 100%;
+	height: auto;
 }
 
 .woocommerce div.product div.images img {
@@ -467,10 +485,6 @@
 
 .woocommerce div.product .stock.out-of-stock::before {
 	content: "✕ ";
-}
-
-.woocommerce div.product .woocommerce-product-details__short-description {
-	color: var(--sa-color-text);
 }
 
 .woocommerce div.product form.cart {

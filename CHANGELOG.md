@@ -11,6 +11,22 @@ manifiesto de la release y SERCON Update Manager la muestra al administrador.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-12
+
+### Corregido
+- Ficha de producto: el resumen (precio, descripción corta, botón) ya no se
+  queda fijo al hacer scroll. Con descripciones cortas largas o con HTML y
+  estilos propios, el bloque se desplazaba y tapaba las pestañas de
+  descripción y valoraciones.
+- Catálogo, inicio, carrito y minicarrito: si un producto no tiene "Imagen
+  del producto" pero sí imágenes en la galería, se muestra la primera imagen
+  de la galería en lugar del marcador gris (igual que ya hacía WooCommerce
+  en la ficha). La imagen principal guardada no se modifica.
+
+### Añadido
+- Filtro `sercon_agro_gallery_image_fallback` para desactivar ese reemplazo.
+- La descripción corta limita imágenes, tablas e iframes al ancho de su columna.
+
 ## [1.0.0] - 2026-12-12
 
 ### Añadido
@@ -41,5 +57,6 @@ manifiesto de la release y SERCON Update Manager la muestra al administrador.
 - Script de empaquetado `bin/build-release.sh`, flujos de GitHub Actions y
   documentación en `docs/`.
 
-[Unreleased]: https://github.com/jhuniorgalvesll/sercon-agro-theme/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/jhuniorgalvesll/sercon-agro-theme/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/jhuniorgalvesll/sercon-agro-theme/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/jhuniorgalvesll/sercon-agro-theme/releases/tag/v1.0.0
