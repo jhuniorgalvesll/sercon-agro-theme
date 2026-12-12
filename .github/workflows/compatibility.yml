@@ -59,9 +59,19 @@ jobs:
           wp core install --url=http://localhost:8080 --title="SERCON Agro" --admin_user=ci --admin_password="$(openssl rand -hex 12)" --admin_email=ci@example.invalid --skip-email
           wp rewrite structure '/%postname%/'
           wp language core install es_PE --activate || echo "Traducción es_PE no disponible; se continúa en inglés"
+      - name: Activar el tema construido
+        run: |
+          cd /tmp/wp
+          wp theme install "$GITHUB_WORKSPACE"/dist/sercon-agro-*.zip --activate
+          test "$(wp theme list --status=active --field=name)" = "sercon-agro"
       - name: Plugins
         if: matrix.plugins != 'none'
-        run: cd /tmp/wp && wp plugin install ${{ matrix.plugins }} --activate
+        run: |
+          cd /tmp/wp
+          wp plugin install ${{ matrix.plugins }} --activate
+          # El asistente de WooCommerce redirige en la primera carga de administración
+          # y WP-CLI terminaría en silencio; se descarta esa redirección.
+          wp transient delete _wc_activation_redirect || true
       - name: Datos mínimos de WooCommerce
         if: contains(matrix.plugins, 'woocommerce')
         run: |
@@ -70,11 +80,8 @@ jobs:
           wp wc tool run install_pages --user=1 || true
           wp wc product create --name="Producto CI" --regular_price=10 --user=1
           wp wc product create --name="Producto CI oferta" --regular_price=20 --sale_price=15 --user=1
-      - name: Activar el tema construido
-        run: |
-          cd /tmp/wp
-          wp theme install "$GITHUB_WORKSPACE"/dist/sercon-agro-*.zip --activate
-          wp theme list
+      - name: El tema sigue activo
+        run: cd /tmp/wp && test "$(wp theme list --status=active --field=name)" = "sercon-agro"
       - name: Peticiones de humo
         run: |
           cd /tmp/wp
