@@ -46,7 +46,7 @@ jobs:
           V="${GITHUB_REF_NAME#v}"
           test "$(unzip -Z1 "sercon-agro-$V.zip" | cut -d/ -f1 | sort -u)" = "sercon-agro"
           python3 -c "import json,sys; m=json.load(open('sercon-agro-$V.json')); assert m['version']=='$V' and m['package']=='sercon-agro-$V.zip'"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-dist
           path: dist/
