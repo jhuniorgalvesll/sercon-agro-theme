@@ -78,9 +78,10 @@ jobs:
       - name: Peticiones de humo
         run: |
           cd /tmp/wp
+          wp option get woocommerce_coming_soon 2>/dev/null || true
           php -S localhost:8080 -t /tmp/wp > /tmp/server.log 2>&1 &
           sleep 2
-          check() { code=$(curl -sL -o /tmp/body.html -w '%{http_code}' "http://localhost:8080$1"); echo "$1 → $code"; [ "$code" = "$2" ] || exit 1; grep -q 'id="sa-main"' /tmp/body.html || { echo "Falta el contenedor principal"; exit 1; }; }
+          check() { code=$(curl -sL -o /tmp/body.html -w '%{http_code}' "http://localhost:8080$1"); echo "$1 → $code"; [ "$code" = "$2" ] || exit 1; grep -q 'id="sa-main"' /tmp/body.html || { echo "Falta el contenedor principal"; grep -oE '<title>[^<]*</title>|<body[^>]*>' /tmp/body.html; head -c 1500 /tmp/body.html; exit 1; }; }
           check "/" 200
           check "/?s=abono" 200
           check "/no-existe-ci/" 404
