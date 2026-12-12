@@ -92,6 +92,9 @@ final class Theme_Updater {
 		add_action( 'upgrader_process_complete', array( $this, 'after_upgrade' ), 10, 2 );
 		add_action( 'sercon_um_check', array( $this, 'check' ) );
 		add_action( 'load-update-core.php', array( $this, 'on_force_check' ) );
+		add_action( 'load-update-core.php', array( $this, 'maybe_refresh' ), 20 );
+		add_action( 'load-themes.php', array( $this, 'maybe_refresh' ) );
+		add_action( 'load-index.php', array( $this, 'maybe_refresh' ) );
 	}
 
 	/**
@@ -291,6 +294,23 @@ final class Theme_Updater {
 			$this->client->flush();
 			$this->check( true );
 		}
+	}
+
+	/**
+	 * Al entrar al Escritorio, a Temas o a Actualizaciones, consulta GitHub si
+	 * la última consulta tiene más de una hora (así una release nueva aparece
+	 * enseguida sin esperar al cron y sin gastar el límite de la API).
+	 */
+	public function maybe_refresh() {
+		if ( ! current_user_can( 'update_themes' ) ) {
+			return;
+		}
+		$last = (int) get_site_option( 'sercon_um_last_check', 0 );
+		if ( time() - $last < (int) apply_filters( 'sercon_um_refresh_interval', HOUR_IN_SECONDS ) ) {
+			return;
+		}
+		$this->client->flush();
+		$this->check( true );
 	}
 
 	/**

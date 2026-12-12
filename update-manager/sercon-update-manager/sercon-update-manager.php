@@ -3,7 +3,7 @@
  * Plugin Name:       SERCON Update Manager
  * Plugin URI:        https://github.com/jhuniorgalvesll/sercon-agro-theme
  * Description:       Actualizaciones verificadas (SHA-256) de SERCON Agro Theme desde GitHub Releases, integradas en las pantallas nativas de WordPress. Canales Stable/Beta/Development y restauración de versiones.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Lliuya
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SERCON_UM_VERSION', '1.0.0' );
+define( 'SERCON_UM_VERSION', '1.1.0' );
 define( 'SERCON_UM_FILE', __FILE__ );
 define( 'SERCON_UM_DEFAULT_REPO', 'jhuniorgalvesll/sercon-agro-theme' );
 
@@ -86,12 +86,22 @@ function sercon_um_deactivate() {
 register_deactivation_hook( __FILE__, 'sercon_um_deactivate' );
 
 /**
- * Las actualizaciones automáticas de los paquetes administrados quedan
- * desactivadas por defecto: cada actualización la aprueba un administrador.
- * Para permitirlas (p. ej. en staging) define en wp-config.php:
- *     define( 'SERCON_UM_ALLOW_AUTO_UPDATE', true );
- * y actívalas en Apariencia → Temas. El canal estable sigue siendo el único
- * recomendado para producción.
+ * ¿El administrador activó las actualizaciones automáticas (solo canal Stable)?
+ *
+ * @return bool
+ */
+function sercon_um_auto_update_enabled() {
+	return (bool) get_option( 'sercon_um_auto_update', false ) && 'stable' === SerconUM\Theme_Updater::channel();
+}
+
+/**
+ * Actualizaciones automáticas de los paquetes administrados:
+ * - Ajustes → SERCON Updates → "Actualizaciones automáticas" (canal Stable):
+ *   se instalan solas las nuevas versiones estables.
+ * - Sin esa opción, quedan desactivadas (cada actualización con un clic),
+ *   salvo que se defina SERCON_UM_ALLOW_AUTO_UPDATE en wp-config.php, que
+ *   respeta lo elegido en Apariencia → Temas.
+ * Nunca se instala nada que no sea una release publicada y verificada.
  *
  * @param bool|null $update Decisión actual.
  * @param object    $item   Elemento a actualizar.
@@ -101,6 +111,9 @@ function sercon_um_auto_update_theme( $update, $item ) {
 	$slug = is_object( $item ) && isset( $item->theme ) ? $item->theme : '';
 	foreach ( sercon_um_packages() as $package ) {
 		if ( isset( $package['slug'] ) && $package['slug'] === $slug ) {
+			if ( sercon_um_auto_update_enabled() ) {
+				return true;
+			}
 			return ( defined( 'SERCON_UM_ALLOW_AUTO_UPDATE' ) && SERCON_UM_ALLOW_AUTO_UPDATE ) ? $update : false;
 		}
 	}

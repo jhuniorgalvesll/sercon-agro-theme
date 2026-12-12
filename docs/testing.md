@@ -64,7 +64,11 @@ el plugin exige HTTPS y verificación SSL.
 | U10 | Restauración sin nonce | ✅ HTTP 403 |
 | U11 | Tema **inactivo**: la actualización se detecta y se aplica igual | ✅ |
 | U12 | GitHub no disponible: error registrado, retroceso (segunda consulta 3 ms sin red), tienda responde 200 | ✅ |
-| U13 | Actualizaciones automáticas | Desactivadas por defecto mediante `auto_update_theme` (revisado en código; no se ejecutó un ciclo de auto-actualización) |
+| U13 | Actualizador automático de WordPress con la opción desactivada | ✅ No toca el tema (sigue 1.0.0) |
+| U14 | Plugin 1.1.0, opción "Actualizaciones automáticas" activada, canal Stable | ✅ `WP_Automatic_Updater` instaló 1.0.0 → 1.0.1 con SHA-256 verificada |
+| U15 | Opción activada pero canal Beta | ✅ No instala la beta automáticamente |
+| U16 | Entrar a *Apariencia → Temas* con la última consulta antigua | ✅ Consulta GitHub y muestra "New version available" |
+| U17 | Guardar la casilla en *Ajustes → SERCON Updates* | ✅ |
 
 ### GitHub Actions (12-12-2026, commit de la versión 1.0.0)
 

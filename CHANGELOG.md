@@ -25,6 +25,10 @@ manifiesto de la release y SERCON Update Manager la muestra al administrador.
 
 ### Añadido
 - Filtro `sercon_agro_gallery_image_fallback` para desactivar ese reemplazo.
+- SERCON Update Manager 1.1.0: opción "Actualizaciones automáticas" (solo
+  canal Stable) en *Ajustes → SERCON Updates* y comprobación de nuevas
+  versiones al entrar al Escritorio, a Temas o a Actualizaciones (máximo una
+  vez por hora).
 - La descripción corta limita imágenes, tablas e iframes al ancho de su columna.
 
 ## [1.0.0] - 2026-12-12

@@ -107,6 +107,15 @@ final class Admin {
 				'default'           => 'stable',
 			)
 		);
+		register_setting(
+			'sercon_um',
+			'sercon_um_auto_update',
+			array(
+				'type'              => 'boolean',
+				'sanitize_callback' => array( $this, 'sanitize_checkbox' ),
+				'default'           => false,
+			)
+		);
 		add_action( 'update_option_sercon_um_repo', array( $this, 'flush_after_save' ) );
 		add_action( 'update_option_sercon_um_channel', array( $this, 'flush_after_save' ) );
 	}
@@ -124,6 +133,16 @@ final class Admin {
 		}
 		add_settings_error( 'sercon_um_repo', 'invalid', __( 'Formato de repositorio no válido. Usa propietario/repositorio.', 'sercon-update-manager' ) );
 		return (string) get_option( 'sercon_um_repo', SERCON_UM_DEFAULT_REPO );
+	}
+
+	/**
+	 * Sanea una casilla.
+	 *
+	 * @param mixed $value Valor.
+	 * @return bool
+	 */
+	public function sanitize_checkbox( $value ) {
+		return ! empty( $value ) && '0' !== $value;
 	}
 
 	/**
@@ -223,6 +242,7 @@ final class Admin {
 					) : '—';
 					?>
 										</td></tr>
+					<tr><th scope="row"><?php esc_html_e( 'Actualización automática', 'sercon-update-manager' ); ?></th><td><?php echo sercon_um_auto_update_enabled() ? esc_html__( 'Activada (versiones estables)', 'sercon-update-manager' ) : esc_html__( 'Desactivada: las actualizaciones se instalan con un clic en Escritorio → Actualizaciones', 'sercon-update-manager' ); ?></td></tr>
 					<tr><th scope="row"><?php esc_html_e( 'Token para repositorio privado', 'sercon-update-manager' ); ?></th><td><?php echo GitHub_Client::token() ? esc_html__( 'Definido en wp-config.php (no se muestra)', 'sercon-update-manager' ) : esc_html__( 'No definido (repositorio público)', 'sercon-update-manager' ); ?></td></tr>
 					<tr><th scope="row"><?php esc_html_e( 'Límite de la API de GitHub', 'sercon-update-manager' ); ?></th><td><?php echo isset( $rate['remaining'] ) ? esc_html( (string) $rate['remaining'] ) : '—'; ?></td></tr>
 				</tbody>
@@ -257,6 +277,18 @@ final class Admin {
 							<?php endforeach; ?>
 						</select>
 						<p class="description"><?php esc_html_e( 'La tienda de producción debe usar solo el canal Stable.', 'sercon-update-manager' ); ?></p></td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Actualizaciones automáticas', 'sercon-update-manager' ); ?></th>
+						<td>
+							<input type="hidden" name="sercon_um_auto_update" value="0">
+							<label for="sercon_um_auto_update"><input type="checkbox" id="sercon_um_auto_update" name="sercon_um_auto_update" value="1" <?php checked( (bool) get_option( 'sercon_um_auto_update', false ) ); ?>>
+							<?php esc_html_e( 'Instalar automáticamente las nuevas versiones estables del tema', 'sercon-update-manager' ); ?></label>
+							<p class="description"><?php esc_html_e( 'WordPress las instala en segundo plano (normalmente dos veces al día) con la misma verificación SHA-256 y de estructura; si algo falla, el tema actual no se toca. Solo funciona con el canal Stable. Puedes volver a una versión anterior desde esta misma página.', 'sercon-update-manager' ); ?></p>
+							<?php if ( 'stable' !== Theme_Updater::channel() ) : ?>
+								<p class="description"><strong><?php esc_html_e( 'El canal actual no es Stable: las actualizaciones automáticas están en pausa.', 'sercon-update-manager' ); ?></strong></p>
+							<?php endif; ?>
+						</td>
 					</tr>
 				</table>
 				<?php submit_button(); ?>

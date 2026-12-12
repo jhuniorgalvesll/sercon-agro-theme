@@ -41,12 +41,28 @@ funcionando aunque el tema esté desactivado o roto, y puede reinstalarlo.
 
 ## Actualizaciones automáticas
 
-Desactivadas por defecto. Para permitirlas (recomendado solo en staging):
-```php
-define( 'SERCON_UM_ALLOW_AUTO_UPDATE', true );
-```
-y actívalas para el tema en *Apariencia → Temas*. Un commit en GitHub nunca
-actualiza la tienda: solo una release publicada y aprobada.
+Desactivadas por defecto. Para activarlas en la tienda:
+
+1. *Ajustes → SERCON Updates*.
+2. Canal **Stable**.
+3. Marca **"Instalar automáticamente las nuevas versiones estables del tema"**
+   y guarda.
+
+WordPress instalará cada nueva release estable en segundo plano (su tarea
+automática corre normalmente dos veces al día), con la misma verificación
+SHA-256 y de estructura; si algo falla, el tema actual no se modifica y
+WordPress envía un correo al administrador. Con otro canal (Beta,
+Development) la opción queda en pausa.
+
+Sin la opción, al entrar al Escritorio, a *Apariencia → Temas* o a
+*Escritorio → Actualizaciones* el plugin consulta GitHub (como máximo una
+vez por hora) y la actualización se instala con un clic en "Actualizar
+ahora".
+
+Alternativa avanzada: `define( 'SERCON_UM_ALLOW_AUTO_UPDATE', true );` en
+`wp-config.php` respeta el interruptor nativo de *Apariencia → Temas*.
+
+Un commit en GitHub nunca actualiza la tienda: solo una release publicada.
 
 ## Registro
 

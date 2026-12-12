@@ -8,15 +8,15 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T15:49:52+00:00\n"
-"Project-Id-Version: SERCON Update Manager 1.0.0\n"
+"POT-Creation-Date: 2026-12-12T17:57:21+00:00\n"
+"Project-Id-Version: SERCON Update Manager 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sercon-update-manager\n"
 "X-Domain: sercon-update-manager\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: sercon-update-manager.php:3
-#: includes/class-admin.php:173
+#: includes/class-admin.php:209
 msgid "SERCON Update Manager"
 msgstr ""
 
@@ -36,7 +36,7 @@ msgid "Lliuya"
 msgstr ""
 
 #: includes/class-admin.php:54
-#: includes/class-admin.php:220
+#: includes/class-admin.php:257
 msgid "Ajustes"
 msgstr ""
 
@@ -45,223 +45,252 @@ msgstr ""
 msgid "SERCON Updates"
 msgstr ""
 
-#: includes/class-admin.php:108
-msgid "Formato de repositorio no válido. Usa propietario/repositorio."
-msgstr ""
-
-#: includes/class-admin.php:135
-#: includes/class-admin.php:283
+#: includes/class-admin.php:84
+#: includes/class-admin.php:171
+#: includes/class-admin.php:332
 msgid "No tienes permisos para esta acción."
 msgstr ""
 
-#: includes/class-admin.php:180
-msgid "Comprobación completada."
-msgstr ""
-
-#: includes/class-admin.php:180
-msgid "La comprobación terminó con un error. Revisa el registro."
-msgstr ""
-
-#: includes/class-admin.php:184
-msgid "Estado"
-msgstr ""
-
-#: includes/class-admin.php:187
-msgid "Tema"
-msgstr ""
-
-#: includes/class-admin.php:187
-msgid "activo"
-msgstr ""
-
-#: includes/class-admin.php:187
-msgid "instalado, no activo"
-msgstr ""
-
-#: includes/class-admin.php:187
-msgid "No instalado"
-msgstr ""
-
-#: includes/class-admin.php:188
-msgid "Identidad verificada"
-msgstr ""
-
-#: includes/class-admin.php:188
-msgid "Sí (Update URI y Text Domain coinciden)"
-msgstr ""
-
-#: includes/class-admin.php:188
-msgid "No: el tema no declara el Update URI del repositorio configurado"
-msgstr ""
-
-#: includes/class-admin.php:189
-#: includes/class-admin.php:230
-msgid "Canal"
-msgstr ""
-
-#: includes/class-admin.php:190
-msgid "Última versión disponible"
-msgstr ""
-
-#: includes/class-admin.php:191
-msgid "Última comprobación"
-msgstr ""
-
-#: includes/class-admin.php:192
-msgid "Último error"
-msgstr ""
-
-#: includes/class-admin.php:193
-msgid "Versiones descartadas"
-msgstr ""
-
-#: includes/class-admin.php:209
-msgid "Token para repositorio privado"
-msgstr ""
-
-#: includes/class-admin.php:209
-msgid "Definido en wp-config.php (no se muestra)"
-msgstr ""
-
-#: includes/class-admin.php:209
-msgid "No definido (repositorio público)"
-msgstr ""
-
-#: includes/class-admin.php:210
-msgid "Límite de la API de GitHub"
+#: includes/class-admin.php:134
+msgid "Formato de repositorio no válido. Usa propietario/repositorio."
 msgstr ""
 
 #: includes/class-admin.php:216
-msgid "Buscar actualizaciones ahora"
+msgid "Comprobación completada."
 msgstr ""
 
-#: includes/class-admin.php:217
-msgid "Ir a Escritorio → Actualizaciones"
+#: includes/class-admin.php:216
+msgid "La comprobación terminó con un error. Revisa el registro."
+msgstr ""
+
+#: includes/class-admin.php:220
+msgid "Estado"
+msgstr ""
+
+#: includes/class-admin.php:223
+msgid "Tema"
+msgstr ""
+
+#: includes/class-admin.php:223
+msgid "activo"
+msgstr ""
+
+#: includes/class-admin.php:223
+msgid "instalado, no activo"
+msgstr ""
+
+#: includes/class-admin.php:223
+msgid "No instalado"
+msgstr ""
+
+#: includes/class-admin.php:224
+msgid "Identidad verificada"
+msgstr ""
+
+#: includes/class-admin.php:224
+msgid "Sí (Update URI y Text Domain coinciden)"
+msgstr ""
+
+#: includes/class-admin.php:224
+msgid "No: el tema no declara el Update URI del repositorio configurado"
 msgstr ""
 
 #: includes/class-admin.php:225
-msgid "Repositorio de GitHub"
+#: includes/class-admin.php:267
+msgid "Canal"
+msgstr ""
+
+#: includes/class-admin.php:226
+msgid "Última versión disponible"
 msgstr ""
 
 #: includes/class-admin.php:227
-msgid "Formato propietario/repositorio. Debe coincidir con la cabecera Update URI del tema."
+msgid "Última comprobación"
 msgstr ""
 
-#: includes/class-admin.php:234
-msgid "Stable (producción)"
+#: includes/class-admin.php:228
+msgid "Último error"
 msgstr ""
 
-#: includes/class-admin.php:235
-msgid "Beta (solo staging)"
+#: includes/class-admin.php:229
+msgid "Versiones descartadas"
 msgstr ""
 
-#: includes/class-admin.php:236
-msgid "Development (solo staging)"
+#: includes/class-admin.php:245
+msgid "Actualización automática"
 msgstr ""
 
-#: includes/class-admin.php:242
-msgid "La tienda de producción debe usar solo el canal Stable."
+#: includes/class-admin.php:245
+msgid "Activada (versiones estables)"
 msgstr ""
 
-#: includes/class-admin.php:248
-msgid "Restaurar una versión estable anterior"
+#: includes/class-admin.php:245
+msgid "Desactivada: las actualizaciones se instalan con un clic en Escritorio → Actualizaciones"
 msgstr ""
 
-#: includes/class-admin.php:251
-msgid "Haz una copia de seguridad antes de continuar. Se reinstalarán solo los archivos del tema; la base de datos, WooCommerce, Elementor y los ajustes no se modifican."
+#: includes/class-admin.php:246
+msgid "Token para repositorio privado"
 msgstr ""
 
-#: includes/class-admin.php:259
-msgid "Reinstalar esta versión"
+#: includes/class-admin.php:246
+msgid "Definido en wp-config.php (no se muestra)"
+msgstr ""
+
+#: includes/class-admin.php:246
+msgid "No definido (repositorio público)"
+msgstr ""
+
+#: includes/class-admin.php:247
+msgid "Límite de la API de GitHub"
+msgstr ""
+
+#: includes/class-admin.php:253
+msgid "Buscar actualizaciones ahora"
+msgstr ""
+
+#: includes/class-admin.php:254
+msgid "Ir a Escritorio → Actualizaciones"
 msgstr ""
 
 #: includes/class-admin.php:262
+msgid "Repositorio de GitHub"
+msgstr ""
+
+#: includes/class-admin.php:264
+msgid "Formato propietario/repositorio. Debe coincidir con la cabecera Update URI del tema."
+msgstr ""
+
+#: includes/class-admin.php:271
+msgid "Stable (producción)"
+msgstr ""
+
+#: includes/class-admin.php:272
+msgid "Beta (solo staging)"
+msgstr ""
+
+#: includes/class-admin.php:273
+msgid "Development (solo staging)"
+msgstr ""
+
+#: includes/class-admin.php:279
+msgid "La tienda de producción debe usar solo el canal Stable."
+msgstr ""
+
+#: includes/class-admin.php:282
+msgid "Actualizaciones automáticas"
+msgstr ""
+
+#: includes/class-admin.php:286
+msgid "Instalar automáticamente las nuevas versiones estables del tema"
+msgstr ""
+
+#: includes/class-admin.php:287
+msgid "WordPress las instala en segundo plano (normalmente dos veces al día) con la misma verificación SHA-256 y de estructura; si algo falla, el tema actual no se toca. Solo funciona con el canal Stable. Puedes volver a una versión anterior desde esta misma página."
+msgstr ""
+
+#: includes/class-admin.php:289
+msgid "El canal actual no es Stable: las actualizaciones automáticas están en pausa."
+msgstr ""
+
+#: includes/class-admin.php:297
+msgid "Restaurar una versión estable anterior"
+msgstr ""
+
+#: includes/class-admin.php:300
+msgid "Haz una copia de seguridad antes de continuar. Se reinstalarán solo los archivos del tema; la base de datos, WooCommerce, Elementor y los ajustes no se modifican."
+msgstr ""
+
+#: includes/class-admin.php:308
+msgid "Reinstalar esta versión"
+msgstr ""
+
+#: includes/class-admin.php:311
 msgid "No hay versiones estables verificadas disponibles. Pulsa \"Buscar actualizaciones ahora\"."
 msgstr ""
 
-#: includes/class-admin.php:265
+#: includes/class-admin.php:314
 msgid "Registro"
 msgstr ""
 
-#: includes/class-admin.php:293
+#: includes/class-admin.php:342
 msgid "Restaurar versión del tema"
 msgstr ""
 
-#: includes/class-admin.php:295
+#: includes/class-admin.php:344
 msgid "La versión solicitada no está disponible o no es compatible."
 msgstr ""
 
-#: includes/class-admin.php:318
+#: includes/class-admin.php:367
 msgid "Volver"
 msgstr ""
 
-#: includes/class-admin.php:326
+#: includes/class-admin.php:375
 msgid "No tienes permisos para ver esta página."
 msgstr ""
 
-#: includes/class-admin.php:330
+#: includes/class-admin.php:379
 msgid "No hay información de versión disponible."
 msgstr ""
 
-#: includes/class-admin.php:336
+#: includes/class-admin.php:385
 msgid "Versión instalada"
 msgstr ""
 
-#: includes/class-admin.php:337
+#: includes/class-admin.php:386
 msgid "Nueva versión"
 msgstr ""
 
-#: includes/class-admin.php:338
+#: includes/class-admin.php:387
 msgid "Fecha de publicación"
 msgstr ""
 
-#: includes/class-admin.php:339
+#: includes/class-admin.php:388
 msgid "Requiere WordPress"
 msgstr ""
 
-#: includes/class-admin.php:340
+#: includes/class-admin.php:389
 msgid "Requiere PHP"
 msgstr ""
 
-#: includes/class-admin.php:341
+#: includes/class-admin.php:390
 msgid "Probado con WordPress"
 msgstr ""
 
-#: includes/class-admin.php:342
+#: includes/class-admin.php:391
 msgid "Probado con WooCommerce"
 msgstr ""
 
-#: includes/class-admin.php:343
+#: includes/class-admin.php:392
 msgid "Probado con Elementor"
 msgstr ""
 
-#: includes/class-admin.php:344
+#: includes/class-admin.php:393
 msgid "Incluye correcciones de seguridad"
 msgstr ""
 
-#: includes/class-admin.php:344
+#: includes/class-admin.php:393
 msgid "Sí"
 msgstr ""
 
-#: includes/class-admin.php:344
+#: includes/class-admin.php:393
 msgid "No"
 msgstr ""
 
 #. translators: %s: version.
-#: includes/class-admin.php:355
+#: includes/class-admin.php:404
 #, php-format
 msgid "SERCON Agro Theme %s"
 msgstr ""
 
-#: includes/class-admin.php:361
+#: includes/class-admin.php:410
 msgid "Registro de cambios"
 msgstr ""
 
-#: includes/class-admin.php:365
+#: includes/class-admin.php:414
 msgid "Documentación"
 msgstr ""
 
-#: includes/class-admin.php:368
+#: includes/class-admin.php:417
 msgid "Release en GitHub"
 msgstr ""
 
@@ -313,26 +342,27 @@ msgstr ""
 msgid "El manifiesto no es un JSON válido."
 msgstr ""
 
-#: includes/class-theme-updater.php:338
-msgid "SERCON Update Manager: la ubicación del paquete no está autorizada."
-msgstr ""
-
-#: includes/class-theme-updater.php:342
-msgid "Descargando el paquete desde GitHub Releases…"
-msgstr ""
-
-#: includes/class-theme-updater.php:354
+#: includes/class-theme-updater.php:365
+#: includes/class-theme-updater.php:386
 msgid "SERCON Update Manager: la suma de verificación SHA-256 del paquete no coincide. La actualización se canceló y el tema actual no se modificó."
 msgstr ""
 
-#: includes/class-theme-updater.php:358
+#: includes/class-theme-updater.php:370
+msgid "SERCON Update Manager: la ubicación del paquete no está autorizada."
+msgstr ""
+
+#: includes/class-theme-updater.php:374
+msgid "Descargando el paquete desde GitHub Releases…"
+msgstr ""
+
+#: includes/class-theme-updater.php:390
 msgid "Suma de verificación SHA-256 correcta."
 msgstr ""
 
-#: includes/class-theme-updater.php:389
+#: includes/class-theme-updater.php:421
 msgid "SERCON Update Manager: el ZIP no contiene la carpeta raíz esperada del tema."
 msgstr ""
 
-#: includes/class-theme-updater.php:402
+#: includes/class-theme-updater.php:434
 msgid "SERCON Update Manager: la identidad o la versión del tema del paquete no coinciden con la release."
 msgstr ""
