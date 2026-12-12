@@ -13,8 +13,10 @@ debe probarse en staging antes de producción.
 | PHP | 7.4 · 8.0–8.4 | Probado | 8.3.6 completo en local; `php -l` en 7.4–8.4 y pruebas de humo en 7.4, 8.3 y 8.4 (CI). |
 | MariaDB | 10.11.14 | Probado | — |
 | WooCommerce | 11.3.2 | Probado | Simple, variable, agrupado, externo; carrito y checkout de bloques; Mi cuenta. |
-| WooCommerce HPOS | — | Compatible por diseño | El tema no consulta tablas de pedidos; solo usa APIs de WooCommerce. |
-| Carrito/checkout clásicos (shortcode) | — | Compatible por diseño | Estilos y progreso de envío gratuito enganchados a hooks clásicos; pendiente de prueba visual. |
+| WooCommerce HPOS | 11.3.2 | Probado (1.1.0) | Datos del checkout guardados y leídos con CRUD en pedidos HPOS; el tema no consulta tablas de pedidos. |
+| Checkout de bloques | WooCommerce 11.3.2 | Probado (1.1.0) | Campos adicionales, reglas condicionales, validación en servidor, transportistas, pedido completo en escritorio y móvil. |
+| Checkout clásico (shortcode) | WooCommerce 11.3.2 | Probado (1.1.0) | Campos, script de validación, guardado con las mismas claves, pedido completo en escritorio y móvil. Carrito clásico: compatible por diseño. |
+| Widget de checkout de Elementor Pro | — | Compatible por diseño | Usa el checkout clásico (mismos hooks); pendiente de prueba con Elementor Pro. |
 | Elementor (Free) | 4.4.3 | Prueba de humo (CI) | Activo junto a WooCommerce: páginas 200 y sin errores PHP. Theme Builder (Pro) **pendiente** de prueba funcional. |
 | Yoast SEO | 29.0 | Prueba de humo (CI) | Páginas 200 y sin errores PHP. Migas de pan/metadatos pendientes de revisión visual. |
 | Rank Math | 1.0.284 | Prueba de humo (CI) | Ídem. |

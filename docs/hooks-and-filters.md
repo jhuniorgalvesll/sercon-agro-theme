@@ -89,6 +89,17 @@ add_action( 'sercon_agro_footer_bottom', function () {
 | `sercon_agro_gallery_image_fallback` | `bool true, WC_Product $product` | Mostrar la primera imagen de la galería cuando falta la imagen principal (solo presentación). |
 | `sercon_agro_breadcrumb_html` | `string $html` | HTML final de las migas de pan. |
 
+### Checkout y transportistas (1.1.0)
+
+| Filtro | Argumentos | Uso |
+|---|---|---|
+| `sercon_agro_checkout_enabled` | `bool true` | Desactiva todo el módulo de checkout (p. ej. si un plugin dedicado lo reemplaza). |
+| `sercon_agro_carriers_enabled` | `bool true` | Desactiva solo el método de envío «Transportistas SERCON». |
+| `sercon_agro_checkout_block_fields` | `array $fields` | Ajusta o quita campos del checkout de bloques antes de registrarlos. |
+| `sercon_agro_carriers` | `array $carriers` | Modifica la lista de transportistas configurada. |
+
+Detalles en [checkout.md](checkout.md).
+
 ### Seguridad y rendimiento
 
 | Filtro | Argumentos | Uso |

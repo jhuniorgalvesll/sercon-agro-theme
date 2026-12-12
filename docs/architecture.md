@@ -40,6 +40,7 @@
 | compatibility.php | Avisos de dependencias recomendadas en *Temas*. |
 | elementor.php | Ubicaciones de Theme Builder. |
 | woocommerce.php | Contenedores, catálogo, tarjetas, ficha técnica, carrito, envío gratuito. |
+| checkout/ | Checkout optimizado: datos del comprador, provincia, comprobante, validación (`Validator`), transportistas (`Carriers`, método de envío y pantalla de administración). Ver [checkout.md](checkout.md). |
 
 ## Estructura de una página
 

@@ -109,13 +109,36 @@ requisito. Estos datos **no** son Core Web Vitals reales: deben medirse en
 BanaHosting con LiteSpeed/Cloudflare activos y con PageSpeed Insights o
 Search Console (datos de campo).
 
+## Checkout optimizado — versión 1.1.0 (12-12-2026)
+
+Mismo entorno que la 1.0.0, con HPOS activo. Datos solo en la base local:
+transportistas de prueba («Transportista de prueba Sur»: Arequipa y Puno,
+agencia S/ 15 prepagado y domicilio con pago en destino; «Transportista de
+prueba Nacional»: todo el país, a coordinar). No forman parte del tema.
+
+| # | Prueba | Resultado |
+|---|---|---|
+| C1 | PHPUnit `CheckoutValidatorTest`: DNI, RUC (dígito verificador, prefijos), CE, teléfonos, saneamiento y disponibilidad de transportistas | Superada (19 pruebas en total, 165 aserciones) |
+| C2 | Store API (POST /checkout): rechaza sin documento, DNI inválido, RUC sin razón social, RUC con dígito incorrecto, factura sin datos, factura con RUC inválido, sin provincia y teléfono inválido; acepta pedido válido con factura | Superada (8 rechazos con mensaje, pedido creado) |
+| C3 | Tarifas por destino: Arequipa muestra agencia S/ 15 con tiempo estimado, domicilio «pago en destino» y nacional «a coordinar»; Lima solo la nacional; transportista desactivado o sin tarifa prepagada no aparece | Superada |
+| C4 | Checkout de bloques en Chromium (1280 px y 390 px): razón social aparece solo con RUC, datos de factura solo con factura, provincia entre departamento y distrito, errores en el navegador, resumen con subtotal/envío/total, pedido y página de confirmación con los datos | Superada, sin errores de consola |
+| C5 | Checkout clásico `[woocommerce_checkout]` (1280 px y 390 px): campos condicionales, error en vivo de RUC, RUC y razón social propuestos para la factura, error del servidor sin dirección fiscal, pedido y confirmación | Superada, sin errores de consola |
+| C6 | Guardado HPOS: mismas claves `_wc_other/…`, `_wc_billing/…`, `_wc_shipping/…` en bloques y clásico; sin metadatos duplicados `_billing_sercon_*` | Superada |
+| C7 | Pedido en el admin: documento, razón social, provincia, comprobante y datos de factura; línea de envío con transportista, modalidad, flete y tiempo; claves técnicas ocultas | Superada |
+| C8 | Correos «Nuevo pedido» y «Pedido en proceso» (renderizados): incluyen documento, razón social, provincia, comprobante, factura y transportista | Superada |
+| C9 | *WooCommerce → Transportistas*: editar tiempo, desactivar, agregar nuevo; POST con nonce inválido → 403; sin sesión → 400 | Superada |
+| C10 | axe-core 4.14.1 en ambos checkouts (escritorio y móvil) con campos condicionales visibles y un error en vivo | Sin violaciones en el marcado del módulo. Avisos ajenos: `aria-prohibited-attr` en los esqueletos de carga de WooCommerce, `label-content-name-mismatch` en el enlace «cupón» del checkout clásico de WooCommerce y en el ícono del carrito del encabezado del tema con productos (nombre accesible «Carrito, N productos»). |
+| C11 | PHPCS (WPCS), ESLint, Stylelint, `php -l` | Superada, 0 errores |
+
 ## No ejecutadas (pendientes en staging)
 
 - Elementor Pro Theme Builder (header/footer/single/archive): solo hay prueba de humo con Elementor Free.
 - Revisión visual de migas de pan y metadatos con Yoast/Rank Math; SEOPress, AIOSEO, Site Kit, Google for WooCommerce.
 - LiteSpeed Cache, WP Rocket, Redis, Cloudflare.
 - FluentSnippets.
-- Carrito y checkout clásicos (shortcode) con pasarelas reales de Perú.
+- Checkout (bloques y clásico) con pasarelas reales de Perú (Izipay, Mercado Pago, Culqi, etc.) y con traducción es_PE de WooCommerce.
+- Widget de checkout de Elementor Pro.
+- Envío real de correos (el servidor local no tiene correo; el contenido se verificó renderizando las plantillas).
 - WooCommerce sobre PHP 7.4 / WordPress 6.6 (la prueba de humo en 6.6 fue sin WooCommerce).
 - Safari, Firefox y dispositivos físicos; lector de pantalla.
 - Repositorio privado con `SERCON_UM_GITHUB_TOKEN` contra GitHub real.

@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T17:50:30+00:00\n"
-"Project-Id-Version: SERCON Agro Theme 1.0.1\n"
+"POT-Creation-Date: 2026-12-12T18:57:35+00:00\n"
+"Project-Id-Version: SERCON Agro Theme 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/jhuniorgalvesll/sercon-agro-theme/issues\n"
 "X-Domain: sercon-agro\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -106,6 +106,357 @@ msgstr ""
 
 #: inc/assets.php:130
 msgid "Aumentar cantidad"
+msgstr ""
+
+#. translators: %s: estimated delivery time.
+#: inc/checkout/checkout.php:122
+#, php-format
+msgid "Tiempo estimado: %s"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:40
+#: inc/checkout/class-carriers-admin.php:41
+#: inc/checkout/class-carriers-admin.php:213
+msgid "Transportistas"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:86
+msgid "Los transportistas solo se muestran en el checkout cuando el método de envío «Transportistas SERCON» está agregado a una zona de envío (por ejemplo, «Perú»)."
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:88
+msgid "Ir a Zonas de envío"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:117
+msgid "Agregar transportista"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:123
+msgid "Activo"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:123
+msgid "Desactivado"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:129
+msgid "Nombre"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:133
+msgid "Estado"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:135
+msgid "Mostrar en el checkout"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:137
+msgid "Eliminar este transportista"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:142
+msgid "Orden"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:146
+#: inc/checkout/class-carriers-admin.php:149
+msgid "Cobertura"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:150
+msgid "Todos los departamentos"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:151
+msgid "Solo los departamentos marcados:"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:171
+msgid "Disponible"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:172
+#: inc/checkout/class-shipping-method.php:152
+msgid "Pago del flete"
+msgstr ""
+
+#. translators: %s: currency symbol.
+#: inc/checkout/class-carriers-admin.php:181
+#, php-format
+msgid "Tarifa (%s)"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:185
+#: inc/checkout/class-shipping-method.php:153
+msgid "Tiempo estimado"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:186
+msgid "Ej.: 2 a 4 días hábiles"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:192
+msgid "Nota para el cliente"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:205
+msgid "No tienes permisos para ver esta página."
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:215
+msgid "Transportistas guardados."
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:217
+msgid "Configura las empresas de transporte que se ofrecen en el checkout. Solo se muestran al cliente los transportistas activos que cubren el departamento de destino. Una modalidad con flete «Pagado en la tienda» solo se muestra si tiene tarifa."
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:218
+msgid "Los transportistas sugeridos vienen desactivados y sin cobertura ni tarifas: confirma los datos con cada empresa antes de activarlos. Para «Recojo en tienda» usa el método nativo «Recogida local» de WooCommerce."
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:229
+msgid "Guardar transportistas"
+msgstr ""
+
+#: inc/checkout/class-carriers-admin.php:248
+msgid "No tienes permisos para realizar esta acción."
+msgstr ""
+
+#: inc/checkout/class-fields.php:77
+msgid "Selecciona el tipo de documento."
+msgstr ""
+
+#: inc/checkout/class-fields.php:78
+msgid "Ingresa el número de documento."
+msgstr ""
+
+#: inc/checkout/class-fields.php:79
+msgid "El DNI debe tener 8 dígitos."
+msgstr ""
+
+#: inc/checkout/class-fields.php:80
+msgid "El RUC no es válido: debe tener 11 dígitos, empezar por 10, 15, 16, 17 o 20 y su dígito verificador debe ser correcto."
+msgstr ""
+
+#: inc/checkout/class-fields.php:81
+msgid "El Carné de Extranjería debe tener entre 8 y 12 letras o números."
+msgstr ""
+
+#: inc/checkout/class-fields.php:82
+msgid "Ingresa la razón social asociada al RUC."
+msgstr ""
+
+#: inc/checkout/class-fields.php:83
+msgid "Ingresa un teléfono o WhatsApp válido de Perú (celular de 9 dígitos que empieza por 9, o teléfono fijo)."
+msgstr ""
+
+#: inc/checkout/class-fields.php:84
+msgid "Ingresa la provincia."
+msgstr ""
+
+#: inc/checkout/class-fields.php:85
+msgid "Elige el tipo de comprobante: boleta o factura."
+msgstr ""
+
+#: inc/checkout/class-fields.php:86
+msgid "Para emitir factura ingresa un RUC válido de 11 dígitos."
+msgstr ""
+
+#: inc/checkout/class-fields.php:87
+msgid "Para emitir factura ingresa la razón social."
+msgstr ""
+
+#: inc/checkout/class-fields.php:88
+msgid "Para emitir factura ingresa la dirección fiscal."
+msgstr ""
+
+#: inc/checkout/class-fields.php:100
+msgid "DNI"
+msgstr ""
+
+#: inc/checkout/class-fields.php:101
+#: inc/customizer.php:176
+#: template-parts/content/home-institutional.php:38
+msgid "RUC"
+msgstr ""
+
+#: inc/checkout/class-fields.php:102
+msgid "Carné de Extranjería"
+msgstr ""
+
+#: inc/checkout/class-fields.php:113
+msgid "Boleta"
+msgstr ""
+
+#: inc/checkout/class-fields.php:114
+msgid "Factura"
+msgstr ""
+
+#: inc/checkout/class-fields.php:192
+#: inc/checkout/class-fields.php:507
+msgid "Tipo de documento"
+msgstr ""
+
+#: inc/checkout/class-fields.php:200
+#: inc/checkout/class-fields.php:516
+msgid "Número de documento"
+msgstr ""
+
+#: inc/checkout/class-fields.php:209
+msgid "DNI: 8 dígitos · RUC: 11 dígitos · Carné de Extranjería: 8 a 12 caracteres"
+msgstr ""
+
+#: inc/checkout/class-fields.php:214
+#: inc/checkout/class-fields.php:528
+#: inc/customizer.php:175
+#: template-parts/content/home-institutional.php:35
+msgid "Razón social"
+msgstr ""
+
+#: inc/checkout/class-fields.php:222
+#: inc/checkout/class-fields.php:541
+msgid "Provincia"
+msgstr ""
+
+#: inc/checkout/class-fields.php:231
+#: inc/checkout/class-fields.php:558
+msgid "Comprobante de pago"
+msgstr ""
+
+#: inc/checkout/class-fields.php:239
+#: inc/checkout/class-fields.php:567
+msgid "RUC para la factura"
+msgstr ""
+
+#: inc/checkout/class-fields.php:250
+msgid "11 dígitos; empieza por 10, 15, 16, 17 o 20"
+msgstr ""
+
+#: inc/checkout/class-fields.php:255
+#: inc/checkout/class-fields.php:579
+msgid "Razón social para la factura"
+msgstr ""
+
+#: inc/checkout/class-fields.php:263
+#: inc/checkout/class-fields.php:586
+msgid "Dirección fiscal"
+msgstr ""
+
+#: inc/checkout/class-fields.php:297
+msgid "Departamento"
+msgstr ""
+
+#: inc/checkout/class-fields.php:302
+msgid "Distrito"
+msgstr ""
+
+#: inc/checkout/class-fields.php:307
+#: inc/customizer.php:180
+#: template-parts/content/home-institutional.php:41
+msgid "Dirección"
+msgstr ""
+
+#: inc/checkout/class-fields.php:311
+msgid "Referencia"
+msgstr ""
+
+#: inc/checkout/class-fields.php:503
+msgid "Selecciona…"
+msgstr ""
+
+#: inc/checkout/class-fields.php:551
+msgid "Teléfono o WhatsApp"
+msgstr ""
+
+#: inc/checkout/class-fields.php:592
+msgid "Observaciones adicionales"
+msgstr ""
+
+#: inc/checkout/class-shipping-method.php:31
+#: inc/checkout/class-shipping-method.php:45
+msgid "Transportistas SERCON"
+msgstr ""
+
+#: inc/checkout/class-shipping-method.php:32
+msgid "Muestra las empresas de transporte configuradas en WooCommerce → Transportistas que cubren el departamento de destino."
+msgstr ""
+
+#: inc/checkout/class-shipping-method.php:43
+msgid "Nombre interno"
+msgstr ""
+
+#: inc/checkout/class-shipping-method.php:48
+msgid "Estado del impuesto"
+msgstr ""
+
+#: inc/checkout/class-shipping-method.php:53
+msgid "Imponible"
+msgstr ""
+
+#: inc/checkout/class-shipping-method.php:54
+msgctxt "Tax status"
+msgid "Ninguno"
+msgstr ""
+
+#: inc/checkout/class-shipping-method.php:70
+msgid "Entrega a domicilio"
+msgstr ""
+
+#: inc/checkout/class-shipping-method.php:70
+msgid "Recojo en agencia"
+msgstr ""
+
+#: inc/checkout/class-shipping-method.php:82
+msgid "Pagado en la tienda"
+msgstr ""
+
+#: inc/checkout/class-shipping-method.php:84
+msgid "Pago en destino"
+msgstr ""
+
+#: inc/checkout/class-shipping-method.php:86
+msgid "A coordinar"
+msgstr ""
+
+#. translators: 1: carrier name, 2: delivery mode.
+#: inc/checkout/class-shipping-method.php:100
+#, php-format
+msgid "%1$s — %2$s"
+msgstr ""
+
+#. translators: %s: rate label.
+#: inc/checkout/class-shipping-method.php:103
+#, php-format
+msgid "%s (flete: pago en destino)"
+msgstr ""
+
+#. translators: %s: rate label.
+#: inc/checkout/class-shipping-method.php:106
+#, php-format
+msgid "%s (flete: a coordinar)"
+msgstr ""
+
+#: inc/checkout/class-shipping-method.php:120
+msgid "El flete se paga al recoger o recibir el pedido."
+msgstr ""
+
+#: inc/checkout/class-shipping-method.php:122
+msgid "El costo del envío se coordina contigo después de la compra."
+msgstr ""
+
+#: inc/checkout/class-shipping-method.php:150
+msgid "Transportista"
+msgstr ""
+
+#: inc/checkout/class-shipping-method.php:151
+msgid "Modalidad"
+msgstr ""
+
+#: inc/checkout/class-shipping-method.php:153
+msgid "A confirmar"
 msgstr ""
 
 #: inc/compatibility.php:24
@@ -223,16 +574,6 @@ msgstr ""
 msgid "Mostrar carrito"
 msgstr ""
 
-#: inc/customizer.php:175
-#: template-parts/content/home-institutional.php:35
-msgid "Razón social"
-msgstr ""
-
-#: inc/customizer.php:176
-#: template-parts/content/home-institutional.php:38
-msgid "RUC"
-msgstr ""
-
 #: inc/customizer.php:177
 msgid "Teléfono"
 msgstr ""
@@ -243,11 +584,6 @@ msgstr ""
 
 #: inc/customizer.php:179
 msgid "Correo de atención"
-msgstr ""
-
-#: inc/customizer.php:180
-#: template-parts/content/home-institutional.php:41
-msgid "Dirección"
 msgstr ""
 
 #: inc/customizer.php:181

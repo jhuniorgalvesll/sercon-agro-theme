@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SERCON_AGRO_VERSION', '1.0.1' );
+define( 'SERCON_AGRO_VERSION', '1.1.0' );
 define( 'SERCON_AGRO_MIN_PHP', '7.4' );
 define( 'SERCON_AGRO_MIN_WP', '6.6' );
 define( 'SERCON_AGRO_DIR', get_template_directory() );
@@ -63,6 +63,7 @@ $sercon_agro_modules = array(
  */
 if ( class_exists( 'WooCommerce' ) ) {
 	$sercon_agro_modules[] = 'woocommerce';
+	$sercon_agro_modules[] = 'checkout/checkout';
 }
 
 foreach ( $sercon_agro_modules as $sercon_agro_module ) {

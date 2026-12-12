@@ -11,6 +11,43 @@ manifiesto de la release y SERCON Update Manager la muestra al administrador.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-12
+
+### Añadido
+- Checkout optimizado (bloques y clásico), sin reemplazar la lógica de
+  WooCommerce. Ver `docs/checkout.md`.
+  - Datos del comprador: tipo de documento (DNI, RUC, Carné de Extranjería),
+    número validado según el tipo (RUC con dígito verificador de SUNAT) y
+    razón social solo cuando el documento es RUC. Teléfono o WhatsApp con
+    formato peruano validado cuando se ingresa.
+  - Dirección peruana: Departamento, Provincia (campo nuevo), Distrito,
+    Dirección y Referencia.
+  - Comprobante: Boleta o Factura; con factura se piden RUC, razón social y
+    dirección fiscal.
+  - Checkout de bloques: API oficial de campos adicionales con reglas
+    condicionales. Checkout clásico (shortcode o Elementor Pro): mismos
+    campos, mismas claves de guardado y `assets/js/checkout.js` sin
+    dependencias.
+  - Validación en navegador y en servidor; guardado con CRUD (compatible con
+    HPOS). Los datos se muestran en el pedido (admin), los correos, la
+    confirmación y Mi cuenta.
+- Método de envío «Transportistas SERCON» para las zonas de envío y pantalla
+  *WooCommerce → Transportistas* para agregar, editar, activar/desactivar y
+  eliminar empresas, con cobertura por departamento, modalidades (recojo en
+  agencia, entrega a domicilio), tarifa, pago del flete (pagado en tienda,
+  en destino, a coordinar) y tiempo estimado. Solo se muestran las opciones
+  que cubren el destino.
+- Transportistas sugeridos (Shalom, Olva Courier, Mavisur, cobertura norte,
+  cobertura sur, otra empresa previa coordinación) **desactivados y sin
+  cobertura, tarifas ni tiempos**: el administrador debe confirmarlos.
+- Diseño del checkout (`assets/css/checkout.css`, solo en esa página):
+  tarjetas por sección, verde #2BBE4B y amarillo #FFC928 sin degradados,
+  foco visible y diseño adaptable.
+- Filtros `sercon_agro_checkout_enabled`, `sercon_agro_carriers_enabled`,
+  `sercon_agro_checkout_block_fields` y `sercon_agro_carriers`.
+- Pruebas unitarias de validación de documentos, teléfonos y disponibilidad
+  de transportistas.
+
 ## [1.0.1] - 2026-12-12
 
 ### Corregido
@@ -61,6 +98,7 @@ manifiesto de la release y SERCON Update Manager la muestra al administrador.
 - Script de empaquetado `bin/build-release.sh`, flujos de GitHub Actions y
   documentación en `docs/`.
 
-[Unreleased]: https://github.com/jhuniorgalvesll/sercon-agro-theme/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/jhuniorgalvesll/sercon-agro-theme/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/jhuniorgalvesll/sercon-agro-theme/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/jhuniorgalvesll/sercon-agro-theme/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/jhuniorgalvesll/sercon-agro-theme/releases/tag/v1.0.0

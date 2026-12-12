@@ -1,0 +1,279 @@
+/**
+ * SERCON Agro Theme — finalizar compra (bloques y clásico).
+ * Solo se carga en la página de checkout. Sin degradados ni librerías.
+ * El verde #2BBE4B se usa como fondo/borde con texto #202020 (contraste AA).
+ */
+
+/* ---------------------------------------------------------------------------
+ * Checkout de bloques
+ * ------------------------------------------------------------------------ */
+.wc-block-checkout .wc-block-components-checkout-step {
+	margin-bottom: 1.25rem;
+	padding: clamp(1rem, 3vw, 1.5rem);
+	border: 1px solid var(--sa-color-border);
+	border-radius: var(--sa-radius);
+	background: var(--sa-color-surface);
+}
+
+.wc-block-checkout .wc-block-components-checkout-step__heading {
+	margin-top: 0;
+}
+
+.wc-block-checkout .wc-block-components-checkout-step__title {
+	font-weight: 800;
+}
+
+.wc-block-checkout .wc-block-components-checkout-step__container::after {
+	display: none;
+}
+
+.wc-block-checkout .wc-block-components-checkout-step::before {
+	display: none;
+}
+
+.wc-block-checkout .wc-block-components-checkout-step--with-step-number .wc-block-components-checkout-step__title::before {
+	color: var(--sa-color-text);
+}
+
+.wc-block-checkout .wc-block-components-text-input input,
+.wc-block-checkout .wc-blocks-components-select__select,
+.wc-block-checkout .wc-block-components-textarea {
+	border-color: rgb(32 32 32 / 40%);
+	border-radius: var(--sa-radius-sm);
+}
+
+.wc-block-checkout .wc-block-components-text-input input:focus,
+.wc-block-checkout .wc-blocks-components-select__select:focus,
+.wc-block-checkout .wc-block-components-textarea:focus {
+	border-color: var(--sa-color-text);
+	box-shadow: 0 0 0 3px var(--sa-color-accent);
+	outline: 2px solid transparent;
+}
+
+/* Opciones de envío, recogida y pago */
+.wc-block-checkout .wc-block-components-radio-control__option,
+.wc-block-checkout .wc-block-components-radio-control-accordion-option {
+	border-radius: var(--sa-radius-sm);
+}
+
+.wc-block-checkout .wc-block-components-radio-control--highlight-checked .wc-block-components-radio-control__option-checked,
+.wc-block-checkout .wc-block-components-radio-control--highlight-checked .wc-block-components-radio-control-accordion-option--checked-option-highlighted {
+	box-shadow: inset 0 0 0 2px var(--sa-color-primary);
+}
+
+.wc-block-checkout .wc-block-components-radio-control__input:checked {
+	border-color: var(--sa-color-text);
+}
+
+.wc-block-checkout .wc-block-components-radio-control__input:checked::before {
+	background: var(--sa-color-primary);
+}
+
+.wc-block-checkout .wc-block-components-radio-control__secondary-description,
+.wc-block-checkout .wc-block-components-radio-control__description {
+	color: var(--sa-color-muted);
+}
+
+.wc-block-checkout .wc-block-checkout__shipping-method-option--selected {
+	box-shadow: inset 0 0 0 2px var(--sa-color-primary);
+}
+
+/* Resumen del pedido */
+.wc-block-checkout .wc-block-checkout__sidebar .wp-block-woocommerce-checkout-order-summary-block {
+	border: 1px solid var(--sa-color-border);
+	border-radius: var(--sa-radius);
+	background: var(--sa-color-surface);
+}
+
+.wc-block-checkout .wc-block-components-totals-footer-item {
+	border-top: 2px solid var(--sa-color-primary);
+}
+
+.wc-block-checkout .wc-block-components-checkout-place-order-button {
+	min-height: 52px;
+	font-size: 1.0625rem;
+}
+
+.wc-block-checkout .wc-block-components-checkout-place-order-button:focus-visible {
+	box-shadow: var(--sa-focus);
+	outline: 2px solid transparent;
+}
+
+.wc-block-checkout .wc-block-components-validation-error p {
+	font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------------
+ * Checkout clásico ([woocommerce_checkout] o widget de Elementor Pro)
+ * ------------------------------------------------------------------------ */
+form.woocommerce-checkout #customer_details .woocommerce-billing-fields,
+form.woocommerce-checkout #customer_details .woocommerce-shipping-fields,
+form.woocommerce-checkout #customer_details .woocommerce-additional-fields {
+	margin-bottom: 1.25rem;
+	padding: clamp(1rem, 3vw, 1.5rem);
+	border: 1px solid var(--sa-color-border);
+	border-radius: var(--sa-radius);
+	background: var(--sa-color-surface);
+}
+
+form.woocommerce-checkout h3,
+form.woocommerce-checkout #order_review_heading {
+	position: relative;
+	margin-top: 0;
+	padding-left: 0.85rem;
+	font-weight: 800;
+}
+
+form.woocommerce-checkout h3::before,
+form.woocommerce-checkout #order_review_heading::before {
+	position: absolute;
+	top: 0.15em;
+	bottom: 0.15em;
+	left: 0;
+	width: 4px;
+	border-radius: 2px;
+	background: var(--sa-color-primary);
+	content: "";
+}
+
+form.woocommerce-checkout .form-row input.input-text:focus,
+form.woocommerce-checkout .form-row select:focus,
+form.woocommerce-checkout .form-row textarea:focus {
+	border-color: var(--sa-color-text);
+	box-shadow: 0 0 0 3px var(--sa-color-accent);
+	outline: 2px solid transparent;
+}
+
+form.woocommerce-checkout .form-row[hidden] {
+	display: none;
+}
+
+/* Campos condicionales: se marcan como obligatorios cuando aparecen. */
+form.woocommerce-checkout .sa-ruc-only .optional,
+form.woocommerce-checkout .sa-factura-only .optional {
+	display: none;
+}
+
+form.woocommerce-checkout .sa-ruc-only label::after,
+form.woocommerce-checkout .sa-factura-only label::after {
+	color: var(--sa-color-text);
+	content: " *";
+}
+
+/* Comprobante: boleta / factura como opciones grandes */
+form.woocommerce-checkout .sa-field-receipt .woocommerce-input-wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+form.woocommerce-checkout .sa-field-receipt input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+}
+
+form.woocommerce-checkout .sa-field-receipt label.radio {
+	display: inline-flex;
+	align-items: center;
+	min-width: 8rem;
+	min-height: 44px;
+	padding: 0.5rem 1.25rem;
+	border: 2px solid var(--sa-color-border);
+	border-radius: var(--sa-radius-sm);
+	background: var(--sa-color-surface);
+	cursor: pointer;
+}
+
+form.woocommerce-checkout .sa-field-receipt input[type="radio"]:checked + label.radio {
+	border-color: var(--sa-color-primary);
+	box-shadow: inset 0 0 0 1px var(--sa-color-primary);
+	background: var(--sa-color-background);
+}
+
+form.woocommerce-checkout .sa-field-receipt input[type="radio"]:focus-visible + label.radio {
+	box-shadow: var(--sa-focus);
+}
+
+.sa-field-error {
+	margin: 0.35rem 0 0;
+	padding-left: 0.5rem;
+	border-left: 4px solid var(--sa-color-accent);
+	color: var(--sa-color-text);
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+/* Tarifas de transportistas */
+.woocommerce-shipping-methods li {
+	margin-bottom: 0.5rem;
+}
+
+.sa-rate-details {
+	display: block;
+	margin: 0.2rem 0 0 1.6rem;
+	color: var(--sa-color-muted);
+	font-size: 0.875rem;
+}
+
+.sa-rate-details__eta {
+	display: block;
+	font-weight: 700;
+}
+
+.sa-rate-details__desc {
+	display: block;
+}
+
+/* Pago y confirmación */
+.woocommerce-checkout #payment {
+	border-radius: var(--sa-radius);
+	background: var(--sa-color-background);
+}
+
+.woocommerce-checkout #payment ul.payment_methods li {
+	padding: 0.5rem 0;
+}
+
+.woocommerce-checkout #payment div.payment_box {
+	border-radius: var(--sa-radius-sm);
+	background: var(--sa-color-surface);
+	color: var(--sa-color-text);
+}
+
+.woocommerce-checkout #payment div.payment_box::before {
+	border-bottom-color: var(--sa-color-surface);
+}
+
+.woocommerce-checkout #place_order {
+	width: 100%;
+	min-height: 52px;
+	border-radius: var(--sa-radius-sm);
+	background: var(--sa-color-primary);
+	color: var(--sa-color-text);
+	font-size: 1.0625rem;
+	font-weight: 800;
+}
+
+.woocommerce-checkout #place_order:hover,
+.woocommerce-checkout #place_order:focus-visible {
+	background: var(--sa-color-accent);
+	color: var(--sa-color-text);
+}
+
+.woocommerce-checkout .order-total th,
+.woocommerce-checkout .order-total td {
+	border-top: 2px solid var(--sa-color-primary);
+}
+
+/* WooCommerce repite el asterisco en cada opción; basta con el de la pregunta. */
+form.woocommerce-checkout .sa-field-receipt label.radio .required {
+	display: none;
+}
+
+@media (max-width: 37.5em) {
+	form.woocommerce-checkout .form-row-first,
+	form.woocommerce-checkout .form-row-last {
+		float: none;
+		width: 100%;
+	}
+}
