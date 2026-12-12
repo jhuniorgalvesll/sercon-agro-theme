@@ -1,0 +1,110 @@
+# Registro de pruebas
+
+> Regla del proyecto: no se marca como superada ninguna prueba que no se haya
+> ejecutado. Lo pendiente se indica como **No ejecutada**.
+
+## Entorno de la versión 1.0.0 (12-12-2026)
+
+| Software | Versión |
+|---|---|
+| WordPress | 7.2 (es_PE configurado; textos de WooCommerce en inglés por falta de traducciones en el entorno sin red) |
+| PHP | 8.3.6 (servidor integrado `php -S`, sin compresión gzip) |
+| MariaDB | 10.11.14 |
+| WooCommerce | 11.3.2 |
+| WP-CLI | 3.0.1 |
+| Navegador | Chrome for Testing 158.0.8127.88 vía Playwright 1.63.0 |
+| axe-core | 4.14.1 (reglas wcag2a, wcag2aa, wcag21aa, wcag22aa) |
+| Lighthouse | 12.8.2 |
+| Theme Check | 20260901 |
+| PHP_CodeSniffer | 3.13.6 · WPCS 3.4.1 · PHPCompatibilityWP 2.1.8 |
+| PHPUnit | 9.6.39 |
+| Node.js | 22.23.5 · ESLint 9.39.5 · Stylelint 16.26.1 |
+
+Datos de prueba: categorías y productos de prueba creados solo en la base de
+datos local (no forman parte del tema), zona de envío Perú con envío gratuito
+desde S/ 300 y tarifa plana, pagos contra reembolso y transferencia.
+
+## Resultados
+
+| # | Prueba | Resultado |
+|---|---|---|
+| 1 | `php -l` en todos los archivos PHP | ✅ Sin errores |
+| 2 | PHPCS (WordPress + PHPCompatibilityWP 7.4+) | ✅ 0 errores, 0 avisos |
+| 3 | ESLint (assets/js) | ✅ Sin errores |
+| 4 | Stylelint (assets/css) | ✅ 0 errores (avisos de `!important` intencionados para ganar especificidad a WooCommerce) |
+| 5 | PHPUnit — selección de versiones, canales, manifiestos, SHA-256, repos, Markdown | ✅ 11 pruebas, 46 aserciones |
+| 6 | Tema activo **sin WooCommerce**: inicio, búsqueda, 404, página, entrada, categoría | ✅ Códigos correctos, debug.log vacío |
+| 7 | Tema activo **con WooCommerce**: inicio, tienda, categoría, búsqueda con categoría, producto simple y variable, carrito, checkout de bloques, Mi cuenta, paginación, marca, 404 | ✅ 200/404 esperados, sin errores PHP |
+| 8 | Accesibilidad axe en 10 URLs × escritorio 1440 px y móvil 390 px | ✅ 0 infracciones (tras corregir el tamaño del botón "mostrar contraseña") |
+| 9 | Un único H1 por página, sin desbordamiento horizontal, sin errores JS | ✅ |
+| 10 | Seguridad: `?author=1` redirige; `/wp-json/wp/v2/users` 404 para anónimos | ✅ |
+| 11 | Tema hijo: hooks, filtro de opciones y sobrescritura de `template-parts/` | ✅ |
+| 12 | `bin/build-release.sh`: sincronía de versiones, minificación, ZIP con raíz única, SHA-256, manifiesto | ✅; con etiqueta distinta (`TAG=v1.0.1`) falla como se espera |
+| 13 | Instalación del ZIP construido con WP-CLI; se sirven los `.min.css/.min.js` | ✅ |
+| 14 | Theme Check | ✅ Ejecutado; avisos restantes justificados en compatibility.md |
+| 15 | Lighthouse (local, sin gzip; móvil = 4G simulado) | Ver tabla de rendimiento |
+
+### SERCON Update Manager (servidor de releases simulado en localhost)
+
+Se usó un mu-plugin de prueba que cambia `sercon_um_api_base` a un servidor
+local (y permite HTTP y el puerto 9000 solo para la prueba). Con GitHub real
+el plugin exige HTTPS y verificación SSL.
+
+| # | Escenario | Resultado |
+|---|---|---|
+| U1 | Canal estable con v1.0.0, v1.0.1, v1.1.0-beta.1 → ofrece **1.0.1** (no la beta) | ✅ |
+| U2 | Actualización 1.0.0 → 1.0.1 con `wp theme update` (SHA-256 verificada) | ✅ |
+| U3 | Paquete 1.0.2 alterado tras publicar el manifiesto | ✅ Rechazado: "Suma SHA-256 incorrecta"; el tema siguió en 1.0.1 |
+| U4 | Paquete 1.0.3 con carpeta raíz incorrecta (suma correcta) | ✅ Rechazado por estructura; tema intacto |
+| U5 | Otro filtro entrega un archivo alterado antes que el plugin | ✅ Rechazado (se verifica también lo entregado por terceros) |
+| U6 | Canal beta → ofrece y aplica 1.1.0-beta.1 | ✅ |
+| U7 | Pantalla *Ajustes → SERCON Updates*: guardar canal, "Buscar actualizaciones ahora" | ✅ |
+| U8 | Aviso de actualización en *Apariencia → Temas* | ✅ |
+| U9 | Restaurar versión estable desde la interfaz (1.1.0-beta.1 → 1.0.0 y 1.0.0 → 1.0.1) | ✅ |
+| U10 | Restauración sin nonce | ✅ HTTP 403 |
+| U11 | Tema **inactivo**: la actualización se detecta y se aplica igual | ✅ |
+| U12 | GitHub no disponible: error registrado, retroceso (segunda consulta 3 ms sin red), tienda responde 200 | ✅ |
+| U13 | Actualizaciones automáticas | Desactivadas por defecto mediante `auto_update_theme` (revisado en código; no se ejecutó un ciclo de auto-actualización) |
+
+### Rendimiento (Lighthouse 12.8.2, entorno local)
+
+| URL | Perfil | Rendimiento | Accesibilidad | Buenas prácticas | SEO* | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|---|
+| Inicio | Móvil | 84 | 100 | 100 | 83 | 3,7 s | 0 | 50 ms |
+| Inicio | Escritorio | 99 | 100 | 100 | 83 | 0,7 s | 0 | 0 ms |
+| Tienda | Móvil | 83 | 100 | 100 | 83 | 3,8 s | 0 | 0 ms |
+| Tienda | Escritorio | 99 | 100 | 100 | 83 | 0,8 s | 0,002 | 0 ms |
+
+\* SEO 83: falta la meta descripción (responsabilidad del plugin SEO por
+diseño) y el botón "Read more" de productos agotados de WooCommerce.
+
+Interpretación: el servidor de pruebas no comprime (el HTML pesa 93 KB sin
+gzip) y gran parte del bloqueo de renderizado viene de recursos nativos de
+WooCommerce (jQuery, woocommerce.css), que el tema no desactiva por
+requisito. Estos datos **no** son Core Web Vitals reales: deben medirse en
+BanaHosting con LiteSpeed/Cloudflare activos y con PageSpeed Insights o
+Search Console (datos de campo).
+
+## No ejecutadas (pendientes en staging)
+
+- Elementor Free/Pro (Theme Builder header/footer/single/archive).
+- Yoast SEO, Rank Math, SEOPress, AIOSEO, Site Kit, Google for WooCommerce.
+- LiteSpeed Cache, WP Rocket, Redis, Cloudflare.
+- Code Snippets / FluentSnippets.
+- Carrito y checkout clásicos (shortcode) con pasarelas reales de Perú.
+- PHP 7.4 y 8.0–8.2 en ejecución (solo análisis estático); WordPress 6.6.
+- Safari, Firefox y dispositivos físicos; lector de pantalla.
+- Repositorio privado con `SERCON_UM_GITHUB_TOKEN` contra GitHub real.
+- Flujos de GitHub Actions (se ejecutarán en el primer push).
+
+## Cómo repetir las pruebas
+
+```bash
+composer install && npm ci
+vendor/bin/phpcs
+vendor/bin/phpunit
+npm run lint
+bin/build-release.sh
+```
+Para el gestor de actualizaciones, ver la sección "Prueba local" de
+[update-system.md](update-system.md).

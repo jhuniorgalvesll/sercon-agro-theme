@@ -1,0 +1,25 @@
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.zip binary
+
+# Excluidos de "git archive" (el paquete oficial se genera con bin/build-release.sh)
+/.github export-ignore
+/tests export-ignore
+/bin export-ignore
+/docs export-ignore
+/update-manager export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/.editorconfig export-ignore
+/.distignore export-ignore
+/phpcs.xml.dist export-ignore
+/phpunit.xml.dist export-ignore
+/composer.json export-ignore
+/composer.lock export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/eslint.config.mjs export-ignore
+/.stylelintrc.json export-ignore
+/compatibility.json export-ignore

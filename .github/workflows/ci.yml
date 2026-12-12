@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop, 'release/**', 'hotfix/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php-lint:
+    name: php-lint (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - name: Sintaxis PHP
+        run: |
+          find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -print0 \
+            | xargs -0 -n1 -P4 php -l > /tmp/lint.txt || { grep -v '^No syntax errors' /tmp/lint.txt; exit 1; }
+
+  phpcs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - name: WordPress Coding Standards + PHPCompatibility 7.4+
+        run: vendor/bin/phpcs --report-full --report-summary
+
+  phpunit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - run: vendor/bin/phpunit
+
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - name: JSON válidos (theme.json, compatibility.json, composer.json, package.json)
+        run: for f in theme.json compatibility.json composer.json package.json; do python3 -m json.tool "$f" > /dev/null || exit 1; done
+      - name: Sin CDN ni recursos externos en el tema
+        run: |
+          ! grep -rnEi "(cdn\.|googleapis\.com/css|fonts\.googleapis|unpkg\.com|jsdelivr|cdnjs|bootstrapcdn|use\.fontawesome)" \
+            --include=*.php --include=*.css --include=*.js --include=*.json \
+            --exclude-dir=vendor --exclude-dir=node_modules --exclude-dir=.github .
+
+  build:
+    needs: [php-lint, phpcs, phpunit, assets]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Construir paquete (verifica versiones, estructura y SHA-256)
+        run: bin/build-release.sh
+      - name: Verificar sumas
+        run: cd dist && sha256sum -c ./*.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paquetes-ci
+          path: dist/
+          retention-days: 7

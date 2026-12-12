@@ -1,0 +1,292 @@
+/**
+ * SERCON Agro Theme — portada (solo se carga en la página de inicio).
+ */
+
+/* Encabezado sencillo cuando no hay banner configurado */
+.sa-home-intro {
+	padding-block: clamp(2rem, 6vw, 4rem);
+	background: var(--sa-color-primary);
+}
+
+.sa-home-intro__title {
+	margin: 0;
+	font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.sa-home-intro__text {
+	max-width: 60ch;
+	margin: 0.5rem 0 0;
+	font-size: 1.125rem;
+	font-weight: 600;
+}
+
+/* Banner principal (carrusel accesible con scroll-snap, sin librerías) */
+.sa-hero {
+	position: relative;
+	padding-top: 1rem;
+}
+
+.sa-hero__track {
+	display: grid;
+	grid-auto-columns: 100%;
+	grid-auto-flow: column;
+	overflow-x: auto;
+	border-radius: var(--sa-radius-lg);
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	scrollbar-width: none;
+}
+
+.sa-hero__track::-webkit-scrollbar {
+	display: none;
+}
+
+.sa-hero__slide {
+	position: relative;
+	display: grid;
+	min-height: clamp(220px, 38vw, 460px);
+	background: var(--sa-color-primary);
+	scroll-snap-align: start;
+	overflow: hidden;
+}
+
+.sa-hero__media,
+.sa-hero__content {
+	grid-area: 1 / 1;
+}
+
+.sa-hero__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	aspect-ratio: 8 / 3;
+}
+
+.sa-hero__content {
+	align-self: end;
+	max-width: 620px;
+	margin: clamp(1rem, 4vw, 3rem);
+	padding: clamp(1rem, 3vw, 1.75rem);
+	border-radius: var(--sa-radius);
+	background: var(--sa-color-surface);
+}
+
+.sa-hero__slide:not(.has-image) .sa-hero__content {
+	align-self: center;
+	background: transparent;
+}
+
+.sa-hero__title {
+	margin-bottom: 0.4rem;
+	font-size: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.sa-hero__text {
+	margin-bottom: 1rem;
+	font-size: clamp(1rem, 1.6vw, 1.125rem);
+}
+
+.sa-rail-controls {
+	position: absolute;
+	right: calc(var(--sa-gutter) + 1rem);
+	bottom: 1rem;
+	display: flex;
+	gap: 0.5rem;
+}
+
+.sa-rail-controls .sa-icon-button {
+	background: var(--sa-color-surface);
+	box-shadow: var(--sa-shadow);
+}
+
+.sa-rail-controls .sa-icon-button:hover {
+	background: var(--sa-color-accent);
+}
+
+@media (max-width: 767.98px) {
+	.sa-hero__slide {
+		min-height: 0;
+	}
+
+	.sa-hero__slide.has-image {
+		grid-template-rows: auto auto;
+	}
+
+	.sa-hero__slide.has-image .sa-hero__media {
+		grid-area: 1 / 1;
+	}
+
+	.sa-hero__slide.has-image .sa-hero__content {
+		grid-area: 2 / 1;
+		max-width: none;
+		margin: 0;
+		border-radius: 0;
+	}
+
+	.sa-rail-controls {
+		position: static;
+		justify-content: flex-end;
+		margin-top: 0.5rem;
+	}
+}
+
+/* Beneficios */
+.sa-benefits__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sa-benefits__item {
+	display: flex;
+	align-items: center;
+	gap: 0.85rem;
+	padding: 1rem 1.25rem;
+	border-radius: var(--sa-radius);
+	background: var(--sa-color-surface);
+}
+
+.sa-benefits__icon {
+	display: inline-flex;
+	padding: 0.6rem;
+	border-radius: 50%;
+	background: var(--sa-color-accent);
+}
+
+.sa-benefits__text {
+	display: block;
+	color: var(--sa-color-muted);
+	font-size: 0.875rem;
+}
+
+/* Categorías */
+.sa-cat-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(0.75rem, 2vw, 1.25rem);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 768px) {
+	.sa-cat-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1280px) {
+	.sa-cat-grid {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+}
+
+.sa-cat-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	height: 100%;
+	padding: 1rem;
+	border: 1px solid var(--sa-color-border);
+	border-radius: var(--sa-radius);
+	background: var(--sa-color-surface);
+	text-align: center;
+	text-decoration: none;
+	transition: border-color var(--sa-transition);
+}
+
+.sa-cat-card:hover {
+	border-color: var(--sa-color-primary);
+}
+
+.sa-cat-card__media {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	aspect-ratio: 1;
+	margin-bottom: 0.75rem;
+	border-radius: var(--sa-radius-sm);
+	background: var(--sa-color-background);
+	color: var(--sa-color-text);
+	overflow: hidden;
+}
+
+.sa-cat-card__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.sa-cat-card__name {
+	font-weight: 800;
+	line-height: 1.3;
+}
+
+.sa-cat-card__count {
+	color: var(--sa-color-muted);
+	font-size: 0.8125rem;
+}
+
+/* Marcas y cultivos */
+.sa-term-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sa-term-chip.has-image {
+	height: 72px;
+	padding: 0.5rem 1rem;
+	border-radius: var(--sa-radius);
+}
+
+.sa-term-chip.has-image img {
+	width: auto;
+	max-height: 100%;
+}
+
+/* Institucional */
+.sa-institutional__inner {
+	display: grid;
+	gap: 1.5rem;
+	padding: clamp(1.25rem, 4vw, 2.5rem);
+	border-radius: var(--sa-radius-lg);
+	background: var(--sa-color-surface);
+}
+
+.sa-institutional__facts {
+	display: grid;
+	gap: 0.75rem;
+	margin: 0;
+}
+
+.sa-institutional__facts div {
+	padding-left: 0.85rem;
+	border-left: 4px solid var(--sa-color-primary);
+}
+
+.sa-institutional__facts dt {
+	color: var(--sa-color-muted);
+	font-size: 0.8125rem;
+	font-weight: 700;
+}
+
+.sa-institutional__facts dd {
+	margin: 0;
+	font-weight: 700;
+}
+
+@media (min-width: 900px) {
+	.sa-institutional__inner {
+		grid-template-columns: 1.4fr 1fr;
+		align-items: center;
+	}
+}

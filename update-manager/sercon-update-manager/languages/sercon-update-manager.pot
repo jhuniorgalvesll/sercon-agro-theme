@@ -1,0 +1,338 @@
+# Copyright (C) 2026 Lliuya
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-12T15:49:52+00:00\n"
+"Project-Id-Version: SERCON Update Manager 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sercon-update-manager\n"
+"X-Domain: sercon-update-manager\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: sercon-update-manager.php:3
+#: includes/class-admin.php:173
+msgid "SERCON Update Manager"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: sercon-update-manager.php:4
+msgid "https://github.com/jhuniorgalvesll/sercon-agro-theme"
+msgstr ""
+
+#. Description of the plugin
+#: sercon-update-manager.php:5
+msgid "Actualizaciones verificadas (SHA-256) de SERCON Agro Theme desde GitHub Releases, integradas en las pantallas nativas de WordPress. Canales Stable/Beta/Development y restauración de versiones."
+msgstr ""
+
+#. Author of the plugin
+#: sercon-update-manager.php:9
+msgid "Lliuya"
+msgstr ""
+
+#: includes/class-admin.php:54
+#: includes/class-admin.php:220
+msgid "Ajustes"
+msgstr ""
+
+#: includes/class-admin.php:63
+#: includes/class-admin.php:64
+msgid "SERCON Updates"
+msgstr ""
+
+#: includes/class-admin.php:108
+msgid "Formato de repositorio no válido. Usa propietario/repositorio."
+msgstr ""
+
+#: includes/class-admin.php:135
+#: includes/class-admin.php:283
+msgid "No tienes permisos para esta acción."
+msgstr ""
+
+#: includes/class-admin.php:180
+msgid "Comprobación completada."
+msgstr ""
+
+#: includes/class-admin.php:180
+msgid "La comprobación terminó con un error. Revisa el registro."
+msgstr ""
+
+#: includes/class-admin.php:184
+msgid "Estado"
+msgstr ""
+
+#: includes/class-admin.php:187
+msgid "Tema"
+msgstr ""
+
+#: includes/class-admin.php:187
+msgid "activo"
+msgstr ""
+
+#: includes/class-admin.php:187
+msgid "instalado, no activo"
+msgstr ""
+
+#: includes/class-admin.php:187
+msgid "No instalado"
+msgstr ""
+
+#: includes/class-admin.php:188
+msgid "Identidad verificada"
+msgstr ""
+
+#: includes/class-admin.php:188
+msgid "Sí (Update URI y Text Domain coinciden)"
+msgstr ""
+
+#: includes/class-admin.php:188
+msgid "No: el tema no declara el Update URI del repositorio configurado"
+msgstr ""
+
+#: includes/class-admin.php:189
+#: includes/class-admin.php:230
+msgid "Canal"
+msgstr ""
+
+#: includes/class-admin.php:190
+msgid "Última versión disponible"
+msgstr ""
+
+#: includes/class-admin.php:191
+msgid "Última comprobación"
+msgstr ""
+
+#: includes/class-admin.php:192
+msgid "Último error"
+msgstr ""
+
+#: includes/class-admin.php:193
+msgid "Versiones descartadas"
+msgstr ""
+
+#: includes/class-admin.php:209
+msgid "Token para repositorio privado"
+msgstr ""
+
+#: includes/class-admin.php:209
+msgid "Definido en wp-config.php (no se muestra)"
+msgstr ""
+
+#: includes/class-admin.php:209
+msgid "No definido (repositorio público)"
+msgstr ""
+
+#: includes/class-admin.php:210
+msgid "Límite de la API de GitHub"
+msgstr ""
+
+#: includes/class-admin.php:216
+msgid "Buscar actualizaciones ahora"
+msgstr ""
+
+#: includes/class-admin.php:217
+msgid "Ir a Escritorio → Actualizaciones"
+msgstr ""
+
+#: includes/class-admin.php:225
+msgid "Repositorio de GitHub"
+msgstr ""
+
+#: includes/class-admin.php:227
+msgid "Formato propietario/repositorio. Debe coincidir con la cabecera Update URI del tema."
+msgstr ""
+
+#: includes/class-admin.php:234
+msgid "Stable (producción)"
+msgstr ""
+
+#: includes/class-admin.php:235
+msgid "Beta (solo staging)"
+msgstr ""
+
+#: includes/class-admin.php:236
+msgid "Development (solo staging)"
+msgstr ""
+
+#: includes/class-admin.php:242
+msgid "La tienda de producción debe usar solo el canal Stable."
+msgstr ""
+
+#: includes/class-admin.php:248
+msgid "Restaurar una versión estable anterior"
+msgstr ""
+
+#: includes/class-admin.php:251
+msgid "Haz una copia de seguridad antes de continuar. Se reinstalarán solo los archivos del tema; la base de datos, WooCommerce, Elementor y los ajustes no se modifican."
+msgstr ""
+
+#: includes/class-admin.php:259
+msgid "Reinstalar esta versión"
+msgstr ""
+
+#: includes/class-admin.php:262
+msgid "No hay versiones estables verificadas disponibles. Pulsa \"Buscar actualizaciones ahora\"."
+msgstr ""
+
+#: includes/class-admin.php:265
+msgid "Registro"
+msgstr ""
+
+#: includes/class-admin.php:293
+msgid "Restaurar versión del tema"
+msgstr ""
+
+#: includes/class-admin.php:295
+msgid "La versión solicitada no está disponible o no es compatible."
+msgstr ""
+
+#: includes/class-admin.php:318
+msgid "Volver"
+msgstr ""
+
+#: includes/class-admin.php:326
+msgid "No tienes permisos para ver esta página."
+msgstr ""
+
+#: includes/class-admin.php:330
+msgid "No hay información de versión disponible."
+msgstr ""
+
+#: includes/class-admin.php:336
+msgid "Versión instalada"
+msgstr ""
+
+#: includes/class-admin.php:337
+msgid "Nueva versión"
+msgstr ""
+
+#: includes/class-admin.php:338
+msgid "Fecha de publicación"
+msgstr ""
+
+#: includes/class-admin.php:339
+msgid "Requiere WordPress"
+msgstr ""
+
+#: includes/class-admin.php:340
+msgid "Requiere PHP"
+msgstr ""
+
+#: includes/class-admin.php:341
+msgid "Probado con WordPress"
+msgstr ""
+
+#: includes/class-admin.php:342
+msgid "Probado con WooCommerce"
+msgstr ""
+
+#: includes/class-admin.php:343
+msgid "Probado con Elementor"
+msgstr ""
+
+#: includes/class-admin.php:344
+msgid "Incluye correcciones de seguridad"
+msgstr ""
+
+#: includes/class-admin.php:344
+msgid "Sí"
+msgstr ""
+
+#: includes/class-admin.php:344
+msgid "No"
+msgstr ""
+
+#. translators: %s: version.
+#: includes/class-admin.php:355
+#, php-format
+msgid "SERCON Agro Theme %s"
+msgstr ""
+
+#: includes/class-admin.php:361
+msgid "Registro de cambios"
+msgstr ""
+
+#: includes/class-admin.php:365
+msgid "Documentación"
+msgstr ""
+
+#: includes/class-admin.php:368
+msgid "Release en GitHub"
+msgstr ""
+
+#: includes/class-github-client.php:148
+msgid "Todavía no se han consultado las versiones."
+msgstr ""
+
+#: includes/class-github-client.php:151
+msgid "El repositorio configurado no es válido."
+msgstr ""
+
+#: includes/class-github-client.php:173
+msgid "GitHub limitó temporalmente las consultas (límite de la API)."
+msgstr ""
+
+#: includes/class-github-client.php:176
+msgid "Repositorio no encontrado. Si es privado, define SERCON_UM_GITHUB_TOKEN en wp-config.php."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/class-github-client.php:180
+#, php-format
+msgid "Respuesta inesperada de GitHub (HTTP %d)."
+msgstr ""
+
+#: includes/class-github-client.php:185
+msgid "La respuesta de GitHub no es válida."
+msgstr ""
+
+#: includes/class-github-client.php:254
+msgid "La ubicación del paquete no está autorizada."
+msgstr ""
+
+#: includes/class-github-client.php:277
+msgid "La redirección de descarga no está autorizada."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/class-github-client.php:285
+#, php-format
+msgid "No se pudo descargar el paquete (HTTP %d)."
+msgstr ""
+
+#: includes/class-github-client.php:305
+msgid "El manifiesto es demasiado grande."
+msgstr ""
+
+#: includes/class-github-client.php:315
+msgid "El manifiesto no es un JSON válido."
+msgstr ""
+
+#: includes/class-theme-updater.php:338
+msgid "SERCON Update Manager: la ubicación del paquete no está autorizada."
+msgstr ""
+
+#: includes/class-theme-updater.php:342
+msgid "Descargando el paquete desde GitHub Releases…"
+msgstr ""
+
+#: includes/class-theme-updater.php:354
+msgid "SERCON Update Manager: la suma de verificación SHA-256 del paquete no coincide. La actualización se canceló y el tema actual no se modificó."
+msgstr ""
+
+#: includes/class-theme-updater.php:358
+msgid "Suma de verificación SHA-256 correcta."
+msgstr ""
+
+#: includes/class-theme-updater.php:389
+msgid "SERCON Update Manager: el ZIP no contiene la carpeta raíz esperada del tema."
+msgstr ""
+
+#: includes/class-theme-updater.php:402
+msgid "SERCON Update Manager: la identidad o la versión del tema del paquete no coinciden con la release."
+msgstr ""

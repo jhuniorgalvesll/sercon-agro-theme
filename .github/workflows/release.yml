@@ -1,0 +1,78 @@
+name: Release
+
+# Se ejecuta al subir una etiqueta vX.Y.Z. Nada se publica si falla una
+# comprobación, y la publicación espera la aprobación manual del entorno
+# "production-release" (ver docs/github-setup.md).
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - run: npm ci
+      - name: Etiqueta SemVer
+        run: echo "${GITHUB_REF_NAME}" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$'
+      - name: La etiqueta apunta a un commit de main (solo versiones estables)
+        if: ${{ !contains(github.ref_name, '-') }}
+        run: |
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - run: find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l > /dev/null
+      - run: vendor/bin/phpcs
+      - run: vendor/bin/phpunit
+      - run: npm run lint
+      - name: Construir (exige que la etiqueta coincida con la versión)
+        run: TAG="${GITHUB_REF_NAME}" bin/build-release.sh
+      - name: Verificar paquete
+        run: |
+          cd dist
+          sha256sum -c ./*.sha256
+          V="${GITHUB_REF_NAME#v}"
+          test "$(unzip -Z1 "sercon-agro-$V.zip" | cut -d/ -f1 | sort -u)" = "sercon-agro"
+          python3 -c "import json,sys; m=json.load(open('sercon-agro-$V.json')); assert m['version']=='$V' and m['package']=='sercon-agro-$V.zip'"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-dist
+          path: dist/
+          retention-days: 30
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: production-release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-dist
+          path: dist
+      - name: Notas de la versión desde CHANGELOG.md
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          awk -v v="$V" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md | grep -vE '^\[[^]]+\]: ' > notes.md
+          printf '\n---\nSHA-256:\n```\n%s\n```\n' "$(cat dist/*.sha256)" >> notes.md
+      - name: Crear release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          FLAGS=""
+          case "$GITHUB_REF_NAME" in *-*) FLAGS="--prerelease";; *) FLAGS="--latest";; esac
+          gh release create "$GITHUB_REF_NAME" dist/* --title "SERCON Agro Theme ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag $FLAGS

@@ -1,0 +1,28 @@
+# Dependencias
+/vendor/
+/node_modules/
+
+# Artefactos de construcción
+/dist/
+/build/
+*.zip
+*.sha256
+
+# Secretos y datos locales: NUNCA se versionan
+.env
+.env.*
+*.sql
+*.sql.gz
+*.log
+wp-config.php
+auth.json
+.npmrc
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+.phpunit.result.cache
+.phpcs-cache

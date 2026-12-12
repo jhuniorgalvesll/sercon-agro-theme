@@ -1,0 +1,29 @@
+{
+	"name": "lliuya/sercon-agro-theme",
+	"description": "SERCON Agro Theme: herramientas de desarrollo y pruebas (no se incluyen en el paquete de producción).",
+	"type": "wordpress-theme",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=7.4"
+	},
+	"require-dev": {
+		"wp-coding-standards/wpcs": "^3.1",
+		"phpcompatibility/phpcompatibility-wp": "^2.1",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"phpunit/phpunit": "^9.6"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		},
+		"sort-packages": true,
+		"platform": {
+			"php": "7.4.33"
+		}
+	},
+	"scripts": {
+		"lint:php": "find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l",
+		"phpcs": "phpcs",
+		"test": "phpunit"
+	}
+}

@@ -1,0 +1,8 @@
+{
+	"_comment": "Versiones con las que se probó esta versión del tema. Actualizar solo tras ejecutar las pruebas de docs/testing.md.",
+	"tested_wp": "7.2",
+	"tested_php": "8.3",
+	"tested_woocommerce": "11.3.2",
+	"tested_elementor": "",
+	"docs_url": "https://github.com/jhuniorgalvesll/sercon-agro-theme/tree/main/docs"
+}

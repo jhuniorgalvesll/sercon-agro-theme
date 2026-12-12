@@ -1,0 +1,95 @@
+name: Compatibility
+
+# Pruebas de humo: instala WordPress + plugins reales, activa el tema
+# construido y comprueba que las páginas clave responden sin errores PHP.
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '41 5 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: WP ${{ matrix.wp }} · PHP ${{ matrix.php }} · ${{ matrix.plugins }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { wp: '6.6', php: '7.4', plugins: 'none' }
+          - { wp: 'latest', php: '8.3', plugins: 'none' }
+          - { wp: 'latest', php: '8.3', plugins: 'woocommerce' }
+          - { wp: 'latest', php: '8.3', plugins: 'woocommerce elementor' }
+          - { wp: 'latest', php: '8.3', plugins: 'woocommerce wordpress-seo' }
+          - { wp: 'latest', php: '8.3', plugins: 'woocommerce seo-by-rank-math' }
+          - { wp: 'latest', php: '8.4', plugins: 'woocommerce code-snippets' }
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: wp
+          MYSQL_USER: wp
+          MYSQL_PASSWORD: wp
+          MYSQL_ROOT_PASSWORD: root
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -h 127.0.0.1" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli, gd, zip, intl
+          coverage: none
+          tools: wp-cli
+      - run: npm ci && bin/build-release.sh
+      - name: Instalar WordPress
+        run: |
+          mkdir /tmp/wp && cd /tmp/wp
+          wp core download --version=${{ matrix.wp }} --locale=es_ES
+          wp config create --dbname=wp --dbuser=wp --dbpass=wp --dbhost=127.0.0.1
+          wp config set WP_DEBUG true --raw && wp config set WP_DEBUG_LOG true --raw && wp config set WP_DEBUG_DISPLAY false --raw
+          wp core install --url=http://localhost:8080 --title="SERCON Agro" --admin_user=ci --admin_password="$(openssl rand -hex 12)" --admin_email=ci@example.invalid --skip-email
+          wp rewrite structure '/%postname%/'
+      - name: Plugins
+        if: matrix.plugins != 'none'
+        run: cd /tmp/wp && wp plugin install ${{ matrix.plugins }} --activate
+      - name: Datos mínimos de WooCommerce
+        if: contains(matrix.plugins, 'woocommerce')
+        run: |
+          cd /tmp/wp
+          wp wc tool run install_pages --user=1 || true
+          wp wc product create --name="Producto CI" --regular_price=10 --user=1
+          wp wc product create --name="Producto CI oferta" --regular_price=20 --sale_price=15 --user=1
+      - name: Activar el tema construido
+        run: |
+          cd /tmp/wp
+          wp theme install "$GITHUB_WORKSPACE"/dist/sercon-agro-*.zip --activate
+          wp theme list
+      - name: Peticiones de humo
+        run: |
+          cd /tmp/wp
+          php -S localhost:8080 -t /tmp/wp > /tmp/server.log 2>&1 &
+          sleep 2
+          check() { code=$(curl -sL -o /tmp/body.html -w '%{http_code}' "http://localhost:8080$1"); echo "$1 → $code"; [ "$code" = "$2" ] || exit 1; grep -q 'id="sa-main"' /tmp/body.html || { echo "Falta el contenedor principal"; exit 1; }; }
+          check "/" 200
+          check "/?s=abono" 200
+          check "/no-existe-ci/" 404
+          if wp plugin is-active woocommerce; then
+            check "/?post_type=product" 200
+            check "/?product=producto-ci" 200
+            check "/?pagename=cart" 200
+          fi
+      - name: Sin errores PHP
+        run: |
+          if [ -f /tmp/wp/wp-content/debug.log ]; then
+            cat /tmp/wp/wp-content/debug.log
+            ! grep -E "PHP (Fatal|Parse|Warning|Notice|Deprecated).*themes/sercon-agro" /tmp/wp/wp-content/debug.log
+          fi

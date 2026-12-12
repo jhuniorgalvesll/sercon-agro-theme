@@ -1,0 +1,63 @@
+name: Security
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Funciones peligrosas u ofuscación
+        run: |
+          ! grep -rnE "\beval\s*\(|base64_decode\s*\(|gzinflate\s*\(|str_rot13\s*\(|create_function\s*\(|\bassert\s*\(|shell_exec\s*\(|passthru\s*\(|\bsystem\s*\(|proc_open\s*\(|popen\s*\(" \
+            --include=*.php --exclude-dir=vendor --exclude-dir=node_modules --exclude-dir=tests .
+      - name: Posibles secretos en el árbol de trabajo
+        run: |
+          ! grep -rnE "(ghp_|gho_|github_pat_)[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA|OPENSSH|EC|DSA) PRIVATE KEY-----|sk_live_[0-9a-zA-Z]{20,}|xox[baprs]-[0-9A-Za-z-]{10,}" \
+            --exclude-dir=.git --exclude-dir=vendor --exclude-dir=node_modules .
+      - name: Archivos que no deben versionarse
+        run: |
+          ! git ls-files | grep -Ei '(^|/)(\.env(\..*)?|wp-config\.php|.*\.sql(\.gz)?|.*\.log|auth\.json|id_rsa.*)$'
+      - name: Escaneo de secretos en el historial (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  phpcs-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Escapado, saneamiento, nonces y SQL
+        run: vendor/bin/phpcs --standard=WordPress-Extra --sniffs=WordPress.Security.EscapeOutput,WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput,WordPress.DB.PreparedSQL,WordPress.DB.DirectDatabaseQuery --extensions=php --ignore=vendor/*,node_modules/*,tests/* .
+
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Auditoría npm (herramientas de desarrollo; no se distribuyen)
+        run: npm audit --audit-level=high --omit=optional || true
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+      - run: composer audit --no-interaction

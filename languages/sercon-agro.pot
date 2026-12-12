@@ -1,0 +1,1103 @@
+# Copyright (C) 2026 Lliuya
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-12T15:49:48+00:00\n"
+"Project-Id-Version: SERCON Agro Theme 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/jhuniorgalvesll/sercon-agro-theme/issues\n"
+"X-Domain: sercon-agro\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+msgid "SERCON Agro Theme"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css:3
+msgid "https://www.serconagro.org.pe/"
+msgstr ""
+
+#. Description of the theme
+#: style.css:5
+msgid "Tema ecommerce independiente, ligero y modular para la tienda agrícola SERCON Agro. Integración nativa con WooCommerce (clásico y bloques, HPOS), compatible con Gutenberg (theme.json) y con Elementor / Elementor Pro Theme Builder. Puntos de extensión documentados mediante hooks y filtros."
+msgstr ""
+
+#. Author of the theme
+#: style.css:4
+msgid "Lliuya"
+msgstr ""
+
+#: 404.php:18
+msgid "No encontramos esta página"
+msgstr ""
+
+#: 404.php:19
+msgid "Es posible que el enlace haya cambiado o que el producto ya no esté disponible. Prueba a buscarlo:"
+msgstr ""
+
+#: 404.php:25
+msgid "Ir al inicio"
+msgstr ""
+
+#: 404.php:27
+msgid "Ver la tienda"
+msgstr ""
+
+#. translators: %s: number of comments.
+#: comments.php:20
+#, php-format
+msgid "%s comentario"
+msgid_plural "%s comentarios"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:40
+msgid "Los comentarios están cerrados."
+msgstr ""
+
+#. translators: 1: PHP version, 2: WordPress version.
+#: functions.php:35
+#, php-format
+msgid "SERCON Agro Theme requiere PHP %1$s y WordPress %2$s o superiores. Actualiza tu alojamiento o activa otro tema."
+msgstr ""
+
+#: header.php:39
+msgid "Abrir menú"
+msgstr ""
+
+#: header.php:47
+msgid "Navegación principal"
+msgstr ""
+
+#: inc/accessibility.php:16
+msgid "Saltar al contenido"
+msgstr ""
+
+#. translators: %s: menu item title.
+#: inc/accessibility.php:42
+#, php-format
+msgid "Mostrar submenú de %s"
+msgstr ""
+
+#. translators: %d: number of items in the cart.
+#: inc/assets.php:104
+#, php-format
+msgid "Carrito, %d productos"
+msgstr ""
+
+#: inc/assets.php:116
+msgid "Mostrar submenú"
+msgstr ""
+
+#: inc/assets.php:117
+msgid "Ocultar submenú"
+msgstr ""
+
+#: inc/assets.php:129
+msgid "Disminuir cantidad"
+msgstr ""
+
+#: inc/assets.php:130
+msgid "Aumentar cantidad"
+msgstr ""
+
+#: inc/compatibility.php:24
+msgid "SERCON Agro Theme está diseñado para WooCommerce. Instala y activa WooCommerce para habilitar la tienda; mientras tanto el tema funciona como sitio de contenidos."
+msgstr ""
+
+#: inc/compatibility.php:30
+msgid "Para recibir actualizaciones del tema desde GitHub, instala el plugin SERCON Update Manager (ver docs/update-system.md)."
+msgstr ""
+
+#: inc/customizer.php:66
+#: inc/gutenberg.php:21
+msgid "SERCON Agro"
+msgstr ""
+
+#: inc/customizer.php:72
+msgid "Identidad visual"
+msgstr ""
+
+#: inc/customizer.php:73
+msgid "Barra superior y header"
+msgstr ""
+
+#: inc/customizer.php:74
+msgid "Empresa y contacto"
+msgstr ""
+
+#: inc/customizer.php:75
+#: inc/customizer.php:295
+#: template-parts/footer/bottom.php:31
+msgid "Redes sociales"
+msgstr ""
+
+#: inc/customizer.php:76
+msgid "Portada"
+msgstr ""
+
+#: inc/customizer.php:77
+msgid "Portada: banner principal"
+msgstr ""
+
+#: inc/customizer.php:78
+msgid "Portada: beneficios comerciales"
+msgstr ""
+
+#: inc/customizer.php:79
+msgid "Catálogo"
+msgstr ""
+
+#: inc/customizer.php:80
+msgid "Footer"
+msgstr ""
+
+#: inc/customizer.php:135
+msgid "Verde corporativo"
+msgstr ""
+
+#: inc/customizer.php:136
+msgid "Amarillo corporativo"
+msgstr ""
+
+#: inc/customizer.php:137
+msgid "Texto principal"
+msgstr ""
+
+#: inc/customizer.php:138
+msgid "Fondo claro"
+msgstr ""
+
+#: inc/customizer.php:139
+msgid "Superficies (tarjetas, header)"
+msgstr ""
+
+#: inc/customizer.php:144
+msgid "Tipografía"
+msgstr ""
+
+#: inc/customizer.php:147
+msgid "Manrope (local, incluida)"
+msgstr ""
+
+#: inc/customizer.php:148
+msgid "Fuentes del sistema (máximo rendimiento)"
+msgstr ""
+
+#: inc/customizer.php:156
+msgid "Ancho máximo del contenido (px)"
+msgstr ""
+
+#: inc/customizer.php:167
+msgid "Mostrar barra superior"
+msgstr ""
+
+#: inc/customizer.php:168
+msgid "Mensaje de la barra superior"
+msgstr ""
+
+#: inc/customizer.php:168
+msgid "Usa solo información real y vigente (p. ej. zonas de envío)."
+msgstr ""
+
+#: inc/customizer.php:169
+msgid "Header fijo al desplazarse"
+msgstr ""
+
+#: inc/customizer.php:170
+msgid "Mostrar botón \"Categorías\" (megamenú)"
+msgstr ""
+
+#: inc/customizer.php:171
+msgid "Mostrar acceso a Mi cuenta"
+msgstr ""
+
+#: inc/customizer.php:172
+msgid "Mostrar carrito"
+msgstr ""
+
+#: inc/customizer.php:175
+#: template-parts/content/home-institutional.php:35
+msgid "Razón social"
+msgstr ""
+
+#: inc/customizer.php:176
+#: template-parts/content/home-institutional.php:38
+msgid "RUC"
+msgstr ""
+
+#: inc/customizer.php:177
+msgid "Teléfono"
+msgstr ""
+
+#: inc/customizer.php:178
+msgid "WhatsApp (con código de país, p. ej. 51987654321)"
+msgstr ""
+
+#: inc/customizer.php:179
+msgid "Correo de atención"
+msgstr ""
+
+#: inc/customizer.php:180
+#: template-parts/content/home-institutional.php:41
+msgid "Dirección"
+msgstr ""
+
+#: inc/customizer.php:181
+msgid "Horario de atención"
+msgstr ""
+
+#: inc/customizer.php:182
+msgid "Descripción institucional breve"
+msgstr ""
+
+#: inc/customizer.php:183
+msgid "Botón flotante de WhatsApp"
+msgstr ""
+
+#: inc/customizer.php:202
+msgid "Mostrar también las secciones automáticas debajo del contenido de la página de inicio"
+msgstr ""
+
+#: inc/customizer.php:203
+msgid "Si la portada es una página estática (Gutenberg o Elementor), por defecto solo se muestra su contenido."
+msgstr ""
+
+#: inc/customizer.php:206
+msgid "Banner principal"
+msgstr ""
+
+#: inc/customizer.php:207
+msgid "Beneficios comerciales"
+msgstr ""
+
+#: inc/customizer.php:208
+msgid "Categorías destacadas"
+msgstr ""
+
+#: inc/customizer.php:209
+#: inc/gutenberg.php:63
+#: template-parts/ecommerce/home-products.php:21
+msgid "Productos destacados"
+msgstr ""
+
+#: inc/customizer.php:210
+#: template-parts/ecommerce/home-products.php:26
+msgid "Ofertas"
+msgstr ""
+
+#: inc/customizer.php:211
+#: inc/gutenberg.php:64
+msgid "Productos nuevos"
+msgstr ""
+
+#: inc/customizer.php:212
+#: template-parts/ecommerce/home-products.php:42
+msgid "Más vendidos"
+msgstr ""
+
+#: inc/customizer.php:213
+#: template-parts/ecommerce/home-terms.php:35
+msgid "Marcas"
+msgstr ""
+
+#: inc/customizer.php:214
+msgid "Navegación por cultivos"
+msgstr ""
+
+#: inc/customizer.php:215
+msgid "Centro técnico / blog"
+msgstr ""
+
+#: inc/customizer.php:216
+msgid "Información institucional"
+msgstr ""
+
+#: inc/customizer.php:225
+msgid "Productos por sección"
+msgstr ""
+
+#. translators: %d: slide number.
+#: inc/customizer.php:237
+#, php-format
+msgid "Banner %d:"
+msgstr ""
+
+#: inc/customizer.php:238
+msgid "imagen (1600×600 recomendado)"
+msgstr ""
+
+#: inc/customizer.php:239
+#: inc/customizer.php:250
+msgid "título"
+msgstr ""
+
+#: inc/customizer.php:240
+msgid "texto"
+msgstr ""
+
+#: inc/customizer.php:241
+msgid "texto del botón"
+msgstr ""
+
+#: inc/customizer.php:242
+msgid "enlace del botón"
+msgstr ""
+
+#: inc/customizer.php:246
+msgid "Incluye solo beneficios verificables (envíos, medios de pago, asesoría) que la tienda ofrece realmente."
+msgstr ""
+
+#. translators: %d: benefit number.
+#: inc/customizer.php:249
+#, php-format
+msgid "Beneficio %d:"
+msgstr ""
+
+#: inc/customizer.php:251
+msgid "descripción"
+msgstr ""
+
+#: inc/customizer.php:256
+msgid "Columnas en escritorio"
+msgstr ""
+
+#: inc/customizer.php:257
+msgid "Columnas en tablet"
+msgstr ""
+
+#: inc/customizer.php:258
+msgid "Columnas en móvil"
+msgstr ""
+
+#: inc/customizer.php:259
+msgid "Productos por página"
+msgstr ""
+
+#: inc/customizer.php:279
+msgid "Estilo de tarjetas de producto"
+msgstr ""
+
+#: inc/customizer.php:282
+msgid "Con borde"
+msgstr ""
+
+#: inc/customizer.php:283
+msgid "Con sombra"
+msgstr ""
+
+#: inc/customizer.php:284
+msgid "Plano"
+msgstr ""
+
+#: inc/customizer.php:288
+msgid "Mostrar la categoría en la tarjeta"
+msgstr ""
+
+#: inc/customizer.php:292
+msgid "Columna: identidad institucional"
+msgstr ""
+
+#: inc/customizer.php:293
+msgid "Columnas: menús (atención al cliente y políticas)"
+msgstr ""
+
+#: inc/customizer.php:294
+msgid "Columna: contacto"
+msgstr ""
+
+#: inc/customizer.php:296
+msgid "Métodos de pago y envío activos en WooCommerce"
+msgstr ""
+
+#: inc/customizer.php:297
+msgid "Enlace al Libro de Reclamaciones"
+msgstr ""
+
+#: inc/customizer.php:302
+msgid "URL del Libro de Reclamaciones"
+msgstr ""
+
+#: inc/customizer.php:303
+msgid "Texto de copyright (el año se añade automáticamente)"
+msgstr ""
+
+#: inc/gutenberg.php:22
+msgid "Secciones comerciales y técnicas de SERCON Agro."
+msgstr ""
+
+#: inc/gutenberg.php:30
+msgid "Tarjeta"
+msgstr ""
+
+#: inc/gutenberg.php:37
+msgid "Tabla técnica"
+msgstr ""
+
+#: inc/gutenberg.php:44
+msgid "Pregunta frecuente"
+msgstr ""
+
+#: inc/gutenberg.php:62
+msgid "Productos en oferta"
+msgstr ""
+
+#: inc/gutenberg.php:65
+msgid "Categorías de productos"
+msgstr ""
+
+#: inc/security.php:238
+msgid "Los datos de acceso no son correctos."
+msgstr ""
+
+#. translators: %d: minutes.
+#: inc/security.php:296
+#, php-format
+msgid "Demasiados intentos fallidos. Inténtalo de nuevo en %d minutos."
+msgstr ""
+
+#: inc/security.php:345
+msgid "No completar este campo"
+msgstr ""
+
+#: inc/security.php:360
+msgid "No se pudo enviar el comentario."
+msgstr ""
+
+#: inc/seo-compatibility.php:110
+msgid "Migas de pan"
+msgstr ""
+
+#: inc/setup.php:45
+#: template-parts/navigation/mobile-drawer.php:29
+msgid "Menú principal"
+msgstr ""
+
+#: inc/setup.php:46
+msgid "Menú de categorías (megamenú)"
+msgstr ""
+
+#: inc/setup.php:47
+msgid "Enlaces de la barra superior"
+msgstr ""
+
+#: inc/setup.php:48
+msgid "Footer: atención al cliente"
+msgstr ""
+
+#: inc/setup.php:49
+msgid "Footer: políticas y legales"
+msgstr ""
+
+#: inc/setup.php:86
+msgid "Tienda: filtros"
+msgstr ""
+
+#: inc/setup.php:87
+msgid "Filtros del catálogo. En móviles se muestra como panel lateral."
+msgstr ""
+
+#: inc/setup.php:96
+msgid "Blog y centro técnico"
+msgstr ""
+
+#: inc/setup.php:97
+msgid "Barra lateral de entradas y archivos del blog."
+msgstr ""
+
+#. translators: %d: column number.
+#: inc/setup.php:108
+#, php-format
+msgid "Footer: columna %d"
+msgstr ""
+
+#: inc/setup.php:109
+msgid "Si contiene widgets, sustituye al contenido automático de esta columna."
+msgstr ""
+
+#: inc/woocommerce.php:122
+msgid "Filtrar"
+msgstr ""
+
+#: inc/woocommerce.php:199
+msgid "Oferta"
+msgstr ""
+
+#. translators: %d: discount percentage.
+#: inc/woocommerce.php:202
+#, php-format
+msgid "-%d%%"
+msgstr ""
+
+#: inc/woocommerce.php:205
+msgid "En oferta:"
+msgstr ""
+
+#: inc/woocommerce.php:217
+msgid "Agotado"
+msgstr ""
+
+#: inc/woocommerce.php:281
+msgid "Ficha técnica"
+msgstr ""
+
+#: inc/woocommerce.php:287
+msgid "Hoja de datos de seguridad"
+msgstr ""
+
+#: inc/woocommerce.php:319
+#: inc/woocommerce.php:351
+msgid "Información técnica"
+msgstr ""
+
+#: inc/woocommerce.php:325
+#: template-parts/ecommerce/product-documents.php:14
+msgid "Documentos técnicos"
+msgstr ""
+
+#: index.php:39
+#: single.php:22
+#: template-parts/content/home-hero.php:82
+msgid "Anterior"
+msgstr ""
+
+#: index.php:40
+#: single.php:23
+#: template-parts/content/home-hero.php:83
+msgid "Siguiente"
+msgstr ""
+
+#: index.php:41
+msgid "Navegación de entradas"
+msgstr ""
+
+#. Template Name of the theme
+#: page-templates/full-width.php:3
+msgid "Ancho completo"
+msgstr ""
+
+#. Template Name of the theme
+#: page-templates/landing-page.php:3
+msgid "Landing (header y footer mínimos)"
+msgstr ""
+
+#: patterns/contact-cta.php:3
+msgctxt "Pattern title"
+msgid "Asesoría y contacto"
+msgstr ""
+
+#: patterns/contact-cta.php:7
+msgctxt "Pattern description"
+msgid "Llamada a la acción para solicitar asesoría técnica."
+msgstr ""
+
+#: patterns/contact-cta.php:17
+msgid "¿Necesitas asesoría para elegir un producto?"
+msgstr ""
+
+#: patterns/contact-cta.php:20
+msgid "Cuéntanos tu cultivo y el problema que quieres resolver."
+msgstr ""
+
+#: patterns/contact-cta.php:24
+msgid "Escríbenos"
+msgstr ""
+
+#: patterns/faq.php:3
+msgctxt "Pattern title"
+msgid "Preguntas frecuentes"
+msgstr ""
+
+#: patterns/faq.php:7
+msgctxt "Pattern description"
+msgid "Preguntas y respuestas visibles (bloque Detalles). Sustituye el texto por preguntas reales de tus clientes."
+msgstr ""
+
+#: patterns/faq.php:16
+msgid "Preguntas frecuentes"
+msgstr ""
+
+#: patterns/faq.php:19
+msgid "Escribe una pregunta real de tus clientes"
+msgstr ""
+
+#: patterns/faq.php:21
+msgid "Escribe una respuesta breve y verificable. Enlaza a la política o documento que la respalde."
+msgstr ""
+
+#: patterns/faq.php:25
+msgid "Escribe otra pregunta frecuente"
+msgstr ""
+
+#: patterns/faq.php:27
+msgid "Respuesta directa en una o dos frases, con datos concretos (plazos, zonas, condiciones)."
+msgstr ""
+
+#: patterns/hero-banner.php:3
+msgctxt "Pattern title"
+msgid "Banner comercial principal"
+msgstr ""
+
+#: patterns/hero-banner.php:7
+msgctxt "Pattern description"
+msgid "Banner a ancho completo con título, texto y botón. Añade una imagen de fondo propia."
+msgstr ""
+
+#: patterns/hero-banner.php:16
+msgid "Escribe aquí el título de la campaña"
+msgstr ""
+
+#: patterns/hero-banner.php:19
+msgid "Describe la oferta o la línea de productos con información real y vigente."
+msgstr ""
+
+#: patterns/hero-banner.php:23
+#: patterns/needs-navigation.php:34
+msgid "Ver productos"
+msgstr ""
+
+#: patterns/needs-navigation.php:3
+msgctxt "Pattern title"
+msgid "Navegación por necesidades agrícolas"
+msgstr ""
+
+#: patterns/needs-navigation.php:7
+msgctxt "Pattern description"
+msgid "Accesos a líneas de producto (nutrición, protección, semillas...). Enlaza cada botón a la categoría real correspondiente."
+msgstr ""
+
+#: patterns/needs-navigation.php:13
+msgid "Nutrición vegetal"
+msgstr ""
+
+#: patterns/needs-navigation.php:14
+msgid "Protección vegetal"
+msgstr ""
+
+#: patterns/needs-navigation.php:15
+msgid "Semillas"
+msgstr ""
+
+#: patterns/needs-navigation.php:16
+msgid "Bioestimulantes"
+msgstr ""
+
+#: patterns/needs-navigation.php:22
+msgid "¿Qué necesita tu cultivo?"
+msgstr ""
+
+#: patterns/technical-table.php:3
+msgctxt "Pattern title"
+msgid "Tabla técnica de producto"
+msgstr ""
+
+#: patterns/technical-table.php:7
+msgctxt "Pattern description"
+msgid "Tabla de datos técnicos legible por personas y buscadores. Completa solo con datos de la etiqueta o ficha técnica oficial."
+msgstr ""
+
+#: patterns/technical-table.php:13
+msgid "Ingrediente activo"
+msgstr ""
+
+#: patterns/technical-table.php:14
+msgid "Concentración"
+msgstr ""
+
+#: patterns/technical-table.php:15
+msgid "Formulación"
+msgstr ""
+
+#: patterns/technical-table.php:16
+msgid "Cultivos autorizados"
+msgstr ""
+
+#: patterns/technical-table.php:17
+msgid "Plagas o enfermedades"
+msgstr ""
+
+#: patterns/technical-table.php:18
+#: template-parts/ecommerce/product-documents.php:19
+msgid "Registro agrícola"
+msgstr ""
+
+#: patterns/technical-table.php:26
+msgid "Fuente: etiqueta y ficha técnica del fabricante."
+msgstr ""
+
+#: patterns/usage-guide.php:3
+msgctxt "Pattern title"
+msgid "Guía de uso paso a paso"
+msgstr ""
+
+#: patterns/usage-guide.php:7
+msgctxt "Pattern description"
+msgid "Respuesta breve seguida de pasos numerados, ideal para el centro técnico."
+msgstr ""
+
+#: patterns/usage-guide.php:16
+msgid "¿Cómo …? (escribe la pregunta)"
+msgstr ""
+
+#: patterns/usage-guide.php:19
+msgid "Respuesta corta:"
+msgstr ""
+
+#: patterns/usage-guide.php:19
+msgid "resume la respuesta en una frase."
+msgstr ""
+
+#: patterns/usage-guide.php:23
+msgid "Primer paso."
+msgstr ""
+
+#: patterns/usage-guide.php:26
+msgid "Segundo paso."
+msgstr ""
+
+#: patterns/usage-guide.php:29
+msgid "Tercer paso."
+msgstr ""
+
+#: patterns/usage-guide.php:33
+msgid "Lee siempre la etiqueta del producto y respeta las dosis y periodos de carencia autorizados."
+msgstr ""
+
+#: searchform.php:13
+#: searchform.php:17
+#: template-parts/header/search.php:29
+#: template-parts/header/search.php:36
+msgid "Buscar"
+msgstr ""
+
+#: searchform.php:14
+#: template-parts/header/search.php:30
+msgid "Buscar…"
+msgstr ""
+
+#: sidebar.php:14
+msgid "Barra lateral"
+msgstr ""
+
+#. translators: %s: search query.
+#: template-parts/content/archive-header.php:12
+#, php-format
+msgid "Resultados para \"%s\""
+msgstr ""
+
+#: template-parts/content/archive-header.php:18
+msgid "Blog"
+msgstr ""
+
+#: template-parts/content/entry-meta.php:16
+msgid "Por"
+msgstr ""
+
+#: template-parts/content/entry-meta.php:20
+msgid "Publicado:"
+msgstr ""
+
+#: template-parts/content/entry-meta.php:25
+msgid "Actualizado:"
+msgstr ""
+
+#: template-parts/content/home-benefits.php:27
+msgid "Beneficios de comprar en la tienda"
+msgstr ""
+
+#: template-parts/content/home-hero.php:50
+msgid "carrusel"
+msgstr ""
+
+#: template-parts/content/home-hero.php:50
+msgid "Destacados"
+msgstr ""
+
+#: template-parts/content/home-hero.php:55
+msgid "diapositiva"
+msgstr ""
+
+#. translators: %s: site name.
+#: template-parts/content/home-institutional.php:26
+#, php-format
+msgid "Sobre %s"
+msgstr ""
+
+#: template-parts/content/home-institutional.php:44
+msgid "Horario"
+msgstr ""
+
+#: template-parts/content/home-posts.php:31
+msgid "Centro técnico"
+msgstr ""
+
+#: template-parts/content/home-posts.php:33
+msgid "Ver todas las publicaciones"
+msgstr ""
+
+#: template-parts/content/none.php:11
+msgid "No encontramos resultados"
+msgstr ""
+
+#: template-parts/content/none.php:12
+msgid "Prueba con otras palabras o revisa la ortografía."
+msgstr ""
+
+#: template-parts/content/none.php:12
+msgid "Todavía no hay contenido publicado en esta sección."
+msgstr ""
+
+#: template-parts/content/page.php:23
+msgid "Páginas"
+msgstr ""
+
+#: template-parts/content/single.php:41
+msgid "Páginas de la entrada"
+msgstr ""
+
+#. translators: %s: remaining amount.
+#: template-parts/ecommerce/free-shipping.php:19
+#, php-format
+msgid "Te faltan %s para obtener envío gratis."
+msgstr ""
+
+#: template-parts/ecommerce/free-shipping.php:23
+msgid "¡Tu pedido califica para envío gratis!"
+msgstr ""
+
+#: template-parts/ecommerce/free-shipping.php:27
+msgid "Progreso hacia el envío gratis"
+msgstr ""
+
+#: template-parts/ecommerce/home-categories.php:23
+msgid "Compra por categoría"
+msgstr ""
+
+#: template-parts/ecommerce/home-categories.php:24
+msgid "Ver todo el catálogo"
+msgstr ""
+
+#. translators: %s: number of products.
+#: template-parts/ecommerce/home-categories.php:47
+#, php-format
+msgid "%s producto"
+msgid_plural "%s productos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/ecommerce/home-products.php:34
+msgid "Novedades"
+msgstr ""
+
+#: template-parts/ecommerce/home-products.php:102
+msgid "Ver más"
+msgstr ""
+
+#: template-parts/ecommerce/home-terms.php:26
+msgid "Compra por cultivo"
+msgstr ""
+
+#: template-parts/ecommerce/product-documents.php:32
+#: template-parts/footer/bottom.php:36
+#: template-parts/footer/contact.php:28
+msgid "(se abre en una pestaña nueva)"
+msgstr ""
+
+#: template-parts/ecommerce/shop-sidebar.php:12
+msgid "Filtros"
+msgstr ""
+
+#: template-parts/ecommerce/shop-sidebar.php:15
+msgid "Cerrar filtros"
+msgstr ""
+
+#: template-parts/footer/bottom.php:22
+msgid "Medios de pago:"
+msgstr ""
+
+#: template-parts/footer/bottom.php:25
+msgid "Envíos:"
+msgstr ""
+
+#: template-parts/footer/bottom.php:46
+msgid "Libro de Reclamaciones"
+msgstr ""
+
+#. translators: %s: RUC number.
+#: template-parts/footer/brand.php:27
+#, php-format
+msgid "RUC: %s"
+msgstr ""
+
+#: template-parts/footer/contact.php:21
+msgid "Contacto"
+msgstr ""
+
+#: template-parts/footer/contact.php:28
+msgid "WhatsApp"
+msgstr ""
+
+#: template-parts/footer/menus.php:14
+msgid "Atención al cliente"
+msgstr ""
+
+#: template-parts/footer/menus.php:15
+msgid "Políticas"
+msgstr ""
+
+#. translators: %s: product name.
+#: template-parts/footer/whatsapp.php:13
+#, php-format
+msgid "Hola, quiero información sobre: %s"
+msgstr ""
+
+#: template-parts/footer/whatsapp.php:18
+msgid "Escríbenos por WhatsApp (se abre en una pestaña nueva)"
+msgstr ""
+
+#: template-parts/header/actions.php:18
+msgid "Mi cuenta"
+msgstr ""
+
+#: template-parts/header/actions.php:25
+#: template-parts/navigation/bottom-bar.php:33
+msgid "Carrito"
+msgstr ""
+
+#: template-parts/header/search.php:21
+msgid "Categoría"
+msgstr ""
+
+#: template-parts/header/search.php:23
+msgid "Todas"
+msgstr ""
+
+#: template-parts/header/search.php:29
+msgid "Buscar productos"
+msgstr ""
+
+#: template-parts/header/search.php:30
+msgid "Buscar productos, cultivos o ingredientes…"
+msgstr ""
+
+#: template-parts/navigation/bottom-bar.php:15
+msgid "Inicio"
+msgstr ""
+
+#: template-parts/navigation/bottom-bar.php:23
+msgid "Tienda"
+msgstr ""
+
+#: template-parts/navigation/bottom-bar.php:28
+msgid "Cuenta"
+msgstr ""
+
+#: template-parts/navigation/bottom-bar.php:49
+msgid "Accesos rápidos"
+msgstr ""
+
+#: template-parts/navigation/departments.php:17
+#: template-parts/navigation/mobile-drawer.php:39
+#: template-parts/navigation/mobile-drawer.php:51
+msgid "Categorías"
+msgstr ""
+
+#: template-parts/navigation/mobile-drawer.php:16
+msgid "Menú"
+msgstr ""
+
+#: template-parts/navigation/mobile-drawer.php:19
+msgid "Cerrar menú"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Verde vivo agrícola"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Amarillo energético"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Blanco"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Fondo claro"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Texto principal"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Manrope"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Sistema"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Pequeño"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Normal"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Grande"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra grande"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Titular"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XS"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "S"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "M"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "L"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XL"
+msgstr ""

@@ -1,0 +1,21 @@
+{
+	"name": "sercon-agro-theme",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Herramientas de desarrollo de SERCON Agro Theme (no se incluyen en el paquete de producción).",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"lint:js": "eslint assets/js",
+		"lint:css": "stylelint \"assets/css/**/*.css\"",
+		"lint": "npm run lint:js && npm run lint:css",
+		"build": "bin/build-release.sh"
+	},
+	"devDependencies": {
+		"eslint": "^9.0.0",
+		"globals": "^16.0.0",
+		"lightningcss-cli": "^1.29.0",
+		"stylelint": "^16.0.0",
+		"stylelint-config-standard": "^38.0.0",
+		"terser": "^5.39.0"
+	}
+}

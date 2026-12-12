@@ -1,0 +1,36 @@
+{
+	"extends": "stylelint-config-standard",
+	"ignoreFiles": [
+		"assets/css/**/*.min.css"
+	],
+	"rules": {
+		"selector-class-pattern": null,
+		"no-descending-specificity": null,
+		"declaration-no-important": [
+			true,
+			{
+				"severity": "warning"
+			}
+		],
+		"value-keyword-case": [
+			"lower",
+			{
+				"ignoreKeywords": [
+					"BlinkMacSystemFont"
+				]
+			}
+		],
+		"selector-id-pattern": null,
+		"property-no-vendor-prefix": null,
+		"value-no-vendor-prefix": null,
+		"comment-empty-line-before": null,
+		"declaration-block-no-redundant-longhand-properties": null,
+		"media-feature-range-notation": null,
+		"font-family-name-quotes": null,
+		"color-function-notation": null,
+		"alpha-value-notation": null,
+		"shorthand-property-no-redundant-values": null,
+		"custom-property-pattern": null,
+		"custom-property-empty-line-before": null
+	}
+}

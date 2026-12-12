@@ -1,0 +1,48 @@
+/**
+ * SERCON Agro Theme — estilos del editor de bloques.
+ * La paleta, tipografía y botones ya llegan desde theme.json; aquí solo se
+ * replican los estilos de bloque propios del tema para que editor y
+ * frontend coincidan.
+ */
+
+:root {
+	--sa-color-primary: #2bbe4b;
+	--sa-color-text: #202020;
+	--sa-color-background: #f5f7f5;
+	--sa-color-surface: #fff;
+	--sa-color-border: rgb(32 32 32 / 14%);
+}
+
+.wp-block-group.is-style-sa-card {
+	padding: 1.5rem;
+	border: 1px solid var(--sa-color-border);
+	border-radius: 16px;
+	background: var(--sa-color-surface);
+}
+
+.wp-block-table.is-style-sa-technical th {
+	width: 35%;
+	background: var(--sa-color-background);
+	font-weight: 800;
+}
+
+.wp-block-table.is-style-sa-technical tbody tr:nth-child(even) td {
+	background: rgb(43 190 75 / 6%);
+}
+
+.wp-block-details.is-style-sa-faq {
+	margin-bottom: 0.75rem;
+	border: 1px solid var(--sa-color-border);
+	border-radius: 10px;
+	background: var(--sa-color-surface);
+}
+
+.wp-block-details.is-style-sa-faq summary {
+	padding: 1rem 1.25rem;
+	font-weight: 800;
+}
+
+.wp-block-details.is-style-sa-faq > :not(summary) {
+	margin: 0;
+	padding: 0 1.25rem 1rem;
+}
