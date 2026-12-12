@@ -11,6 +11,57 @@ manifiesto de la release y SERCON Update Manager la muestra al administrador.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-12
+
+### Añadido
+- Checkout en 5 pasos (Comprador, Ubicación, Transporte, Revisión y Pago)
+  sobre el formulario nativo de WooCommerce, con línea de progreso
+  interactiva, botones «Anterior» y «Continuar», validación por paso, datos
+  conservados al retroceder y botones «Editar» en el resumen. Ver
+  `docs/checkout-multipaso.md`.
+  - Se activa o desactiva en *WooCommerce → Checkout y transportistas*.
+  - En páginas con el bloque «Finalizar compra», el tema muestra el
+    checkout de 5 pasos sin modificar el contenido de la página.
+- Catálogo UBIGEO local (`assets/data/ubigeo-pe.json`: 25 departamentos,
+  196 provincias, 1 892 distritos, INEI 2025) con selectores dependientes de
+  provincia y distrito, validados en el servidor; el pedido guarda el
+  código UBIGEO. Script de generación `tools/build-ubigeo.py`.
+- Paso de transporte: tarjetas por empresa y modalidad; recojo en agencia
+  (lista de agencias configuradas o nombre y dirección escritos) o entrega
+  a domicilio (dirección y referencia); destinatario con nombre, documento
+  y celular; opción «Yo recibiré el pedido».
+- Transportistas: agencias (nombre, dirección, ubicación, horario), tarifas
+  por departamento y condiciones de envío en el administrador. Sugerencias
+  desactivadas y sin datos: Shalom, Olva Courier, Mavisur y Transportes
+  Flores.
+- Métodos de pago «Yape» y «Transferencia bancaria (SERCON)», configurables
+  en *WooCommerce → Ajustes → Pagos*: total, datos de pago, número de
+  operación y comprobante adjunto (JPG, PNG, WebP o PDF, máx. 5 MB). Los
+  pedidos quedan «En espera» hasta que la tienda verifica el pago.
+- Datos de transporte, destinatario y operación en el pedido (admin), la
+  confirmación, Mi cuenta y los correos.
+- Filtros `sercon_agro_checkout_multistep`,
+  `sercon_agro_checkout_replace_block`,
+  `sercon_agro_checkout_shipping_fields`, `sercon_agro_checkout_rate_mode`,
+  `sercon_agro_ubigeo_file`, `sercon_agro_receipts_dir`,
+  `sercon_agro_receipt_max_size`, `sercon_agro_manual_payment_status` y
+  `sercon_agro_manual_payments_enabled`.
+
+### Cambiado
+- Botón del pedido: «Confirmar pedido». Etiquetas «Celular» y
+  «Observaciones para el envío».
+- La dirección de envío del pedido se arma con el destinatario y la agencia
+  o el domicilio del paso 3.
+- Al actualizar se agregan las nuevas sugerencias de transportistas y se
+  quitan los marcadores genéricos de 1.1.0 que nunca se editaron.
+
+### Seguridad
+- Comprobantes en una carpeta privada con nombres aleatorios sin extensión,
+  tipo comprobado por contenido, subida con nonce y ligada a la sesión, y
+  visualización solo para gestores de pedidos mediante enlace con nonce.
+  Limpieza automática de archivos no usados a las 48 h. No se escribe
+  `.htaccess`.
+
 ## [1.3.0] - 2026-12-12
 
 ### Cambiado

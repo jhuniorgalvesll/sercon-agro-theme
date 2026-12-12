@@ -8,7 +8,7 @@ compatible con Elementor Free/Pro y con el editor de bloques.
 | Dato | Valor |
 |---|---|
 | Slug / Text Domain | `sercon-agro` |
-| Versión | 1.3.0 |
+| Versión | 1.4.0 |
 | Requiere | WordPress 6.6+, PHP 7.4+ |
 | Probado con | WordPress 7.2, PHP 8.3.6, WooCommerce 11.3.2 (ver [docs/testing.md](docs/testing.md)) |
 | Licencia | GPL-2.0-or-later |
@@ -62,6 +62,7 @@ bin/build-release.sh      # Genera dist/sercon-agro-X.Y.Z.zip
 - [Arquitectura](docs/architecture.md)
 - [Encabezado (header)](docs/header.md)
 - [Checkout y transportistas](docs/checkout.md)
+- [Checkout en 5 pasos, Yape y transferencia](docs/checkout-multipaso.md)
 - [Hooks y filtros](docs/hooks-and-filters.md)
 - [Compatibilidad](docs/compatibility.md)
 - [Configuración de GitHub](docs/github-setup.md)

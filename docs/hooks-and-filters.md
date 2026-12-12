@@ -102,6 +102,22 @@ add_action( 'sercon_agro_footer_bottom', function () {
 
 Detalles en [checkout.md](checkout.md).
 
+### Checkout en 5 pasos y pagos manuales (1.4.0)
+
+| Filtro | Argumentos | Uso |
+|---|---|---|
+| `sercon_agro_checkout_multistep` | `bool $enabled` | Activa o desactiva el checkout en 5 pasos (por defecto, el valor de la opción en el administrador). |
+| `sercon_agro_checkout_replace_block` | `bool true` | `false` conserva el bloque «Finalizar compra» en lugar de mostrar el checkout de 5 pasos. |
+| `sercon_agro_checkout_shipping_fields` | `array $fields` | Campos del paso 3 (agencia, entrega, destinatario). |
+| `sercon_agro_checkout_rate_mode` | `string $mode, WC_Shipping_Rate $rate` | Modalidad de una tarifa: `agency`, `home` o `pickup`. Útil para tarifas de otros plugins de envío. |
+| `sercon_agro_ubigeo_file` | `string $path` | Ruta del catálogo UBIGEO JSON. |
+| `sercon_agro_receipts_dir` | `string $path` | Carpeta privada de comprobantes (p. ej. fuera de `public_html`). |
+| `sercon_agro_receipt_max_size` | `int $bytes` | Tamaño máximo del comprobante (5 MB por defecto). |
+| `sercon_agro_manual_payment_status` | `string 'on-hold', WC_Order $order` | Estado inicial de los pedidos con Yape o transferencia; solo acepta `on-hold` o `pending` (nunca «pagado»). |
+| `sercon_agro_manual_payments_enabled` | `bool true` | `false` no registra los métodos Yape y Transferencia del tema. |
+
+Detalles en [checkout-multipaso.md](checkout-multipaso.md).
+
 ### Seguridad y rendimiento
 
 | Filtro | Argumentos | Uso |

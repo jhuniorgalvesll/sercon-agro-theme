@@ -22,6 +22,8 @@ defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/class-validator.php';
 require_once __DIR__ . '/class-carriers.php';
+require_once __DIR__ . '/class-ubigeo.php';
+require_once __DIR__ . '/class-settings.php';
 
 /**
  * Arranca el módulo cuando todos los plugins están cargados, para que
@@ -63,8 +65,48 @@ function sercon_agro_checkout_boot() {
 
 	add_action( 'wp_enqueue_scripts', 'sercon_agro_checkout_styles', 20 );
 	add_action( 'woocommerce_before_checkout_form', 'sercon_agro_checkout_classic_script', 5 );
+
+	// 1.4.0: pagos manuales, comprobantes, datos del pedido y checkout de 5 pasos.
+	require_once __DIR__ . '/class-receipts.php';
+	require_once __DIR__ . '/class-order-display.php';
+	require_once __DIR__ . '/class-multistep.php';
+	\SerconAgro\Checkout\Receipts::register();
+	\SerconAgro\Checkout\Order_Display::register();
+
+	/**
+	 * Activa o desactiva los métodos de pago Yape y Transferencia del tema.
+	 *
+	 * @since 1.4.0
+	 * @param bool $enabled Por defecto true.
+	 */
+	if ( apply_filters( 'sercon_agro_manual_payments_enabled', true ) ) {
+		add_filter( 'woocommerce_payment_gateways', 'sercon_agro_checkout_register_gateways' );
+	}
+
+	if ( \SerconAgro\Checkout\Settings::multistep() ) {
+		\SerconAgro\Checkout\Multistep::register();
+	}
 }
 add_action( 'after_setup_theme', 'sercon_agro_checkout_boot', 20 );
+
+/**
+ * Registra los métodos de pago Yape y Transferencia bancaria.
+ *
+ * @since 1.4.0
+ * @param array $gateways Métodos de pago.
+ * @return array
+ */
+function sercon_agro_checkout_register_gateways( $gateways ) {
+	if ( ! class_exists( 'WC_Payment_Gateway' ) ) {
+		return $gateways;
+	}
+	require_once __DIR__ . '/class-manual-gateway.php';
+	require_once __DIR__ . '/class-gateway-yape.php';
+	require_once __DIR__ . '/class-gateway-transfer.php';
+	$gateways[] = \SerconAgro\Checkout\Gateway_Yape::class;
+	$gateways[] = \SerconAgro\Checkout\Gateway_Transfer::class;
+	return $gateways;
+}
 
 /**
  * Carga la clase del método de envío (necesita WC_Shipping_Method).
@@ -149,6 +191,9 @@ function sercon_agro_checkout_styles() {
  * @since 1.1.0
  */
 function sercon_agro_checkout_classic_script() {
+	if ( wp_script_is( 'sercon-agro-checkout', 'enqueued' ) ) {
+		return;
+	}
 	$asset = sercon_agro_asset( 'assets/js/checkout.js' );
 	if ( ! $asset ) {
 		return;

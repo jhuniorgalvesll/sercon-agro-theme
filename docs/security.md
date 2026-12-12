@@ -47,6 +47,23 @@ Activo por defecto; cada medida se desactiva con el filtro
 - Las comprobaciones se hacen por cron (dos veces al día) o a petición del
   administrador; nunca durante las visitas de clientes.
 
+## Comprobantes de pago (desde 1.4.0)
+
+- Subida por AJAX con nonce, solo con carrito activo; tipo real comprobado
+  por contenido (JPG, PNG, WebP, PDF) y tamaño máximo de 5 MB.
+- Carpeta `uploads/sercon-agro-private/` con `index.php` vacío; archivos con
+  nombres aleatorios de 40 caracteres, sin extensión y permisos 0640. La
+  ruta nunca se envía al navegador.
+- Solo `edit_shop_orders` o `manage_woocommerce` pueden verlos, mediante un
+  enlace con nonce; se envían con `X-Content-Type-Options: nosniff` y una
+  CSP restrictiva.
+- Archivos no usados: se borran a las 48 h; los de un pedido, al eliminarlo.
+- El tema no escribe `.htaccess`. Recomendación: mover la carpeta fuera de
+  `public_html` con el filtro `sercon_agro_receipts_dir`, o denegar el acceso
+  web a la carpeta desde el panel del hosting.
+- Ningún pedido se marca como pagado automáticamente: Yape y transferencia
+  dejan el pedido «En espera».
+
 ## Recomendaciones para producción (BanaHosting)
 
 1. Token de GitHub *fine-grained*, solo lectura de *Contents* del repositorio

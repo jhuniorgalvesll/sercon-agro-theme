@@ -3,7 +3,9 @@
  * Pantalla WooCommerce → Transportistas.
  *
  * Permite agregar, editar, activar/desactivar y eliminar transportistas,
- * y configurar cobertura, modalidades, tarifas, pago del flete y tiempos.
+ * y configurar cobertura, modalidades, tarifas (generales y por
+ * departamento), pago del flete, tiempos, agencias y condiciones de envío.
+ * También activa o desactiva el checkout en 5 pasos.
  * Requiere la capacidad manage_woocommerce y un nonce.
  *
  * @package SerconAgro
@@ -37,8 +39,8 @@ final class Carriers_Admin {
 	public static function menu() {
 		add_submenu_page(
 			'woocommerce',
-			__( 'Transportistas', 'sercon-agro' ),
-			__( 'Transportistas', 'sercon-agro' ),
+			__( 'Checkout y transportistas', 'sercon-agro' ),
+			__( 'Checkout y transportistas', 'sercon-agro' ),
 			'manage_woocommerce',
 			self::SLUG,
 			array( __CLASS__, 'render' )
@@ -185,12 +187,73 @@ final class Carriers_Admin {
 								<label for="<?php echo esc_attr( $mid . '-eta' ); ?>"><?php esc_html_e( 'Tiempo estimado', 'sercon-agro' ); ?></label>
 								<input type="text" class="regular-text" id="<?php echo esc_attr( $mid . '-eta' ); ?>" name="<?php echo esc_attr( $mb ); ?>[eta]" value="<?php echo esc_attr( $cfg['eta'] ); ?>" maxlength="60" placeholder="<?php esc_attr_e( 'Ej.: 2 a 4 días hábiles', 'sercon-agro' ); ?>" />
 							</fieldset>
+							<details class="sa-carrier__costs" <?php echo $cfg['costs'] ? 'open' : ''; ?>>
+								<summary><?php esc_html_e( 'Tarifas por departamento (opcional)', 'sercon-agro' ); ?></summary>
+								<p class="description"><?php esc_html_e( 'Si un departamento tiene tarifa propia, se usa en lugar de la tarifa general. Déjalo vacío para usar la general.', 'sercon-agro' ); ?></p>
+								<div class="sa-carrier__states">
+									<?php foreach ( $states as $code => $name ) : ?>
+										<label><span><?php echo esc_html( $name ); ?></span> <input type="text" inputmode="decimal" class="small-text" name="<?php echo esc_attr( $mb ); ?>[costs][<?php echo esc_attr( $code ); ?>]" value="<?php echo esc_attr( isset( $cfg['costs'][ $code ] ) ? $cfg['costs'][ $code ] : '' ); ?>" placeholder="—" /></label>
+									<?php endforeach; ?>
+								</div>
+							</details>
 						</td>
 					</tr>
 				<?php endforeach; ?>
 				<tr>
-					<th scope="row"><label for="<?php echo esc_attr( 'sa-note-' . $key ); ?>"><?php esc_html_e( 'Nota para el cliente', 'sercon-agro' ); ?></label></th>
-					<td><input type="text" class="large-text" id="<?php echo esc_attr( 'sa-note-' . $key ); ?>" name="<?php echo esc_attr( $base ); ?>[note]" value="<?php echo esc_attr( $carrier['note'] ); ?>" maxlength="200" /></td>
+					<th scope="row"><label for="<?php echo esc_attr( 'sa-note-' . $key ); ?>"><?php esc_html_e( 'Condiciones de envío', 'sercon-agro' ); ?></label></th>
+					<td>
+						<textarea class="large-text" rows="2" id="<?php echo esc_attr( 'sa-note-' . $key ); ?>" name="<?php echo esc_attr( $base ); ?>[note]" maxlength="500"><?php echo esc_textarea( $carrier['note'] ); ?></textarea>
+						<p class="description"><?php esc_html_e( 'Se muestran al cliente al elegir este transportista (p. ej. horarios, documentos para recoger, embalaje).', 'sercon-agro' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Agencias', 'sercon-agro' ); ?></th>
+					<td>
+						<p class="description"><?php esc_html_e( 'Agencias de destino para «Recojo en agencia». El cliente ve las del departamento elegido; si no hay ninguna, escribe el nombre y la dirección de la agencia.', 'sercon-agro' ); ?></p>
+						<table class="widefat striped sa-agencies">
+							<thead><tr>
+								<th scope="col"><?php esc_html_e( 'Nombre', 'sercon-agro' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'Dirección', 'sercon-agro' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'Departamento', 'sercon-agro' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'Provincia', 'sercon-agro' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'Distrito', 'sercon-agro' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'Horario', 'sercon-agro' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'Activa', 'sercon-agro' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'Eliminar', 'sercon-agro' ); ?></th>
+							</tr></thead>
+							<tbody>
+								<?php
+								$rows   = array_values( (array) $carrier['agencies'] );
+								$rows[] = Carriers::blank_agency();
+								$rows[] = Carriers::blank_agency();
+								foreach ( $rows as $j => $agency ) :
+									$ab    = $base . '[agencies][' . $j . ']';
+									$blank = '' === $agency['name'];
+									?>
+									<tr>
+										<td><input type="hidden" name="<?php echo esc_attr( $ab ); ?>[id]" value="<?php echo esc_attr( $agency['id'] ); ?>" /><input type="text" name="<?php echo esc_attr( $ab ); ?>[name]" value="<?php echo esc_attr( $agency['name'] ); ?>" maxlength="120" aria-label="<?php esc_attr_e( 'Nombre de la agencia', 'sercon-agro' ); ?>" <?php echo $blank ? 'placeholder="' . esc_attr__( 'Nueva agencia', 'sercon-agro' ) . '"' : ''; ?> /></td>
+										<td><input type="text" name="<?php echo esc_attr( $ab ); ?>[address]" value="<?php echo esc_attr( $agency['address'] ); ?>" maxlength="200" aria-label="<?php esc_attr_e( 'Dirección de la agencia', 'sercon-agro' ); ?>" /></td>
+										<td><select name="<?php echo esc_attr( $ab ); ?>[state]" aria-label="<?php esc_attr_e( 'Departamento de la agencia', 'sercon-agro' ); ?>">
+											<option value=""><?php esc_html_e( 'Cualquiera', 'sercon-agro' ); ?></option>
+											<?php foreach ( $states as $code => $name ) : ?>
+												<option value="<?php echo esc_attr( $code ); ?>" <?php selected( $code, $agency['state'] ); ?>><?php echo esc_html( $name ); ?></option>
+											<?php endforeach; ?>
+										</select></td>
+										<td><input type="text" name="<?php echo esc_attr( $ab ); ?>[province]" value="<?php echo esc_attr( $agency['province'] ); ?>" maxlength="80" aria-label="<?php esc_attr_e( 'Provincia de la agencia', 'sercon-agro' ); ?>" /></td>
+										<td><input type="text" name="<?php echo esc_attr( $ab ); ?>[district]" value="<?php echo esc_attr( $agency['district'] ); ?>" maxlength="80" aria-label="<?php esc_attr_e( 'Distrito de la agencia', 'sercon-agro' ); ?>" /></td>
+										<td><input type="text" name="<?php echo esc_attr( $ab ); ?>[hours]" value="<?php echo esc_attr( $agency['hours'] ); ?>" maxlength="120" aria-label="<?php esc_attr_e( 'Horario de la agencia', 'sercon-agro' ); ?>" /></td>
+										<td><input type="hidden" name="<?php echo esc_attr( $ab ); ?>[enabled]" value="0" /><input type="checkbox" name="<?php echo esc_attr( $ab ); ?>[enabled]" value="1" <?php checked( $blank || $agency['enabled'] ); ?> aria-label="<?php esc_attr_e( 'Agencia activa', 'sercon-agro' ); ?>" /></td>
+										<td>
+										<?php
+										if ( ! $blank ) :
+											?>
+											<input type="checkbox" name="<?php echo esc_attr( $ab ); ?>[delete]" value="1" aria-label="<?php esc_attr_e( 'Eliminar agencia', 'sercon-agro' ); ?>" /><?php endif; ?></td>
+									</tr>
+								<?php endforeach; ?>
+							</tbody>
+						</table>
+						<p class="description"><?php esc_html_e( 'Guarda para obtener más filas vacías.', 'sercon-agro' ); ?></p>
+					</td>
 				</tr>
 			</table>
 		</details>
@@ -210,15 +273,27 @@ final class Carriers_Admin {
 		$updated = isset( $_GET['updated'] ) && '1' === $_GET['updated'];
 		?>
 		<div class="wrap sa-carriers-admin">
-			<h1><?php esc_html_e( 'Transportistas', 'sercon-agro' ); ?></h1>
+			<h1><?php esc_html_e( 'Checkout y transportistas', 'sercon-agro' ); ?></h1>
 			<?php if ( $updated ) : ?>
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Transportistas guardados.', 'sercon-agro' ); ?></p></div>
 			<?php endif; ?>
 			<p><?php esc_html_e( 'Configura las empresas de transporte que se ofrecen en el checkout. Solo se muestran al cliente los transportistas activos que cubren el departamento de destino. Una modalidad con flete «Pagado en la tienda» solo se muestra si tiene tarifa.', 'sercon-agro' ); ?></p>
-			<p><?php esc_html_e( 'Los transportistas sugeridos vienen desactivados y sin cobertura ni tarifas: confirma los datos con cada empresa antes de activarlos. Para «Recojo en tienda» usa el método nativo «Recogida local» de WooCommerce.', 'sercon-agro' ); ?></p>
+			<p><?php esc_html_e( 'Los transportistas sugeridos (Shalom, Olva Courier, Mavisur y Transportes Flores) vienen desactivados y sin cobertura, tarifas ni agencias: confirma los datos con cada empresa antes de activarlos. Puedes agregar otras empresas al final. Para «Recojo en tienda» usa el método nativo «Recogida local» de WooCommerce.', 'sercon-agro' ); ?></p>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="<?php echo esc_attr( self::ACTION ); ?>" />
 				<?php wp_nonce_field( self::NONCE ); ?>
+				<h2><?php esc_html_e( 'Checkout', 'sercon-agro' ); ?></h2>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Checkout en 5 pasos', 'sercon-agro' ); ?></th>
+						<td>
+							<input type="hidden" name="sercon_checkout[multistep]" value="0" />
+							<label><input type="checkbox" name="sercon_checkout[multistep]" value="1" <?php checked( Settings::multistep() ); ?> /> <?php esc_html_e( 'Usar el checkout de 5 pasos (comprador, ubicación, transporte, revisión y pago)', 'sercon-agro' ); ?></label>
+							<p class="description"><?php esc_html_e( 'Si la página de pago usa el bloque «Finalizar compra», el tema muestra en su lugar el checkout de 5 pasos sin modificar la página. Desmárcalo para volver al checkout original.', 'sercon-agro' ); ?></p>
+						</td>
+					</tr>
+				</table>
+				<h2><?php esc_html_e( 'Transportistas', 'sercon-agro' ); ?></h2>
 				<?php
 				$i = 0;
 				foreach ( $carriers as $carrier ) {
@@ -236,6 +311,9 @@ final class Carriers_Admin {
 			.sa-carrier__status{margin-left:8px;color:#50575e}
 			.sa-carrier__states{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 12px;margin-top:8px}
 			.sa-carrier__mode{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+			.sa-carrier__costs{margin-top:8px}.sa-carrier__costs summary{cursor:pointer}
+			.sa-carrier__costs label{display:flex;justify-content:space-between;gap:6px;align-items:center}
+			.sa-agencies input[type=text]{width:100%}
 		</style>
 		<?php
 	}
@@ -282,6 +360,10 @@ final class Carriers_Admin {
 		}
 
 		Carriers::save( $list );
+
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- se lee como booleano.
+		$settings = isset( $_POST['sercon_checkout'] ) && is_array( $_POST['sercon_checkout'] ) ? wp_unslash( $_POST['sercon_checkout'] ) : array();
+		Settings::save( array( 'multistep' => ! empty( $settings['multistep'] ) ) );
 
 		wp_safe_redirect( add_query_arg( 'updated', '1', admin_url( 'admin.php?page=' . self::SLUG ) ) );
 		exit;
