@@ -66,6 +66,7 @@ jobs:
         if: contains(matrix.plugins, 'woocommerce')
         run: |
           cd /tmp/wp
+          wp option update woocommerce_coming_soon no   # las instalaciones nuevas activan "Próximamente"
           wp wc tool run install_pages --user=1 || true
           wp wc product create --name="Producto CI" --regular_price=10 --user=1
           wp wc product create --name="Producto CI oferta" --regular_price=20 --sale_price=15 --user=1
