@@ -94,7 +94,7 @@ jobs:
         run: bin/build-release.sh
       - name: Verificar sumas
         run: cd dist && sha256sum -c ./*.sha256
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: paquetes-ci
           path: dist/
