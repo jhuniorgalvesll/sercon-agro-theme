@@ -63,7 +63,7 @@ jobs:
         run: |
           cd /tmp/wp
           wp theme install "$GITHUB_WORKSPACE"/dist/sercon-agro-*.zip --activate
-          test "$(wp theme list --status=active --field=name)" = "sercon-agro"
+          test "$(wp option get stylesheet --context=cli)" = "sercon-agro"
       - name: Plugins
         if: matrix.plugins != 'none'
         run: |
@@ -81,7 +81,7 @@ jobs:
           wp wc product create --name="Producto CI" --regular_price=10 --user=1
           wp wc product create --name="Producto CI oferta" --regular_price=20 --sale_price=15 --user=1
       - name: El tema sigue activo
-        run: cd /tmp/wp && test "$(wp theme list --status=active --field=name)" = "sercon-agro"
+        run: cd /tmp/wp && test "$(wp option get stylesheet --context=cli)" = "sercon-agro"
       - name: Peticiones de humo
         run: |
           cd /tmp/wp
