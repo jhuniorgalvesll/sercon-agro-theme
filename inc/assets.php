@@ -100,8 +100,11 @@ function sercon_agro_enqueue_assets() {
 			'window.serconAgroCart=' . wp_json_encode(
 				array(
 					'endpoint' => esc_url_raw( rest_url( 'wc/store/v1/cart' ) ),
-					/* translators: %d: number of items in the cart. */
-					'label'    => __( 'Carrito, %d productos', 'sercon-agro' ),
+					/* translators: %d: number of items in the cart (singular). */
+					'itemsOne'   => __( '%d artículo', 'sercon-agro' ),
+					/* translators: %d: number of items in the cart (plural). */
+					'itemsMany'  => __( '%d artículos', 'sercon-agro' ),
+					'taxInTotal' => wc_tax_enabled() && 'incl' === get_option( 'woocommerce_tax_display_cart' ),
 				)
 			) . ';',
 			'before'

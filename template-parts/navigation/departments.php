@@ -13,8 +13,8 @@ if ( ! has_nav_menu( 'departments' ) && ! sercon_agro_product_category_tree() ) 
 ?>
 <div class="sa-departments">
 	<button type="button" class="sa-departments__toggle" aria-expanded="false" aria-controls="sa-mega-menu">
-		<?php sercon_agro_the_icon( 'grid', 20 ); ?>
-		<span><?php esc_html_e( 'Categorías', 'sercon-agro' ); ?></span>
+		<?php sercon_agro_the_icon( 'lines', 20 ); ?>
+		<span class="sa-departments__label"><?php esc_html_e( 'Todas las categorías', 'sercon-agro' ); ?></span>
 		<?php sercon_agro_the_icon( 'chevron', 16 ); ?>
 	</button>
 	<div id="sa-mega-menu" class="sa-mega-menu" hidden>

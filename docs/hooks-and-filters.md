@@ -13,6 +13,7 @@ edites los archivos del tema, porque se sobrescriben al actualizar.
 | `sercon_agro_topbar` | Barra superior | `sercon_agro_topbar` (10) |
 | `sercon_agro_topbar_links` | Dentro de la barra superior | — |
 | `sercon_agro_header` | Cabecera | `sercon_agro_header_branding` (10), `sercon_agro_header_search` (20), `sercon_agro_header_actions` (30) |
+| `sercon_agro_navigation` | Barra de navegación | `sercon_agro_navigation_departments` (10), `sercon_agro_navigation_primary` (20), `sercon_agro_navigation_secondary` (30, desde 1.2.0) |
 | `sercon_agro_search_form` | Dentro del contenedor del buscador | `sercon_agro_native_search_form` (10) |
 | `sercon_agro_navigation` | Barra de navegación | `sercon_agro_navigation_departments` (10), `sercon_agro_navigation_primary` (20) |
 | `sercon_agro_mega_menu` | Panel de departamentos | `sercon_agro_mega_menu_default` (10) |
@@ -59,7 +60,7 @@ add_action( 'sercon_agro_footer_bottom', function () {
 
 | Filtro | Argumentos | Uso |
 |---|---|---|
-| `sercon_agro_header_actions` | `array $actions` | Botones de cuenta/carrito/otros en la cabecera. |
+| `sercon_agro_header_actions` | `array $actions` | Accesos de la cabecera (`account`, `orders`, `cart`; cada uno con `url`, `icon`, `label`). La clave `cart` se muestra con cantidad y total. |
 | `sercon_agro_bottom_bar_items` | `array $items` | Elementos de la barra inferior móvil. |
 | `sercon_agro_submenu_toggle_locations` | `array ['primary','departments']` | Menús que reciben botón de submenú accesible. |
 | `sercon_agro_social_links` | `array $links` | Redes sociales mostradas. |

@@ -405,9 +405,33 @@ add_filter(
  * @return array
  */
 function sercon_agro_cart_fragment( $fragments ) {
-	$count                            = WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
-	$fragments['span.sa-cart-count'] = '<span class="sa-cart-count" data-count="' . esc_attr( $count ) . '">' . esc_html( $count ) . '</span>';
+	$count                              = WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
+	$fragments['span.sa-cart-count']   = '<span class="sa-cart-count" data-count="' . esc_attr( $count ) . '" aria-hidden="true">' . esc_html( $count ) . '</span>';
+	$fragments['span.sa-cart-summary'] = sercon_agro_cart_summary_html();
 	return $fragments;
+}
+
+/**
+ * Resumen del carrito para el header: "Carrito" y "N artículos · S/ total".
+ * El total es el subtotal de productos, tal como lo muestra WooCommerce
+ * (con o sin IGV según *Ajustes → Impuestos*).
+ *
+ * @since 1.2.0
+ * @return string HTML escapado.
+ */
+function sercon_agro_cart_summary_html() {
+	$cart  = function_exists( 'WC' ) ? WC()->cart : null;
+	$count = $cart ? (int) $cart->get_cart_contents_count() : 0;
+	$total = $cart ? $cart->get_cart_subtotal() : wc_price( 0 );
+
+	return '<span class="sa-cart-summary">'
+		. '<span class="sa-cart-summary__label">' . esc_html__( 'Carrito', 'sercon-agro' ) . '</span> '
+		. '<span class="sa-cart-summary__value">'
+		/* translators: %d: number of items in the cart. */
+		. '<span class="sa-cart-summary__items">' . esc_html( sprintf( _n( '%d artículo', '%d artículos', $count, 'sercon-agro' ), $count ) ) . '</span>'
+		. '<span class="sa-cart-summary__sep" aria-hidden="true"> · </span>'
+		. '<span class="sa-cart-summary__total">' . wp_kses_post( $total ) . '</span>'
+		. '</span></span>';
 }
 add_filter( 'woocommerce_add_to_cart_fragments', 'sercon_agro_cart_fragment' );
 

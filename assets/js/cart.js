@@ -17,14 +17,30 @@
 		return /(?:^|;\s*)woocommerce_items_in_cart=1/.test( document.cookie );
 	}
 
-	function render( count ) {
+	function formatMoney( minor, totals ) {
+		var decimals = parseInt( totals.currency_minor_unit, 10 ) || 0;
+		var value = ( parseInt( minor, 10 ) || 0 ) / Math.pow( 10, decimals );
+		var parts = value.toFixed( decimals ).split( '.' );
+		parts[ 0 ] = parts[ 0 ].replace( /\B(?=(\d{3})+(?!\d))/g, totals.currency_thousand_separator || ',' );
+		return ( totals.currency_prefix || '' ) + parts.join( totals.currency_decimal_separator || '.' ) + ( totals.currency_suffix || '' );
+	}
+
+	function render( count, totals ) {
+		var items = 1 === count ? config.itemsOne : config.itemsMany;
+		var minor;
 		document.querySelectorAll( '.sa-cart-count' ).forEach( function ( badge ) {
 			badge.textContent = String( count );
 			badge.setAttribute( 'data-count', String( count ) );
 		} );
-		if ( config.label ) {
-			document.querySelectorAll( '.sa-header__action--cart' ).forEach( function ( link ) {
-				link.setAttribute( 'aria-label', config.label.replace( '%d', String( count ) ) );
+		if ( items ) {
+			document.querySelectorAll( '.sa-cart-summary__items' ).forEach( function ( el ) {
+				el.textContent = items.replace( '%d', String( count ) );
+			} );
+		}
+		if ( totals && 'undefined' !== typeof totals.total_items ) {
+			minor = parseInt( totals.total_items, 10 ) + ( config.taxInTotal ? parseInt( totals.total_items_tax, 10 ) || 0 : 0 );
+			document.querySelectorAll( '.sa-cart-summary__total' ).forEach( function ( el ) {
+				el.textContent = formatMoney( minor, totals );
 			} );
 		}
 	}
@@ -34,7 +50,7 @@
 			return;
 		}
 		if ( ! hasCartCookie() ) {
-			render( 0 );
+			render( 0, null );
 			return;
 		}
 		if ( pending ) {
@@ -46,7 +62,7 @@
 			} )
 			.then( function ( data ) {
 				if ( data && 'number' === typeof data.items_count ) {
-					render( data.items_count );
+					render( data.items_count, data.totals );
 				}
 			} )
 			.catch( function () {} )

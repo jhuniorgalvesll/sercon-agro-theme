@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T18:57:35+00:00\n"
-"Project-Id-Version: SERCON Agro Theme 1.1.0\n"
+"POT-Creation-Date: 2026-12-12T22:00:59+00:00\n"
+"Project-Id-Version: SERCON Agro Theme 1.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/jhuniorgalvesll/sercon-agro-theme/issues\n"
 "X-Domain: sercon-agro\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -86,25 +86,34 @@ msgstr ""
 msgid "Mostrar submenú de %s"
 msgstr ""
 
-#. translators: %d: number of items in the cart.
+#. translators: %d: number of items in the cart (singular).
 #: inc/assets.php:104
+#: inc/woocommerce.php:431
 #, php-format
-msgid "Carrito, %d productos"
+msgid "%d artículo"
+msgid_plural "%d artículos"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of items in the cart (plural).
+#: inc/assets.php:106
+#, php-format
+msgid "%d artículos"
 msgstr ""
 
-#: inc/assets.php:116
+#: inc/assets.php:119
 msgid "Mostrar submenú"
 msgstr ""
 
-#: inc/assets.php:117
+#: inc/assets.php:120
 msgid "Ocultar submenú"
 msgstr ""
 
-#: inc/assets.php:129
+#: inc/assets.php:132
 msgid "Disminuir cantidad"
 msgstr ""
 
-#: inc/assets.php:130
+#: inc/assets.php:133
 msgid "Aumentar cantidad"
 msgstr ""
 
@@ -278,7 +287,7 @@ msgid "DNI"
 msgstr ""
 
 #: inc/checkout/class-fields.php:101
-#: inc/customizer.php:176
+#: inc/customizer.php:181
 #: template-parts/content/home-institutional.php:38
 msgid "RUC"
 msgstr ""
@@ -311,7 +320,7 @@ msgstr ""
 
 #: inc/checkout/class-fields.php:214
 #: inc/checkout/class-fields.php:528
-#: inc/customizer.php:175
+#: inc/customizer.php:180
 #: template-parts/content/home-institutional.php:35
 msgid "Razón social"
 msgstr ""
@@ -354,7 +363,7 @@ msgid "Distrito"
 msgstr ""
 
 #: inc/checkout/class-fields.php:307
-#: inc/customizer.php:180
+#: inc/customizer.php:185
 #: template-parts/content/home-institutional.php:41
 msgid "Dirección"
 msgstr ""
@@ -485,7 +494,7 @@ msgid "Empresa y contacto"
 msgstr ""
 
 #: inc/customizer.php:75
-#: inc/customizer.php:295
+#: inc/customizer.php:300
 #: template-parts/footer/bottom.php:31
 msgid "Redes sociales"
 msgstr ""
@@ -574,194 +583,230 @@ msgstr ""
 msgid "Mostrar carrito"
 msgstr ""
 
+#: inc/customizer.php:173
+msgid "Mostrar acceso a Mis pedidos"
+msgstr ""
+
+#: inc/customizer.php:174
+msgid "Barra superior: mostrar teléfono, WhatsApp y correo"
+msgstr ""
+
+#: inc/customizer.php:174
+msgid "Se toman de la sección \"Contacto e institución\"."
+msgstr ""
+
+#: inc/customizer.php:175
+msgid "Barra superior: mostrar redes sociales"
+msgstr ""
+
+#: inc/customizer.php:175
+msgid "Se muestran solo las redes con enlace configurado."
+msgstr ""
+
+#: inc/customizer.php:176
+msgid "Botón destacado del menú: texto"
+msgstr ""
+
+#: inc/customizer.php:176
+msgid "Por defecto: \"Contáctanos\"."
+msgstr ""
+
 #: inc/customizer.php:177
-msgid "Teléfono"
+msgid "Botón destacado del menú: enlace"
 msgstr ""
 
-#: inc/customizer.php:178
-msgid "WhatsApp (con código de país, p. ej. 51987654321)"
-msgstr ""
-
-#: inc/customizer.php:179
-msgid "Correo de atención"
-msgstr ""
-
-#: inc/customizer.php:181
-msgid "Horario de atención"
+#: inc/customizer.php:177
+msgid "Si se deja vacío y hay WhatsApp configurado, abre WhatsApp. Sin enlace ni WhatsApp, el botón no se muestra."
 msgstr ""
 
 #: inc/customizer.php:182
-msgid "Descripción institucional breve"
+msgid "Teléfono"
 msgstr ""
 
 #: inc/customizer.php:183
+msgid "WhatsApp (con código de país, p. ej. 51987654321)"
+msgstr ""
+
+#: inc/customizer.php:184
+msgid "Correo de atención"
+msgstr ""
+
+#: inc/customizer.php:186
+msgid "Horario de atención"
+msgstr ""
+
+#: inc/customizer.php:187
+msgid "Descripción institucional breve"
+msgstr ""
+
+#: inc/customizer.php:188
 msgid "Botón flotante de WhatsApp"
 msgstr ""
 
-#: inc/customizer.php:202
+#: inc/customizer.php:207
 msgid "Mostrar también las secciones automáticas debajo del contenido de la página de inicio"
 msgstr ""
 
-#: inc/customizer.php:203
+#: inc/customizer.php:208
 msgid "Si la portada es una página estática (Gutenberg o Elementor), por defecto solo se muestra su contenido."
 msgstr ""
 
-#: inc/customizer.php:206
+#: inc/customizer.php:211
 msgid "Banner principal"
 msgstr ""
 
-#: inc/customizer.php:207
+#: inc/customizer.php:212
 msgid "Beneficios comerciales"
 msgstr ""
 
-#: inc/customizer.php:208
+#: inc/customizer.php:213
 msgid "Categorías destacadas"
 msgstr ""
 
-#: inc/customizer.php:209
+#: inc/customizer.php:214
 #: inc/gutenberg.php:63
 #: template-parts/ecommerce/home-products.php:21
 msgid "Productos destacados"
 msgstr ""
 
-#: inc/customizer.php:210
+#: inc/customizer.php:215
 #: template-parts/ecommerce/home-products.php:26
 msgid "Ofertas"
 msgstr ""
 
-#: inc/customizer.php:211
+#: inc/customizer.php:216
 #: inc/gutenberg.php:64
 msgid "Productos nuevos"
 msgstr ""
 
-#: inc/customizer.php:212
+#: inc/customizer.php:217
 #: template-parts/ecommerce/home-products.php:42
 msgid "Más vendidos"
 msgstr ""
 
-#: inc/customizer.php:213
+#: inc/customizer.php:218
 #: template-parts/ecommerce/home-terms.php:35
 msgid "Marcas"
 msgstr ""
 
-#: inc/customizer.php:214
+#: inc/customizer.php:219
 msgid "Navegación por cultivos"
 msgstr ""
 
-#: inc/customizer.php:215
+#: inc/customizer.php:220
 msgid "Centro técnico / blog"
 msgstr ""
 
-#: inc/customizer.php:216
+#: inc/customizer.php:221
 msgid "Información institucional"
 msgstr ""
 
-#: inc/customizer.php:225
+#: inc/customizer.php:230
 msgid "Productos por sección"
 msgstr ""
 
 #. translators: %d: slide number.
-#: inc/customizer.php:237
+#: inc/customizer.php:242
 #, php-format
 msgid "Banner %d:"
 msgstr ""
 
-#: inc/customizer.php:238
+#: inc/customizer.php:243
 msgid "imagen (1600×600 recomendado)"
 msgstr ""
 
-#: inc/customizer.php:239
-#: inc/customizer.php:250
+#: inc/customizer.php:244
+#: inc/customizer.php:255
 msgid "título"
 msgstr ""
 
-#: inc/customizer.php:240
+#: inc/customizer.php:245
 msgid "texto"
 msgstr ""
 
-#: inc/customizer.php:241
+#: inc/customizer.php:246
 msgid "texto del botón"
 msgstr ""
 
-#: inc/customizer.php:242
+#: inc/customizer.php:247
 msgid "enlace del botón"
 msgstr ""
 
-#: inc/customizer.php:246
+#: inc/customizer.php:251
 msgid "Incluye solo beneficios verificables (envíos, medios de pago, asesoría) que la tienda ofrece realmente."
 msgstr ""
 
 #. translators: %d: benefit number.
-#: inc/customizer.php:249
+#: inc/customizer.php:254
 #, php-format
 msgid "Beneficio %d:"
 msgstr ""
 
-#: inc/customizer.php:251
+#: inc/customizer.php:256
 msgid "descripción"
 msgstr ""
 
-#: inc/customizer.php:256
+#: inc/customizer.php:261
 msgid "Columnas en escritorio"
 msgstr ""
 
-#: inc/customizer.php:257
+#: inc/customizer.php:262
 msgid "Columnas en tablet"
 msgstr ""
 
-#: inc/customizer.php:258
+#: inc/customizer.php:263
 msgid "Columnas en móvil"
 msgstr ""
 
-#: inc/customizer.php:259
+#: inc/customizer.php:264
 msgid "Productos por página"
 msgstr ""
 
-#: inc/customizer.php:279
+#: inc/customizer.php:284
 msgid "Estilo de tarjetas de producto"
 msgstr ""
 
-#: inc/customizer.php:282
+#: inc/customizer.php:287
 msgid "Con borde"
 msgstr ""
 
-#: inc/customizer.php:283
+#: inc/customizer.php:288
 msgid "Con sombra"
 msgstr ""
 
-#: inc/customizer.php:284
+#: inc/customizer.php:289
 msgid "Plano"
 msgstr ""
 
-#: inc/customizer.php:288
+#: inc/customizer.php:293
 msgid "Mostrar la categoría en la tarjeta"
 msgstr ""
 
-#: inc/customizer.php:292
+#: inc/customizer.php:297
 msgid "Columna: identidad institucional"
 msgstr ""
 
-#: inc/customizer.php:293
+#: inc/customizer.php:298
 msgid "Columnas: menús (atención al cliente y políticas)"
 msgstr ""
 
-#: inc/customizer.php:294
+#: inc/customizer.php:299
 msgid "Columna: contacto"
 msgstr ""
 
-#: inc/customizer.php:296
+#: inc/customizer.php:301
 msgid "Métodos de pago y envío activos en WooCommerce"
 msgstr ""
 
-#: inc/customizer.php:297
+#: inc/customizer.php:302
 msgid "Enlace al Libro de Reclamaciones"
 msgstr ""
 
-#: inc/customizer.php:302
+#: inc/customizer.php:307
 msgid "URL del Libro de Reclamaciones"
 msgstr ""
 
-#: inc/customizer.php:303
+#: inc/customizer.php:308
 msgid "Texto de copyright (el año se añade automáticamente)"
 msgstr ""
 
@@ -825,36 +870,40 @@ msgid "Enlaces de la barra superior"
 msgstr ""
 
 #: inc/setup.php:48
-msgid "Footer: atención al cliente"
+msgid "Enlaces a la derecha del menú principal"
 msgstr ""
 
 #: inc/setup.php:49
+msgid "Footer: atención al cliente"
+msgstr ""
+
+#: inc/setup.php:50
 msgid "Footer: políticas y legales"
 msgstr ""
 
-#: inc/setup.php:86
+#: inc/setup.php:87
 msgid "Tienda: filtros"
 msgstr ""
 
-#: inc/setup.php:87
+#: inc/setup.php:88
 msgid "Filtros del catálogo. En móviles se muestra como panel lateral."
 msgstr ""
 
-#: inc/setup.php:96
+#: inc/setup.php:97
 msgid "Blog y centro técnico"
 msgstr ""
 
-#: inc/setup.php:97
+#: inc/setup.php:98
 msgid "Barra lateral de entradas y archivos del blog."
 msgstr ""
 
 #. translators: %d: column number.
-#: inc/setup.php:108
+#: inc/setup.php:109
 #, php-format
 msgid "Footer: columna %d"
 msgstr ""
 
-#: inc/setup.php:109
+#: inc/setup.php:110
 msgid "Si contiene widgets, sustituye al contenido automático de esta columna."
 msgstr ""
 
@@ -896,6 +945,12 @@ msgstr ""
 #: inc/woocommerce.php:364
 #: template-parts/ecommerce/product-documents.php:14
 msgid "Documentos técnicos"
+msgstr ""
+
+#: inc/woocommerce.php:428
+#: template-parts/header/actions.php:33
+#: template-parts/navigation/bottom-bar.php:33
+msgid "Carrito"
 msgstr ""
 
 #: index.php:39
@@ -1243,6 +1298,8 @@ msgstr ""
 #: template-parts/ecommerce/product-documents.php:32
 #: template-parts/footer/bottom.php:36
 #: template-parts/footer/contact.php:28
+#: template-parts/header/topbar.php:37
+#: template-parts/navigation/secondary.php:50
 msgid "(se abre en una pestaña nueva)"
 msgstr ""
 
@@ -1277,6 +1334,7 @@ msgid "Contacto"
 msgstr ""
 
 #: template-parts/footer/contact.php:28
+#: template-parts/header/topbar.php:36
 msgid "WhatsApp"
 msgstr ""
 
@@ -1298,13 +1356,16 @@ msgstr ""
 msgid "Escríbenos por WhatsApp (se abre en una pestaña nueva)"
 msgstr ""
 
-#: template-parts/header/actions.php:18
+#: template-parts/header/actions.php:19
 msgid "Mi cuenta"
 msgstr ""
 
-#: template-parts/header/actions.php:25
-#: template-parts/navigation/bottom-bar.php:33
-msgid "Carrito"
+#: template-parts/header/actions.php:19
+msgid "Ingresar"
+msgstr ""
+
+#: template-parts/header/actions.php:26
+msgid "Mis pedidos"
 msgstr ""
 
 #: template-parts/header/search.php:21
@@ -1321,6 +1382,12 @@ msgstr ""
 
 #: template-parts/header/search.php:30
 msgid "Buscar productos, cultivos o ingredientes…"
+msgstr ""
+
+#. translators: %s: social network name.
+#: template-parts/header/topbar.php:76
+#, php-format
+msgid "%s (se abre en una pestaña nueva)"
 msgstr ""
 
 #: template-parts/navigation/bottom-bar.php:15
@@ -1340,9 +1407,7 @@ msgid "Accesos rápidos"
 msgstr ""
 
 #: template-parts/navigation/departments.php:17
-#: template-parts/navigation/mobile-drawer.php:39
-#: template-parts/navigation/mobile-drawer.php:51
-msgid "Categorías"
+msgid "Todas las categorías"
 msgstr ""
 
 #: template-parts/navigation/mobile-drawer.php:16
@@ -1351,6 +1416,15 @@ msgstr ""
 
 #: template-parts/navigation/mobile-drawer.php:19
 msgid "Cerrar menú"
+msgstr ""
+
+#: template-parts/navigation/mobile-drawer.php:39
+#: template-parts/navigation/mobile-drawer.php:51
+msgid "Categorías"
+msgstr ""
+
+#: template-parts/navigation/secondary.php:22
+msgid "Contáctanos"
 msgstr ""
 
 #: theme.json

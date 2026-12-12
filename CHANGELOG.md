@@ -11,6 +11,28 @@ manifiesto de la release y SERCON Update Manager la muestra al administrador.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-12
+
+### Cambiado
+- Nuevo diseño del encabezado en tres franjas, con los colores de SERCON y
+  sin degradados. Ver `docs/header.md`.
+  - Barra superior: teléfono, WhatsApp y correo; menú de enlaces (p. ej.
+    Contacto, Preguntas frecuentes, Seguimiento de pedido); mensaje central;
+    iconos de redes sociales. Cada elemento aparece solo si está configurado.
+  - Franja principal: logotipo, buscador con selector de categoría
+    integrado, accesos con icono y texto («Ingresar»/«Mi cuenta», «Mis
+    pedidos») y carrito con cantidad y total junto a un botón verde.
+  - Barra de navegación verde: botón amarillo «Todas las categorías»
+    (megamenú), menú principal con etiquetas destacadas («Nuevo», «-20%»),
+    enlaces a la derecha y botón destacado (por defecto abre WhatsApp).
+- El nombre accesible del carrito coincide con el texto visible (WCAG 2.5.3).
+
+### Añadido
+- Ubicación de menú «Enlaces a la derecha del menú principal».
+- Etiquetas del menú principal desde el campo «Descripción» del elemento.
+- Opciones del Personalizador: acceso a Mis pedidos, contacto y redes en la
+  barra superior, texto y enlace del botón destacado.
+
 ## [1.1.0] - 2026-12-12
 
 ### Añadido
@@ -98,7 +120,8 @@ manifiesto de la release y SERCON Update Manager la muestra al administrador.
 - Script de empaquetado `bin/build-release.sh`, flujos de GitHub Actions y
   documentación en `docs/`.
 
-[Unreleased]: https://github.com/jhuniorgalvesll/sercon-agro-theme/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/jhuniorgalvesll/sercon-agro-theme/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/jhuniorgalvesll/sercon-agro-theme/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/jhuniorgalvesll/sercon-agro-theme/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/jhuniorgalvesll/sercon-agro-theme/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/jhuniorgalvesll/sercon-agro-theme/releases/tag/v1.0.0

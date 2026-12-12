@@ -45,6 +45,7 @@ function sercon_agro_setup() {
 			'primary'     => __( 'Menú principal', 'sercon-agro' ),
 			'departments' => __( 'Menú de categorías (megamenú)', 'sercon-agro' ),
 			'topbar'      => __( 'Enlaces de la barra superior', 'sercon-agro' ),
+			'header_secondary' => __( 'Enlaces a la derecha del menú principal', 'sercon-agro' ),
 			'footer'      => __( 'Footer: atención al cliente', 'sercon-agro' ),
 			'legal'       => __( 'Footer: políticas y legales', 'sercon-agro' ),
 		)

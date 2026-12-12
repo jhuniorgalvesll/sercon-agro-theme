@@ -8,7 +8,7 @@ compatible con Elementor Free/Pro y con el editor de bloques.
 | Dato | Valor |
 |---|---|
 | Slug / Text Domain | `sercon-agro` |
-| Versión | 1.1.0 |
+| Versión | 1.2.0 |
 | Requiere | WordPress 6.6+, PHP 7.4+ |
 | Probado con | WordPress 7.2, PHP 8.3.6, WooCommerce 11.3.2 (ver [docs/testing.md](docs/testing.md)) |
 | Licencia | GPL-2.0-or-later |
@@ -40,7 +40,8 @@ docs/                Documentación técnica
    plugin para recibir actualizaciones desde GitHub. Ver
    [docs/update-system.md](docs/update-system.md).
 4. Configura el tema en *Apariencia → Personalizar → SERCON Agro* y asigna los
-   menús (principal, departamentos, barra superior, pie y legal).
+   menús (principal, departamentos, barra superior, enlaces a la derecha del
+   menú, pie y legal). Ver [docs/header.md](docs/header.md).
 
 > Haz siempre una copia de seguridad completa (archivos + base de datos) y
 > prueba en un entorno de staging antes de cambiar el tema en producción.
@@ -59,6 +60,7 @@ bin/build-release.sh      # Genera dist/sercon-agro-X.Y.Z.zip
 ## Documentación
 
 - [Arquitectura](docs/architecture.md)
+- [Encabezado (header)](docs/header.md)
 - [Checkout y transportistas](docs/checkout.md)
 - [Hooks y filtros](docs/hooks-and-filters.md)
 - [Compatibilidad](docs/compatibility.md)

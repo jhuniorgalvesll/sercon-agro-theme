@@ -83,6 +83,39 @@ function sercon_agro_navigation_primary() {
 }
 add_action( 'sercon_agro_navigation', 'sercon_agro_navigation_primary', 20 );
 
+/** Enlaces a la derecha y botón destacado. @since 1.2.0 */
+function sercon_agro_navigation_secondary() {
+	sercon_agro_part( 'navigation/secondary' );
+}
+add_action( 'sercon_agro_navigation', 'sercon_agro_navigation_secondary', 30 );
+
+/**
+ * Etiqueta destacada en el menú principal (p. ej. "Nuevo", "-20%").
+ * Se toma del campo "Descripción" del elemento de menú
+ * (*Apariencia → Menús → Opciones de pantalla → Descripción*).
+ *
+ * @since 1.2.0
+ * @param string   $title Título del elemento.
+ * @param WP_Post  $item  Elemento de menú.
+ * @param stdClass $args  Argumentos de wp_nav_menu().
+ * @param int      $depth Profundidad.
+ * @return string
+ */
+function sercon_agro_menu_badge( $title, $item, $args, $depth ) {
+	if ( 0 !== (int) $depth || ! isset( $args->theme_location ) || 'primary' !== $args->theme_location ) {
+		return $title;
+	}
+	$badge = isset( $item->description ) ? trim( wp_strip_all_tags( (string) $item->description ) ) : '';
+	if ( '' === $badge ) {
+		return $title;
+	}
+	if ( function_exists( 'mb_substr' ) ) {
+		$badge = mb_substr( $badge, 0, 12 );
+	}
+	return $title . ' <span class="sa-menu-badge">' . esc_html( $badge ) . '</span>';
+}
+add_filter( 'nav_menu_item_title', 'sercon_agro_menu_badge', 10, 4 );
+
 /** Contenido por defecto del megamenú. @since 1.0.0 */
 function sercon_agro_mega_menu_default() {
 	sercon_agro_part( 'navigation/mega-menu' );

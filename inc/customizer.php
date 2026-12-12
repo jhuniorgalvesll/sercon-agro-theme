@@ -170,6 +170,11 @@ function sercon_agro_customize_register( $wp_customize ) {
 	$add( 'header_departments', 'sercon_agro_header', 'checkbox', __( 'Mostrar botón "Categorías" (megamenú)', 'sercon-agro' ) );
 	$add( 'header_account', 'sercon_agro_header', 'checkbox', __( 'Mostrar acceso a Mi cuenta', 'sercon-agro' ) );
 	$add( 'header_cart', 'sercon_agro_header', 'checkbox', __( 'Mostrar carrito', 'sercon-agro' ) );
+	$add( 'header_orders', 'sercon_agro_header', 'checkbox', __( 'Mostrar acceso a Mis pedidos', 'sercon-agro' ) );
+	$add( 'topbar_contact', 'sercon_agro_header', 'checkbox', __( 'Barra superior: mostrar teléfono, WhatsApp y correo', 'sercon-agro' ), array( 'description' => __( 'Se toman de la sección "Contacto e institución".', 'sercon-agro' ) ) );
+	$add( 'topbar_social', 'sercon_agro_header', 'checkbox', __( 'Barra superior: mostrar redes sociales', 'sercon-agro' ), array( 'description' => __( 'Se muestran solo las redes con enlace configurado.', 'sercon-agro' ) ) );
+	$add( 'header_cta_label', 'sercon_agro_header', 'text', __( 'Botón destacado del menú: texto', 'sercon-agro' ), array( 'description' => __( 'Por defecto: "Contáctanos".', 'sercon-agro' ) ) );
+	$add( 'header_cta_url', 'sercon_agro_header', 'url', __( 'Botón destacado del menú: enlace', 'sercon-agro' ), array( 'description' => __( 'Si se deja vacío y hay WhatsApp configurado, abre WhatsApp. Sin enlace ni WhatsApp, el botón no se muestra.', 'sercon-agro' ) ) );
 
 	// Empresa y contacto.
 	$add( 'company_legal_name', 'sercon_agro_contact', 'text', __( 'Razón social', 'sercon-agro' ) );

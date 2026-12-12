@@ -130,6 +130,19 @@ prueba Nacional»: todo el país, a coordinar). No forman parte del tema.
 | C10 | axe-core 4.14.1 en ambos checkouts (escritorio y móvil) con campos condicionales visibles y un error en vivo | Sin violaciones en el marcado del módulo. Avisos ajenos: `aria-prohibited-attr` en los esqueletos de carga de WooCommerce, `label-content-name-mismatch` en el enlace «cupón» del checkout clásico de WooCommerce y en el ícono del carrito del encabezado del tema con productos (nombre accesible «Carrito, N productos»). |
 | C11 | PHPCS (WPCS), ESLint, Stylelint, `php -l` | Superada, 0 errores |
 
+## Encabezado — versión 1.2.0 (12-12-2026)
+
+Mismo entorno. Datos de contacto, redes y menús de prueba solo en la base local.
+
+| # | Prueba | Resultado |
+|---|---|---|
+| H1 | Capturas a 1366, 1100, 900 y 390 px: tres franjas sin saltos de línea; en 1024–1279 px se oculta el correo y se estrecha el selector de categoría | Superada |
+| H2 | Carrito: «0 artículos · S/0.00»; añadir por AJAX en la tienda → «1 artículo · S/27.00»; segundo producto → «2 artículos · S/110.00» | Superada |
+| H3 | HTML cacheado de visitante sin carrito servido a un visitante con carrito: cart.js corrige cantidad y total | Superada |
+| H4 | Megamenú «Todas las categorías» abre y se cierra con Esc; panel móvil abre e incluye las etiquetas del menú | Superada |
+| H5 | axe-core 4.14.1 sobre el header (escritorio y móvil, con carrito) | Sin violaciones |
+| H6 | PHPCS, ESLint, Stylelint, PHPUnit | Superada (0 errores; 9 avisos previos de `!important` en base.css) |
+
 ## No ejecutadas (pendientes en staging)
 
 - Elementor Pro Theme Builder (header/footer/single/archive): solo hay prueba de humo con Elementor Free.
