@@ -13,7 +13,7 @@ Comprador Ubicación Transporte Revisión Pago
 |---|---|---|
 | 1. Comprador | Nombres, apellidos, tipo y número de documento (DNI, RUC, Carné de Extranjería), correo, celular y comprobante (boleta o factura). Con factura: RUC, razón social y dirección fiscal. | Con RUC como documento, la factura se completa sola con el RUC y la razón social. Con sesión iniciada, WooCommerce rellena lo que ya está registrado. |
 | 2. Ubicación | País (Perú), departamento, provincia, distrito, dirección y referencia. | Selectores dependientes con el catálogo UBIGEO **guardado en el tema** (sin APIs externas). |
-| 3. Transporte | Una tarjeta por empresa. Al tocarla se abre una **ventana (pop-up)** con los datos del envío; si la empresa tiene dos modalidades (p. ej. Olva), primero pregunta «¿Dónde quieres recibir tu pedido?»: **A domicilio** o **A provincia: recojo en agencia**. Recojo en agencia: agencia de la lista o nombre y dirección escritos. A domicilio: dirección y referencia (se proponen las del paso 2). Destinatario: nombres y apellidos, documento y celular. «Guardar datos» valida y cierra; la tarjeta muestra el resumen y «Editar datos». La ventana no trata el costo del envío. | «**Yo recibiré el pedido**» completa el destinatario con los datos del comprador (si el comprador usa RUC, se pide el DNI o CE de quien recoge). |
+| 3. Transporte | Una tarjeta por empresa. Al tocarla se abre una **ventana (pop-up)** con los datos del envío; si la empresa tiene dos modalidades (p. ej. Olva), primero pregunta «¿Dónde quieres recibir tu pedido?»: **A domicilio** o **A provincia: recojo en agencia**. Recojo en agencia: agencia de la lista o nombre y dirección escritos. A domicilio: dirección exacta del domicilio, Referencia 1 (obligatoria) y Referencia 2 (opcional); se proponen la dirección y la referencia del paso 2. Destinatario: nombres y apellidos, documento y celular. «Guardar datos» valida y cierra; la tarjeta muestra el resumen y «Editar datos». La ventana no trata el costo del envío. | «**Yo recibiré el pedido**» completa el destinatario con los datos del comprador (si el comprador usa RUC, se pide el DNI o CE de quien recoge). |
 | 4. Revisión | Resumen de comprador, comprobante, ubicación, transporte, agencia o dirección y destinatario, con botones **Editar**; productos, cantidades, subtotal, descuentos, envío y total. | Editar lleva al paso; los datos se conservan. |
 | 5. Pago | Métodos de pago activos (Yape, Transferencia y los que tenga la tienda), términos y condiciones y botón **Confirmar pedido**. | |
 
@@ -164,6 +164,12 @@ Todo se guarda con CRUD de WooCommerce (compatible con HPOS):
   hosting.
 
 ## Accesibilidad
+
+Botones (desde 1.6.0): por decisión de la tienda, fondo verde #2BBE4B con
+texto blanco. Su contraste es 2,4:1, menor que el 4,5:1 de WCAG 2.2 AA;
+se compensa con negrita de al menos 16 px y un anillo de foco amarillo.
+Para volver al texto #202020 (cumple AA), quitar la sección «1.6.0» de
+`assets/css/checkout.css`.
 
 Ventana del paso 3: elemento nativo `<dialog>` (foco atrapado, Esc cierra,
 el foco vuelve a la tarjeta), título enlazado con `aria-labelledby`,

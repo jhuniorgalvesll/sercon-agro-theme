@@ -11,6 +11,33 @@ manifiesto de la release y SERCON Update Manager la muestra al administrador.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-13
+
+### Cambiado
+- Botones de la página de pago (Anterior, Continuar, Confirmar pedido,
+  Completar/Editar datos, Guardar datos, Cancelar, Editar del resumen,
+  Quitar comprobante y cerrar ventana): fondo verde con texto blanco en
+  negrita; al pasar el cursor o enfocar, anillo amarillo. Los círculos
+  completados y el actual de la línea de progreso, verdes con número blanco.
+- Entrega a domicilio (p. ej. Olva Courier): «Dirección exacta del
+  domicilio», «Referencia 1» (obligatoria), «Referencia 2» (opcional),
+  «Nombres y apellidos completos de quien recibe o recoge», tipo de
+  documento, «DNI (o CE) de quien recibe o recoge» y «Celular de quien
+  recibe o recoge». La Referencia 2 se guarda en `_sercon_delivery_reference_2`
+  y aparece en el pedido, los correos, la confirmación y Mi cuenta; la
+  dirección de envío del pedido une ambas referencias.
+
+### Corregido
+- El aviso «Completa este campo.» no desaparecía al escribir en algunos
+  campos porque WooCommerce quitaba antes la marca de error.
+
+### Accesibilidad
+- Decisión de la tienda: texto blanco sobre #2BBE4B (contraste 2,4:1, por
+  debajo del 4,5:1 de WCAG 2.2 AA). axe-core lo reporta como
+  `color-contrast` en los botones; se compensa con texto en negrita de al
+  menos 16 px y anillo de foco amarillo. Para cumplir AA, volver al texto
+  #202020 quitando la sección «1.6.0» de `assets/css/checkout.css`.
+
 ## [1.5.0] - 2026-12-12
 
 ### Cambiado
