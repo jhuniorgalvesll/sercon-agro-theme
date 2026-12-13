@@ -231,6 +231,18 @@ Lima / Cañete / San Vicente de Cañete. Escritorio (1280 px) e iPhone 13.
 | V11 | PHPCS, ESLint, Stylelint, PHPUnit (23 pruebas) | Superada |
 | V12 | V1–V10 repetidas con el ZIP 1.5.0 instalado (JS y CSS minificados), escritorio y móvil | Superada (pedidos 154, 155) |
 
+## Botones verdes y referencias de domicilio — versión 1.6.0 (13-12-2026)
+
+| # | Prueba | Resultado |
+|---|---|---|
+| B1 | Color calculado de los botones en los 5 pasos y en la ventana (Continuar, Anterior, Completar datos, Cancelar, Guardar datos, Editar, Confirmar pedido): texto rgb(255,255,255) sobre rgb(43,190,75) | Superada |
+| B2 | Olva → A domicilio: la ventana muestra Dirección exacta del domicilio*, Referencia 1*, Referencia 2 (opcional), Yo recibiré el pedido, Nombres y apellidos completos*, Tipo de documento*, DNI (o CE)*, Celular* | Superada |
+| B3 | Referencia 1 vacía: «Guardar datos» no cierra y enfoca el campo; el aviso desaparece al escribir | Superada |
+| B4 | Destinatario distinto (DNI 87654321) hasta el pedido: metas `_sercon_delivery_address`, `_sercon_delivery_reference`, `_sercon_delivery_reference_2`, destinatario; dirección de envío con «Ref. 1 / Ref. 2»; correo con Referencia 1 y 2 | Superada (pedido 156) |
+| B5 | axe-core 4.14.1 sobre la ventana | Solo `color-contrast` (2 nodos: Cancelar y Guardar datos), consecuencia del texto blanco pedido |
+| B6 | Regresión de la ventana 1.5.0 (pedido 157), Olva a domicilio en iPhone 13 (pedido 158), PHPCS, ESLint, Stylelint, PHPUnit (23 pruebas) | Superada |
+| B7 | B1–B4 repetidas con el ZIP 1.6.0 instalado | Superada (pedido 159) |
+
 ## No ejecutadas (pendientes en staging)
 
 - Elementor Pro Theme Builder (header/footer/single/archive): solo hay prueba de humo con Elementor Free.

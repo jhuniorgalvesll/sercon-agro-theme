@@ -18,8 +18,8 @@
 	var U = window.serconAgroCheckoutUtils || {};
 	var $ = window.jQuery;
 	var TOTAL = 5;
-	var FIELDS3 = [ 'sercon_agency_id', 'sercon_agency_name', 'sercon_agency_address', 'sercon_delivery_address', 'sercon_delivery_reference', 'sercon_recipient_self', 'sercon_recipient_name', 'sercon_recipient_doc_type', 'sercon_recipient_doc', 'sercon_recipient_phone' ];
-	var REQUIRED_STEP3 = [ 'sercon_agency_id', 'sercon_agency_name', 'sercon_agency_address', 'sercon_delivery_address', 'sercon_recipient_name', 'sercon_recipient_doc_type', 'sercon_recipient_doc', 'sercon_recipient_phone' ];
+	var FIELDS3 = [ 'sercon_agency_id', 'sercon_agency_name', 'sercon_agency_address', 'sercon_delivery_address', 'sercon_delivery_reference', 'sercon_delivery_reference_2', 'sercon_recipient_self', 'sercon_recipient_name', 'sercon_recipient_doc_type', 'sercon_recipient_doc', 'sercon_recipient_phone' ];
+	var REQUIRED_STEP3 = [ 'sercon_agency_id', 'sercon_agency_name', 'sercon_agency_address', 'sercon_delivery_address', 'sercon_delivery_reference', 'sercon_recipient_name', 'sercon_recipient_doc_type', 'sercon_recipient_doc', 'sercon_recipient_phone' ];
 
 	var form;
 	var title;
@@ -532,6 +532,7 @@
 		show( 'sercon_agency_address', manual );
 		show( 'sercon_delivery_address', 'home' === mode );
 		show( 'sercon_delivery_reference', 'home' === mode );
+		show( 'sercon_delivery_reference_2', 'home' === mode );
 		show( 'sercon_recipient_self', needsRecipient );
 		[ 'sercon_recipient_name', 'sercon_recipient_doc_type', 'sercon_recipient_doc', 'sercon_recipient_phone' ].forEach( function ( id ) {
 			show( id, needsRecipient );
@@ -1019,6 +1020,7 @@
 		} else if ( 'home' === mode ) {
 			place.push( [ labelOf( 'sercon_delivery_address' ), value( 'sercon_delivery_address' ) ] );
 			place.push( [ labelOf( 'sercon_delivery_reference' ), value( 'sercon_delivery_reference' ) ] );
+			place.push( [ labelOf( 'sercon_delivery_reference_2' ), value( 'sercon_delivery_reference_2' ) ] );
 		}
 
 		box.innerHTML = '';
@@ -1204,7 +1206,8 @@
 
 		// Al corregir un campo marcado, se quita el aviso de error.
 		form.addEventListener( 'input', function ( e ) {
-			if ( 'true' === e.target.getAttribute( 'aria-invalid' ) && U.setError ) {
+			// WooCommerce puede quitar aria-invalid antes: se revisa también el aviso.
+			if ( U.setError && e.target.id && ( 'true' === e.target.getAttribute( 'aria-invalid' ) || byId( e.target.id + '-sa-error' ) ) ) {
 				U.setError( e.target, '' );
 				e.target.closest( '.form-row' ).classList.remove( 'woocommerce-invalid' );
 			}

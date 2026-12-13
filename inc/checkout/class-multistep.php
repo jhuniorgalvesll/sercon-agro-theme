@@ -96,7 +96,7 @@ final class Multistep {
 	 * @return string[]
 	 */
 	public static function conditional_required() {
-		return array( 'billing_sercon_business_name', 'sercon_invoice_ruc', 'sercon_invoice_name', 'sercon_invoice_address', 'sercon_agency_id', 'sercon_agency_name', 'sercon_agency_address', 'sercon_delivery_address', 'sercon_recipient_name', 'sercon_recipient_doc_type', 'sercon_recipient_doc', 'sercon_recipient_phone' );
+		return array( 'billing_sercon_business_name', 'sercon_invoice_ruc', 'sercon_invoice_name', 'sercon_invoice_address', 'sercon_agency_id', 'sercon_agency_name', 'sercon_agency_address', 'sercon_delivery_address', 'sercon_delivery_reference', 'sercon_recipient_name', 'sercon_recipient_doc_type', 'sercon_recipient_doc', 'sercon_recipient_phone' );
 	}
 
 	/**
@@ -345,7 +345,8 @@ final class Multistep {
 			),
 			'sercon_delivery_address'   => array(
 				'type'              => 'text',
-				'label'             => __( 'Dirección de entrega', 'sercon-agro' ),
+				'label'             => __( 'Dirección exacta del domicilio', 'sercon-agro' ),
+				'placeholder'       => __( 'Calle o avenida, número, Mz., Lt., interior', 'sercon-agro' ),
 				'class'             => array( 'form-row-wide', 'sa-mode-home' ),
 				'priority'          => 13,
 				'autocomplete'      => 'shipping address-line1',
@@ -353,9 +354,18 @@ final class Multistep {
 			),
 			'sercon_delivery_reference' => array(
 				'type'              => 'text',
-				'label'             => __( 'Referencia de entrega', 'sercon-agro' ),
+				'label'             => __( 'Referencia 1', 'sercon-agro' ),
+				'placeholder'       => __( 'Ej.: frente al parque, a una cuadra del mercado', 'sercon-agro' ),
 				'class'             => array( 'form-row-wide', 'sa-mode-home' ),
 				'priority'          => 14,
+				'custom_attributes' => array( 'maxlength' => '200' ),
+			),
+			'sercon_delivery_reference_2' => array(
+				'type'              => 'text',
+				'label'             => __( 'Referencia 2', 'sercon-agro' ),
+				'placeholder'       => __( 'Ej.: casa de dos pisos, puerta verde', 'sercon-agro' ),
+				'class'             => array( 'form-row-wide', 'sa-mode-home' ),
+				'priority'          => 15,
 				'custom_attributes' => array( 'maxlength' => '200' ),
 			),
 			'sercon_recipient_self'     => array(
@@ -367,21 +377,21 @@ final class Multistep {
 			),
 			'sercon_recipient_name'     => array(
 				'type'              => 'text',
-				'label'             => __( 'Nombres y apellidos del destinatario', 'sercon-agro' ),
+				'label'             => __( 'Nombres y apellidos completos de quien recibe o recoge', 'sercon-agro' ),
 				'class'             => array( 'form-row-wide', 'sa-recipient' ),
 				'priority'          => 21,
 				'custom_attributes' => array( 'maxlength' => '120' ),
 			),
 			'sercon_recipient_doc_type' => array(
 				'type'     => 'select',
-				'label'    => __( 'Documento del destinatario', 'sercon-agro' ),
+				'label'    => __( 'Tipo de documento', 'sercon-agro' ),
 				'options'  => $doc_options,
 				'class'    => array( 'form-row-first', 'sa-recipient' ),
 				'priority' => 22,
 			),
 			'sercon_recipient_doc'      => array(
 				'type'              => 'text',
-				'label'             => __( 'Número de documento del destinatario', 'sercon-agro' ),
+				'label'             => __( 'DNI (o CE) de quien recibe o recoge', 'sercon-agro' ),
 				'class'             => array( 'form-row-last', 'sa-recipient' ),
 				'priority'          => 23,
 				'custom_attributes' => array(
@@ -391,7 +401,7 @@ final class Multistep {
 			),
 			'sercon_recipient_phone'    => array(
 				'type'              => 'tel',
-				'label'             => __( 'Celular del destinatario', 'sercon-agro' ),
+				'label'             => __( 'Celular de quien recibe o recoge', 'sercon-agro' ),
 				'class'             => array( 'form-row-wide', 'sa-recipient' ),
 				'priority'          => 24,
 				'custom_attributes' => array( 'inputmode' => 'tel' ),
@@ -737,6 +747,7 @@ final class Multistep {
 			'agency_hours'   => '',
 			'address'        => '',
 			'reference'      => '',
+			'reference_2'    => '',
 			'is_buyer'       => '' !== $get( 'sercon_recipient_self' ),
 			'name'           => $get( 'sercon_recipient_name' ),
 			'doc_type'       => $get( 'sercon_recipient_doc_type' ),
@@ -758,7 +769,8 @@ final class Multistep {
 			}
 		} elseif ( self::MODE_HOME === $mode ) {
 			$details['address']   = $get( 'sercon_delivery_address' );
-			$details['reference'] = $get( 'sercon_delivery_reference' );
+			$details['reference']   = $get( 'sercon_delivery_reference' );
+			$details['reference_2'] = $get( 'sercon_delivery_reference_2' );
 		}
 
 		if ( $details['is_buyer'] ) {
@@ -786,7 +798,8 @@ final class Multistep {
 			'rate'            => __( 'Elige una empresa de transporte.', 'sercon-agro' ),
 			'agency_name'     => __( 'Indica el nombre de la agencia de destino.', 'sercon-agro' ),
 			'agency_address'  => __( 'Indica la dirección de la agencia de destino.', 'sercon-agro' ),
-			'address'         => __( 'Indica la dirección de entrega.', 'sercon-agro' ),
+			'address'         => __( 'Indica la dirección exacta del domicilio.', 'sercon-agro' ),
+			'reference'       => __( 'Indica una referencia para encontrar el domicilio.', 'sercon-agro' ),
 			'recipient_name'  => __( 'Indica los nombres y apellidos de quien recibirá o recogerá el pedido.', 'sercon-agro' ),
 			'recipient_doc'   => __( 'Indica un documento de identidad válido del destinatario (DNI de 8 dígitos o Carné de Extranjería).', 'sercon-agro' ),
 			'recipient_phone' => __( 'Indica un celular válido del destinatario.', 'sercon-agro' ),
@@ -815,8 +828,13 @@ final class Multistep {
 			if ( '' === $details['agency_address'] ) {
 				$errors[] = 'agency_address';
 			}
-		} elseif ( self::MODE_HOME === $details['mode'] && '' === $details['address'] ) {
-			$errors[] = 'address';
+		} elseif ( self::MODE_HOME === $details['mode'] ) {
+			if ( '' === $details['address'] ) {
+				$errors[] = 'address';
+			}
+			if ( '' === $details['reference'] ) {
+				$errors[] = 'reference';
+			}
 		}
 		if ( self::MODE_PICKUP === $details['mode'] ) {
 			return $errors;
@@ -857,6 +875,7 @@ final class Multistep {
 			'agency_name'     => 'sercon_agency_name',
 			'agency_address'  => 'sercon_agency_address',
 			'address'         => 'sercon_delivery_address',
+			'reference'       => 'sercon_delivery_reference',
 			'recipient_name'  => 'sercon_recipient_name',
 			'recipient_doc'   => 'sercon_recipient_doc',
 			'recipient_phone' => 'sercon_recipient_phone',
@@ -904,6 +923,7 @@ final class Multistep {
 			'_sercon_agency_hours'       => $details['agency_hours'],
 			'_sercon_delivery_address'   => $details['address'],
 			'_sercon_delivery_reference' => $details['reference'],
+			'_sercon_delivery_reference_2' => $details['reference_2'],
 			'_sercon_recipient_is_buyer' => $details['is_buyer'] ? 'yes' : 'no',
 			'_sercon_recipient_name'     => $details['name'],
 			'_sercon_recipient_doc_type' => $details['doc_type'],
@@ -936,7 +956,7 @@ final class Multistep {
 		} else {
 			$order->set_shipping_company( '' );
 			$order->set_shipping_address_1( $details['address'] );
-			$order->set_shipping_address_2( $details['reference'] );
+			$order->set_shipping_address_2( implode( ' / ', array_filter( array( $details['reference'], $details['reference_2'] ), 'strlen' ) ) );
 		}
 
 		$storage = Fields::storage();

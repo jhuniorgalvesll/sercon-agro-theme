@@ -57,8 +57,9 @@ final class Order_Display {
 			$rows[] = array( __( 'Dirección de la agencia', 'sercon-agro' ), (string) $order->get_meta( '_sercon_agency_address' ) );
 			$rows[] = array( __( 'Horario de la agencia', 'sercon-agro' ), (string) $order->get_meta( '_sercon_agency_hours' ) );
 		} elseif ( Multistep::MODE_HOME === $mode ) {
-			$rows[] = array( __( 'Dirección de entrega', 'sercon-agro' ), (string) $order->get_meta( '_sercon_delivery_address' ) );
-			$rows[] = array( __( 'Referencia', 'sercon-agro' ), (string) $order->get_meta( '_sercon_delivery_reference' ) );
+			$rows[] = array( __( 'Dirección exacta del domicilio', 'sercon-agro' ), (string) $order->get_meta( '_sercon_delivery_address' ) );
+			$rows[] = array( __( 'Referencia 1', 'sercon-agro' ), (string) $order->get_meta( '_sercon_delivery_reference' ) );
+			$rows[] = array( __( 'Referencia 2', 'sercon-agro' ), (string) $order->get_meta( '_sercon_delivery_reference_2' ) );
 		}
 		if ( Multistep::MODE_PICKUP !== $mode ) {
 			$rows[] = array( __( 'Destinatario', 'sercon-agro' ), (string) $order->get_meta( '_sercon_recipient_name' ) . ( 'yes' === $order->get_meta( '_sercon_recipient_is_buyer' ) ? ' ' . __( '(el comprador)', 'sercon-agro' ) : '' ) );

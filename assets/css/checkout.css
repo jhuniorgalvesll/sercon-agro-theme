@@ -1080,3 +1080,76 @@ form.woocommerce-checkout .sa-field-receipt label.radio .required {
 .sa-carrier-dialog .sa-carrier-dialog__cancel:hover {
 	background: var(--sa-color-background);
 }
+
+/* ---------------------------------------------------------------------------
+ * 1.6.0 — Botones del checkout: fondo verde y texto blanco (pedido de la
+ * tienda). Nota: blanco sobre #2BBE4B tiene contraste 2,4:1 (menor que el
+ * 4,5:1 de WCAG AA); se compensa con texto en negrita y tamaño mínimo de 1rem.
+ * Al pasar el cursor o enfocar se agrega un anillo amarillo (sin oscurecer).
+ * ------------------------------------------------------------------------ */
+body.woocommerce-checkout .button,
+body.woocommerce-checkout button.button,
+body.woocommerce-checkout button.button.alt,
+body.woocommerce-checkout a.button,
+body.woocommerce-checkout input.button,
+body.woocommerce-checkout #place_order,
+body.woocommerce-checkout .sa-msc .sa-msc__next,
+body.woocommerce-checkout .sa-msc .sa-msc__prev,
+body.woocommerce-checkout .sa-msc #place_order,
+body.woocommerce-checkout .sa-carrier-dialog .sa-carrier-dialog__cancel,
+body.woocommerce-checkout .sa-carrier-dialog .sa-carrier-dialog__save,
+body.woocommerce-checkout .sa-carrier-dialog__close,
+body.woocommerce-checkout .sa-sum__edit,
+body.woocommerce-checkout .sa-carrier-card__action,
+body.woocommerce-checkout .sa-carrier-card.is-selected .sa-carrier-card__action,
+body.woocommerce-checkout .wc-block-components-checkout-place-order-button {
+	border: 2px solid var(--sa-color-primary);
+	background: var(--sa-color-primary);
+	color: var(--sa-color-surface);
+	font-size: max(1rem, 1em);
+	font-weight: 800;
+	text-shadow: none;
+}
+
+body.woocommerce-checkout .button:hover,
+body.woocommerce-checkout .button:focus-visible,
+body.woocommerce-checkout #place_order:hover,
+body.woocommerce-checkout #place_order:focus-visible,
+body.woocommerce-checkout .sa-msc .sa-msc__next:hover,
+body.woocommerce-checkout .sa-msc .sa-msc__prev:hover,
+body.woocommerce-checkout .sa-msc #place_order:hover,
+body.woocommerce-checkout .sa-carrier-dialog__close:hover,
+body.woocommerce-checkout .sa-sum__edit:hover,
+body.woocommerce-checkout .sa-carrier-card:hover .sa-carrier-card__action,
+body.woocommerce-checkout .wc-block-components-checkout-place-order-button:hover {
+	border-color: var(--sa-color-primary);
+	background: var(--sa-color-primary);
+	color: var(--sa-color-surface);
+	box-shadow: 0 0 0 3px var(--sa-color-accent);
+}
+
+body.woocommerce-checkout .sa-carrier-dialog__close {
+	font-weight: 400;
+}
+
+/* Línea de progreso: círculos verdes con número blanco. */
+body.woocommerce-checkout .is-done > .sa-msc__progress-button .sa-msc__progress-number,
+body.woocommerce-checkout .is-current > .sa-msc__progress-button .sa-msc__progress-number {
+	border-color: var(--sa-color-primary);
+	background: var(--sa-color-primary);
+	color: var(--sa-color-surface);
+}
+
+body.woocommerce-checkout .is-current > .sa-msc__progress-button .sa-msc__progress-number {
+	box-shadow: 0 0 0 4px var(--sa-color-surface), 0 0 0 6px var(--sa-color-accent);
+}
+
+/* «Quitar» el comprobante adjunto también como botón. */
+body.woocommerce-checkout .sa-pay__remove {
+	padding: 0.2rem 0.8rem;
+	border-radius: 999px;
+	background: var(--sa-color-primary);
+	color: var(--sa-color-surface);
+	font-weight: 800;
+	text-decoration: none;
+}
